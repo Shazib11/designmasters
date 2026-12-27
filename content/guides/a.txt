@@ -1,0 +1,212 @@
+@@ amazon-product-photo-rules | 2026-12-27 | product | mask
+EN Amazon product photo rules, explained simply
+Pure white background, 85% of the frame, no text. What Amazon asks for in a main image and how to check yours in two minutes.
+Amazon can hide a listing from search when its main image breaks the rules, so the main image is the one to get right first.
+
+## What the main image needs
+- A pure white background, RGB 255, 255, 255. Light gray does not count.
+- The product fills about 85% of the frame.
+- The whole product is visible, with nothing cut off.
+- No text, logo, border or watermark added to the photo.
+- Only what the buyer receives. No props that are not included.
+- At least 1,000 pixels on the longest side, so the zoom works.
+
+## Check your own photo
+Open the photo in any editor and use the color picker on each corner. If a corner reads 250 or 252 instead of 255, the background is not pure white. This happens often with photos shot on white paper, because paper is never perfectly white in a photo.
+
+## Where you have more freedom
+The other images in the listing can show the product in use, its size next to a hand, close-ups and simple notes. Use them to answer the questions buyers ask: how big is it, what is it made of, what is in the box.
+
+Rules change by category and country, so check the image page in Seller Central before you upload a large batch.
+BN Amazon প্রোডাক্ট ছবির নিয়ম, সহজ ভাষায়
+একদম সাদা ব্যাকগ্রাউন্ড, ফ্রেমের ৮৫% জুড়ে প্রোডাক্ট, কোনো লেখা নয়। মেইন ছবিতে Amazon কী চায়, দুই মিনিটে মিলিয়ে নিন।
+মেইন ছবি নিয়ম না মানলে Amazon সেই লিস্টিং সার্চ থেকে সরিয়ে দিতে পারে। তাই সবার আগে মেইন ছবিটাই ঠিক করা দরকার।
+
+## মেইন ছবিতে যা লাগবে
+- একদম সাদা ব্যাকগ্রাউন্ড, RGB 255, 255, 255। হালকা ধূসর হলে চলবে না।
+- ফ্রেমের প্রায় ৮৫% জুড়ে প্রোডাক্ট।
+- পুরো প্রোডাক্ট দেখা যাবে, কোনো অংশ কাটা পড়বে না।
+- ছবিতে আলাদা করে লেখা, লোগো, বর্ডার বা ওয়াটারমার্ক থাকবে না।
+- ক্রেতা যা পাবেন শুধু সেটাই। বাড়তি সাজসজ্জার জিনিস নয়।
+- লম্বা দিকে কমপক্ষে ১,০০০ পিক্সেল, তাহলে জুম কাজ করবে।
+
+## নিজের ছবি যাচাই করুন
+যেকোনো এডিটরে ছবিটি খুলে চার কোনায় কালার পিকার ধরুন। ২৫৫-এর বদলে ২৫০ বা ২৫২ দেখালে ব্যাকগ্রাউন্ড পুরোপুরি সাদা নয়। সাদা কাগজের ওপর তোলা ছবিতে এটা প্রায়ই হয়।
+
+## যেখানে স্বাধীনতা বেশি
+বাকি ছবিগুলোতে ব্যবহার করার দৃশ্য, হাতের পাশে মাপ, কাছ থেকে তোলা ছবি বা ছোট নোট দেওয়া যায়। ক্রেতার প্রশ্নের উত্তর দিন: কত বড়, কী দিয়ে তৈরি, বাক্সে কী থাকে।
+
+ক্যাটাগরি ও দেশভেদে নিয়ম বদলায়। একসাথে অনেক ছবি আপলোডের আগে Seller Central-এর ছবির নিয়মটি দেখে নিন।
+@@ phone-product-photography | 2026-12-27 | product | serum
+EN How to take product photos with a phone
+A window, a sheet of paper and a steady hand. Six habits that make phone photos much easier to edit well.
+You do not need a camera to sell online. You need a sharp photo with even light. Editing can fix a background, but it cannot bring back detail that was never captured.
+
+## Set up
+- Stand near a window, out of direct sun. Soft side light shows shape.
+- Turn off the room lights. Mixed light makes one side yellow and the other blue.
+- Put white paper on the side away from the window to brighten the shadows.
+
+## Shoot
+- Wipe the lens. A greasy lens is the most common reason for soft phone photos.
+- Step back and use 2x if your phone has a real zoom lens. Standing very close bends straight edges.
+- Tap on the label to focus, then lower the brightness slightly so white parts keep their detail.
+- Take the front, back, both sides, the top and one close-up.
+
+## Send
+Send the original files. Messaging apps shrink photos, so share a Drive link, or on WhatsApp choose Document instead of Photo.
+BN মোবাইল দিয়ে প্রোডাক্টের ছবি তোলার নিয়ম
+একটা জানালা, একটা সাদা কাগজ আর স্থির হাত। ছয়টি অভ্যাস, যাতে মোবাইলের ছবি এডিট করলেও দারুণ লাগে।
+অনলাইনে বিক্রি করতে ক্যামেরা লাগে না। লাগে পরিষ্কার ফোকাস আর সমান আলো। এডিট করে ব্যাকগ্রাউন্ড বদলানো যায়, কিন্তু ছবিতে যে ডিটেইল ওঠেইনি তা আর ফেরানো যায় না।
+
+## প্রস্তুতি
+- জানালার পাশে দাঁড়ান, তবে সরাসরি রোদে নয়। পাশের নরম আলোয় আকার ভালো বোঝা যায়।
+- ঘরের বাতি বন্ধ করুন। দুই রকম আলোয় এক পাশ হলুদ, আরেক পাশ নীল হয়ে যায়।
+- জানালার উল্টো পাশে সাদা কাগজ ধরুন, ছায়া হালকা হবে।
+
+## ছবি তোলা
+- লেন্স মুছে নিন। মোবাইলের ছবি ঘোলা হওয়ার বড় কারণ ময়লা লেন্স।
+- একটু পেছনে গিয়ে ২x জুম দিন, যদি ফোনে আলাদা জুম লেন্স থাকে। খুব কাছ থেকে তুললে সোজা জিনিস বাঁকা দেখায়।
+- লেবেলের ওপর চাপ দিয়ে ফোকাস করুন, তারপর উজ্জ্বলতা সামান্য কমান।
+- সামনে, পেছনে, দুই পাশ, ওপর আর একটি কাছের ছবি তুলুন।
+
+## পাঠানো
+আসল ফাইল পাঠান। মেসেজিং অ্যাপ ছবি ছোট করে ফেলে। তাই Drive লিংক দিন, অথবা WhatsApp-এ Photo-র বদলে Document হিসেবে পাঠান।
+@@ ai-model-photos-guide | 2026-12-27 | model | bottle-after
+EN AI model photos for online stores: what works and what to watch
+AI models can replace a studio day for many products. Here is where they work well, where they fail, and what to check before you publish.
+An AI model photo starts with your real product photo. The person and the scene are generated, then the product is matched and retouched so it still looks like the thing you ship.
+
+## Where it works well
+- Tops, dresses, coats and other clothes with a clear shape
+- Bottles, jars and boxes held in a hand
+- Showing one model across a whole collection
+
+## Where it needs care
+- Small text on labels. AI often turns it into nonsense, so it must be rebuilt from the real label.
+- Fine jewelry, lace and complex patterns
+- Exact fit. A generated photo shows style, not how a size 10 sits on a real body.
+
+## Check before you publish
+- Count the buttons, straps and seams against the real product.
+- Read every word on the label.
+- Look at the hands and the point where they touch the product.
+- Compare the color with the real item in daylight.
+
+Be open with buyers. If the photo is generated, a size chart and at least one plain photo of the real product help prevent returns. Some marketplaces also have their own rules for generated images.
+BN অনলাইন শপের জন্য AI মডেল ফটো: কোথায় ভালো, কোথায় সাবধান
+অনেক প্রোডাক্টের জন্য AI মডেল স্টুডিওর খরচ বাঁচায়। কোথায় ভালো কাজ করে, কোথায় করে না, আর পোস্টের আগে কী মেলাবেন।
+AI মডেল ফটো শুরু হয় আপনার আসল প্রোডাক্টের ছবি থেকে। মানুষ আর দৃশ্যটা তৈরি করা হয়, তারপর প্রোডাক্টটি মিলিয়ে রিটাচ করা হয়, যাতে আসলটার মতোই দেখায়।
+
+## যেখানে ভালো কাজ করে
+- টপস, ড্রেস, কোটের মতো স্পষ্ট আকারের পোশাক
+- হাতে ধরা বোতল, জার বা বাক্স
+- পুরো কালেকশনে একই মডেল দেখাতে
+
+## যেখানে সাবধান হতে হয়
+- লেবেলের ছোট লেখা। AI প্রায়ই তা এলোমেলো করে ফেলে, তাই আসল লেবেল দেখে ঠিক করতে হয়।
+- সূক্ষ্ম গয়না, লেইস ও জটিল নকশা
+- আসল ফিটিং। তৈরি করা ছবি স্টাইল দেখায়, কোন সাইজ গায়ে কেমন বসবে তা নয়।
+
+## পোস্ট করার আগে মিলিয়ে নিন
+- বোতাম, ফিতা ও সেলাই আসল প্রোডাক্টের সাথে গুনে দেখুন।
+- লেবেলের প্রতিটি শব্দ পড়ুন।
+- হাত এবং হাত যেখানে প্রোডাক্ট ছুঁয়েছে, সে জায়গা দেখুন।
+- দিনের আলোয় আসল রঙের সাথে মেলান।
+
+ক্রেতার সাথে খোলামেলা থাকুন। সাইজ চার্ট আর আসল প্রোডাক্টের অন্তত একটি সাধারণ ছবি দিলে ফেরত আসা কমে। কিছু মার্কেটপ্লেসের AI ছবি নিয়ে আলাদা নিয়মও আছে।
+@@ facebook-shop-photos-that-sell | 2026-12-27 | social | shampoo
+EN Facebook shop photos: seven fixes that make people stop scrolling
+Most shop posts lose people in the first second. These fixes are quick and need no new photo shoot.
+People see your post on a phone, between a friend's wedding and a news clip. The photo has to explain itself before anyone reads a word.
+
+## Seven quick fixes
+- One product per image. Collages turn everything small.
+- Fill the frame. If the product covers less than half the image, crop.
+- Use a tall shape. A 4:5 image takes more of the phone screen than a wide one.
+- Keep words short: product name, price, one benefit.
+- Use the same corner for your logo every time, and keep it small.
+- Pick two brand colors and one font, and stay with them for a month.
+- Show the product in use in at least every third post.
+
+## Before you boost
+Look at the post on your own phone, at arm's length, for one second. If you cannot tell what is being sold, a boost will only show that problem to more people.
+BN ফেসবুক শপের ছবি: সাতটি সহজ বদল, যাতে মানুষ থেমে দেখে
+বেশিরভাগ পোস্ট প্রথম সেকেন্ডেই মানুষ হারায়। নতুন করে ছবি না তুলেও এই সাতটি জিনিস ঠিক করা যায়।
+মানুষ আপনার পোস্ট দেখে মোবাইলে, বন্ধুর বিয়ের ছবি আর খবরের মাঝখানে। তাই লেখা পড়ার আগেই ছবিটাকে বুঝিয়ে দিতে হবে কী বিক্রি হচ্ছে।
+
+## সাতটি সহজ বদল
+- এক ছবিতে একটি প্রোডাক্ট। কোলাজে সবকিছু ছোট হয়ে যায়।
+- ফ্রেম ভরে দিন। প্রোডাক্ট অর্ধেকের কম জায়গা নিলে ক্রপ করুন।
+- লম্বা মাপ নিন। ৪:৫ মাপের ছবি মোবাইলে বেশি জায়গা পায়।
+- লেখা কম রাখুন: নাম, দাম, একটি সুবিধা।
+- লোগো সবসময় একই কোনায়, ছোট করে।
+- দুটি রং আর একটি ফন্ট ঠিক করে অন্তত এক মাস সেটাই রাখুন।
+- প্রতি তিনটি পোস্টে অন্তত একটিতে ব্যবহার করার দৃশ্য দিন।
+
+## বুস্ট করার আগে
+নিজের মোবাইলে হাত লম্বা করে ধরে এক সেকেন্ড দেখুন। কী বিক্রি হচ্ছে বোঝা না গেলে বুস্ট দিয়ে লাভ নেই, সমস্যাটাই বেশি মানুষ দেখবে।
+@@ ghost-mannequin-explained | 2026-12-31 | product | coat-after
+EN What is a ghost mannequin photo, and when do you need one?
+The clothes look worn, but nobody is there. How the effect is made and what to photograph so it can be done.
+A ghost mannequin photo shows clothing with a body's shape but no visible body. The neck, sleeves and waist look full, and buyers can see the inside of the collar.
+
+## How it is made
+The clothing is photographed on a mannequin. Then the inside of the neck is photographed separately. In editing, the mannequin is removed and the inside photo is joined behind the collar.
+
+## What to photograph
+- Front and back on the mannequin, camera at chest height
+- The clothing turned inside out, or the inside of the back neck laid flat
+- The same light for every photo
+
+## When to use it
+Use it for shirts, jackets, dresses and coats where shape matters. T-shirts and knitwear often look fine laid flat. If you want to show mood and style, use a model photo as well.
+BN ঘোস্ট ম্যানিকুইন ছবি কী, কখন দরকার?
+কাপড় দেখে মনে হয় কেউ পরে আছে, অথচ কেউ নেই। কীভাবে করা হয় এবং এর জন্য কী কী ছবি তুলতে হবে।
+ঘোস্ট ম্যানিকুইন ছবিতে কাপড়ের শরীরের মতো আকার থাকে, কিন্তু শরীর দেখা যায় না। গলা, হাতা ও কোমর ভরাট লাগে, কলারের ভেতরটাও দেখা যায়।
+
+## কীভাবে করা হয়
+প্রথমে ম্যানিকুইনে কাপড় পরিয়ে ছবি তোলা হয়। তারপর গলার ভেতরের অংশের আলাদা ছবি। এডিটের সময় ম্যানিকুইন মুছে ভেতরের ছবিটি কলারের পেছনে জোড়া দেওয়া হয়।
+
+## কী কী ছবি তুলবেন
+- ম্যানিকুইনে সামনে ও পেছনের ছবি, ক্যামেরা বুকের সমান উচ্চতায়
+- কাপড় উল্টে, অথবা পেছনের গলার ভেতরের অংশ সমান করে রেখে একটি ছবি
+- সব ছবিতে একই আলো
+
+## কখন ব্যবহার করবেন
+শার্ট, জ্যাকেট, ড্রেস বা কোটের মতো কাপড়ে, যেখানে আকারটা গুরুত্বপূর্ণ। টি-শার্ট বা নিটওয়্যার সমান করে রেখে তুললেও চলে। স্টাইল দেখাতে চাইলে সাথে মডেল ফটোও দিন।
+@@ image-sizes-for-online-stores | 2027-01-04 | product | mask
+EN Image sizes for online stores: save one master, export the rest
+Stop resizing small files. Keep one large master image and make every other size from it.
+Blurry photos usually come from enlarging a small file. The fix is a habit: keep one large, clean master of every product, and export smaller copies from it.
+
+## The master file
+- At least 2,000 pixels on the longest side
+- The product cut out on its own layer, or a PNG with a transparent background
+- Saved with a name you can search, such as the SKU
+
+## The copies
+- Marketplace listing: a square on white, 2,000 by 2,000 pixels
+- Facebook and Instagram feed: 1,080 by 1,350 pixels
+- Stories and Reels covers: 1,080 by 1,920 pixels
+- Your own website: as large as the space it fills, saved as WebP or JPG
+
+## Keep pages quick
+Large files slow a page down on mobile data. For website images, try to stay under about 200 KB each. If a photo looks the same at 80% quality, use 80%.
+BN অনলাইন শপের ছবির মাপ: একটি বড় ফাইল রাখুন, বাকি সব সেখান থেকে
+ছোট ফাইল টেনে বড় করবেন না। একটি বড় মাস্টার ছবি রাখুন, অন্য সব মাপ সেখান থেকে বানান।
+ছবি ঘোলা হওয়ার বড় কারণ ছোট ফাইলকে বড় করা। সমাধান একটা অভ্যাস: প্রতিটি প্রোডাক্টের একটি বড়, পরিষ্কার মাস্টার ফাইল রাখা।
+
+## মাস্টার ফাইল
+- লম্বা দিকে কমপক্ষে ২,০০০ পিক্সেল
+- প্রোডাক্ট আলাদা লেয়ারে, অথবা স্বচ্ছ ব্যাকগ্রাউন্ডের PNG
+- খুঁজে পাওয়া যায় এমন নাম, যেমন SKU
+
+## অন্য মাপগুলো
+- মার্কেটপ্লেস: সাদা ব্যাকগ্রাউন্ডে বর্গাকার, ২,০০০ × ২,০০০ পিক্সেল
+- ফেসবুক ও ইনস্টাগ্রাম ফিড: ১,০৮০ × ১,৩৫০ পিক্সেল
+- স্টোরি ও রিলস কভার: ১,০৮০ × ১,৯২০ পিক্সেল
+- নিজের ওয়েবসাইট: যতটুকু জায়গায় দেখাবে ততটুকু, WebP বা JPG
+
+## পেজ দ্রুত রাখুন
+মোবাইল ডেটায় বড় ফাইল পেজ ধীর করে দেয়। ওয়েবসাইটের ছবি প্রতিটি ২০০ KB-এর নিচে রাখার চেষ্টা করুন। ৮০% মানে একই রকম দেখালে ৮০%-ই যথেষ্ট।

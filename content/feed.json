@@ -1,0 +1,374 @@
+{
+ "v": 1,
+ "updated": "2026-12-27T07:00:00Z",
+ "guides": [
+  {
+   "slug": "amazon-product-photo-rules",
+   "date": "2026-12-27",
+   "service": "product",
+   "img": "/img/mask.webp",
+   "en": {
+    "title": "Amazon product photo rules, explained simply",
+    "desc": "Pure white background, 85% of the frame, no text. What Amazon asks for in a main image and how to check yours in two minutes.",
+    "body": "Amazon can hide a listing from search when its main image breaks the rules, so the main image is the one to get right first.\n\n## What the main image needs\n- A pure white background, RGB 255, 255, 255. Light gray does not count.\n- The product fills about 85% of the frame.\n- The whole product is visible, with nothing cut off.\n- No text, logo, border or watermark added to the photo.\n- Only what the buyer receives. No props that are not included.\n- At least 1,000 pixels on the longest side, so the zoom works.\n\n## Check your own photo\nOpen the photo in any editor and use the color picker on each corner. If a corner reads 250 or 252 instead of 255, the background is not pure white. This happens often with photos shot on white paper, because paper is never perfectly white in a photo.\n\n## Where you have more freedom\nThe other images in the listing can show the product in use, its size next to a hand, close-ups and simple notes. Use them to answer the questions buyers ask: how big is it, what is it made of, what is in the box.\n\nRules change by category and country, so check the image page in Seller Central before you upload a large batch."
+   },
+   "bn": {
+    "title": "Amazon প্রোডাক্ট ছবির নিয়ম, সহজ ভাষায়",
+    "desc": "একদম সাদা ব্যাকগ্রাউন্ড, ফ্রেমের ৮৫% জুড়ে প্রোডাক্ট, কোনো লেখা নয়। মেইন ছবিতে Amazon কী চায়, দুই মিনিটে মিলিয়ে নিন।",
+    "body": "মেইন ছবি নিয়ম না মানলে Amazon সেই লিস্টিং সার্চ থেকে সরিয়ে দিতে পারে। তাই সবার আগে মেইন ছবিটাই ঠিক করা দরকার।\n\n## মেইন ছবিতে যা লাগবে\n- একদম সাদা ব্যাকগ্রাউন্ড, RGB 255, 255, 255। হালকা ধূসর হলে চলবে না।\n- ফ্রেমের প্রায় ৮৫% জুড়ে প্রোডাক্ট।\n- পুরো প্রোডাক্ট দেখা যাবে, কোনো অংশ কাটা পড়বে না।\n- ছবিতে আলাদা করে লেখা, লোগো, বর্ডার বা ওয়াটারমার্ক থাকবে না।\n- ক্রেতা যা পাবেন শুধু সেটাই। বাড়তি সাজসজ্জার জিনিস নয়।\n- লম্বা দিকে কমপক্ষে ১,০০০ পিক্সেল, তাহলে জুম কাজ করবে।\n\n## নিজের ছবি যাচাই করুন\nযেকোনো এডিটরে ছবিটি খুলে চার কোনায় কালার পিকার ধরুন। ২৫৫-এর বদলে ২৫০ বা ২৫২ দেখালে ব্যাকগ্রাউন্ড পুরোপুরি সাদা নয়। সাদা কাগজের ওপর তোলা ছবিতে এটা প্রায়ই হয়।\n\n## যেখানে স্বাধীনতা বেশি\nবাকি ছবিগুলোতে ব্যবহার করার দৃশ্য, হাতের পাশে মাপ, কাছ থেকে তোলা ছবি বা ছোট নোট দেওয়া যায়। ক্রেতার প্রশ্নের উত্তর দিন: কত বড়, কী দিয়ে তৈরি, বাক্সে কী থাকে।\n\nক্যাটাগরি ও দেশভেদে নিয়ম বদলায়। একসাথে অনেক ছবি আপলোডের আগে Seller Central-এর ছবির নিয়মটি দেখে নিন।"
+   }
+  },
+  {
+   "slug": "phone-product-photography",
+   "date": "2026-12-27",
+   "service": "product",
+   "img": "/img/serum.webp",
+   "en": {
+    "title": "How to take product photos with a phone",
+    "desc": "A window, a sheet of paper and a steady hand. Six habits that make phone photos much easier to edit well.",
+    "body": "You do not need a camera to sell online. You need a sharp photo with even light. Editing can fix a background, but it cannot bring back detail that was never captured.\n\n## Set up\n- Stand near a window, out of direct sun. Soft side light shows shape.\n- Turn off the room lights. Mixed light makes one side yellow and the other blue.\n- Put white paper on the side away from the window to brighten the shadows.\n\n## Shoot\n- Wipe the lens. A greasy lens is the most common reason for soft phone photos.\n- Step back and use 2x if your phone has a real zoom lens. Standing very close bends straight edges.\n- Tap on the label to focus, then lower the brightness slightly so white parts keep their detail.\n- Take the front, back, both sides, the top and one close-up.\n\n## Send\nSend the original files. Messaging apps shrink photos, so share a Drive link, or on WhatsApp choose Document instead of Photo."
+   },
+   "bn": {
+    "title": "মোবাইল দিয়ে প্রোডাক্টের ছবি তোলার নিয়ম",
+    "desc": "একটা জানালা, একটা সাদা কাগজ আর স্থির হাত। ছয়টি অভ্যাস, যাতে মোবাইলের ছবি এডিট করলেও দারুণ লাগে।",
+    "body": "অনলাইনে বিক্রি করতে ক্যামেরা লাগে না। লাগে পরিষ্কার ফোকাস আর সমান আলো। এডিট করে ব্যাকগ্রাউন্ড বদলানো যায়, কিন্তু ছবিতে যে ডিটেইল ওঠেইনি তা আর ফেরানো যায় না।\n\n## প্রস্তুতি\n- জানালার পাশে দাঁড়ান, তবে সরাসরি রোদে নয়। পাশের নরম আলোয় আকার ভালো বোঝা যায়।\n- ঘরের বাতি বন্ধ করুন। দুই রকম আলোয় এক পাশ হলুদ, আরেক পাশ নীল হয়ে যায়।\n- জানালার উল্টো পাশে সাদা কাগজ ধরুন, ছায়া হালকা হবে।\n\n## ছবি তোলা\n- লেন্স মুছে নিন। মোবাইলের ছবি ঘোলা হওয়ার বড় কারণ ময়লা লেন্স।\n- একটু পেছনে গিয়ে ২x জুম দিন, যদি ফোনে আলাদা জুম লেন্স থাকে। খুব কাছ থেকে তুললে সোজা জিনিস বাঁকা দেখায়।\n- লেবেলের ওপর চাপ দিয়ে ফোকাস করুন, তারপর উজ্জ্বলতা সামান্য কমান।\n- সামনে, পেছনে, দুই পাশ, ওপর আর একটি কাছের ছবি তুলুন।\n\n## পাঠানো\nআসল ফাইল পাঠান। মেসেজিং অ্যাপ ছবি ছোট করে ফেলে। তাই Drive লিংক দিন, অথবা WhatsApp-এ Photo-র বদলে Document হিসেবে পাঠান।"
+   }
+  },
+  {
+   "slug": "ai-model-photos-guide",
+   "date": "2026-12-27",
+   "service": "model",
+   "img": "/img/bottle-after.webp",
+   "en": {
+    "title": "AI model photos for online stores: what works and what to watch",
+    "desc": "AI models can replace a studio day for many products. Here is where they work well, where they fail, and what to check before you publish.",
+    "body": "An AI model photo starts with your real product photo. The person and the scene are generated, then the product is matched and retouched so it still looks like the thing you ship.\n\n## Where it works well\n- Tops, dresses, coats and other clothes with a clear shape\n- Bottles, jars and boxes held in a hand\n- Showing one model across a whole collection\n\n## Where it needs care\n- Small text on labels. AI often turns it into nonsense, so it must be rebuilt from the real label.\n- Fine jewelry, lace and complex patterns\n- Exact fit. A generated photo shows style, not how a size 10 sits on a real body.\n\n## Check before you publish\n- Count the buttons, straps and seams against the real product.\n- Read every word on the label.\n- Look at the hands and the point where they touch the product.\n- Compare the color with the real item in daylight.\n\nBe open with buyers. If the photo is generated, a size chart and at least one plain photo of the real product help prevent returns. Some marketplaces also have their own rules for generated images."
+   },
+   "bn": {
+    "title": "অনলাইন শপের জন্য AI মডেল ফটো: কোথায় ভালো, কোথায় সাবধান",
+    "desc": "অনেক প্রোডাক্টের জন্য AI মডেল স্টুডিওর খরচ বাঁচায়। কোথায় ভালো কাজ করে, কোথায় করে না, আর পোস্টের আগে কী মেলাবেন।",
+    "body": "AI মডেল ফটো শুরু হয় আপনার আসল প্রোডাক্টের ছবি থেকে। মানুষ আর দৃশ্যটা তৈরি করা হয়, তারপর প্রোডাক্টটি মিলিয়ে রিটাচ করা হয়, যাতে আসলটার মতোই দেখায়।\n\n## যেখানে ভালো কাজ করে\n- টপস, ড্রেস, কোটের মতো স্পষ্ট আকারের পোশাক\n- হাতে ধরা বোতল, জার বা বাক্স\n- পুরো কালেকশনে একই মডেল দেখাতে\n\n## যেখানে সাবধান হতে হয়\n- লেবেলের ছোট লেখা। AI প্রায়ই তা এলোমেলো করে ফেলে, তাই আসল লেবেল দেখে ঠিক করতে হয়।\n- সূক্ষ্ম গয়না, লেইস ও জটিল নকশা\n- আসল ফিটিং। তৈরি করা ছবি স্টাইল দেখায়, কোন সাইজ গায়ে কেমন বসবে তা নয়।\n\n## পোস্ট করার আগে মিলিয়ে নিন\n- বোতাম, ফিতা ও সেলাই আসল প্রোডাক্টের সাথে গুনে দেখুন।\n- লেবেলের প্রতিটি শব্দ পড়ুন।\n- হাত এবং হাত যেখানে প্রোডাক্ট ছুঁয়েছে, সে জায়গা দেখুন।\n- দিনের আলোয় আসল রঙের সাথে মেলান।\n\nক্রেতার সাথে খোলামেলা থাকুন। সাইজ চার্ট আর আসল প্রোডাক্টের অন্তত একটি সাধারণ ছবি দিলে ফেরত আসা কমে। কিছু মার্কেটপ্লেসের AI ছবি নিয়ে আলাদা নিয়মও আছে।"
+   }
+  },
+  {
+   "slug": "facebook-shop-photos-that-sell",
+   "date": "2026-12-27",
+   "service": "social",
+   "img": "/img/shampoo.webp",
+   "en": {
+    "title": "Facebook shop photos: seven fixes that make people stop scrolling",
+    "desc": "Most shop posts lose people in the first second. These fixes are quick and need no new photo shoot.",
+    "body": "People see your post on a phone, between a friend's wedding and a news clip. The photo has to explain itself before anyone reads a word.\n\n## Seven quick fixes\n- One product per image. Collages turn everything small.\n- Fill the frame. If the product covers less than half the image, crop.\n- Use a tall shape. A 4:5 image takes more of the phone screen than a wide one.\n- Keep words short: product name, price, one benefit.\n- Use the same corner for your logo every time, and keep it small.\n- Pick two brand colors and one font, and stay with them for a month.\n- Show the product in use in at least every third post.\n\n## Before you boost\nLook at the post on your own phone, at arm's length, for one second. If you cannot tell what is being sold, a boost will only show that problem to more people."
+   },
+   "bn": {
+    "title": "ফেসবুক শপের ছবি: সাতটি সহজ বদল, যাতে মানুষ থেমে দেখে",
+    "desc": "বেশিরভাগ পোস্ট প্রথম সেকেন্ডেই মানুষ হারায়। নতুন করে ছবি না তুলেও এই সাতটি জিনিস ঠিক করা যায়।",
+    "body": "মানুষ আপনার পোস্ট দেখে মোবাইলে, বন্ধুর বিয়ের ছবি আর খবরের মাঝখানে। তাই লেখা পড়ার আগেই ছবিটাকে বুঝিয়ে দিতে হবে কী বিক্রি হচ্ছে।\n\n## সাতটি সহজ বদল\n- এক ছবিতে একটি প্রোডাক্ট। কোলাজে সবকিছু ছোট হয়ে যায়।\n- ফ্রেম ভরে দিন। প্রোডাক্ট অর্ধেকের কম জায়গা নিলে ক্রপ করুন।\n- লম্বা মাপ নিন। ৪:৫ মাপের ছবি মোবাইলে বেশি জায়গা পায়।\n- লেখা কম রাখুন: নাম, দাম, একটি সুবিধা।\n- লোগো সবসময় একই কোনায়, ছোট করে।\n- দুটি রং আর একটি ফন্ট ঠিক করে অন্তত এক মাস সেটাই রাখুন।\n- প্রতি তিনটি পোস্টে অন্তত একটিতে ব্যবহার করার দৃশ্য দিন।\n\n## বুস্ট করার আগে\nনিজের মোবাইলে হাত লম্বা করে ধরে এক সেকেন্ড দেখুন। কী বিক্রি হচ্ছে বোঝা না গেলে বুস্ট দিয়ে লাভ নেই, সমস্যাটাই বেশি মানুষ দেখবে।"
+   }
+  },
+  {
+   "slug": "ghost-mannequin-explained",
+   "date": "2026-12-31",
+   "service": "product",
+   "img": "/img/coat-after.webp",
+   "en": {
+    "title": "What is a ghost mannequin photo, and when do you need one?",
+    "desc": "The clothes look worn, but nobody is there. How the effect is made and what to photograph so it can be done.",
+    "body": "A ghost mannequin photo shows clothing with a body's shape but no visible body. The neck, sleeves and waist look full, and buyers can see the inside of the collar.\n\n## How it is made\nThe clothing is photographed on a mannequin. Then the inside of the neck is photographed separately. In editing, the mannequin is removed and the inside photo is joined behind the collar.\n\n## What to photograph\n- Front and back on the mannequin, camera at chest height\n- The clothing turned inside out, or the inside of the back neck laid flat\n- The same light for every photo\n\n## When to use it\nUse it for shirts, jackets, dresses and coats where shape matters. T-shirts and knitwear often look fine laid flat. If you want to show mood and style, use a model photo as well."
+   },
+   "bn": {
+    "title": "ঘোস্ট ম্যানিকুইন ছবি কী, কখন দরকার?",
+    "desc": "কাপড় দেখে মনে হয় কেউ পরে আছে, অথচ কেউ নেই। কীভাবে করা হয় এবং এর জন্য কী কী ছবি তুলতে হবে।",
+    "body": "ঘোস্ট ম্যানিকুইন ছবিতে কাপড়ের শরীরের মতো আকার থাকে, কিন্তু শরীর দেখা যায় না। গলা, হাতা ও কোমর ভরাট লাগে, কলারের ভেতরটাও দেখা যায়।\n\n## কীভাবে করা হয়\nপ্রথমে ম্যানিকুইনে কাপড় পরিয়ে ছবি তোলা হয়। তারপর গলার ভেতরের অংশের আলাদা ছবি। এডিটের সময় ম্যানিকুইন মুছে ভেতরের ছবিটি কলারের পেছনে জোড়া দেওয়া হয়।\n\n## কী কী ছবি তুলবেন\n- ম্যানিকুইনে সামনে ও পেছনের ছবি, ক্যামেরা বুকের সমান উচ্চতায়\n- কাপড় উল্টে, অথবা পেছনের গলার ভেতরের অংশ সমান করে রেখে একটি ছবি\n- সব ছবিতে একই আলো\n\n## কখন ব্যবহার করবেন\nশার্ট, জ্যাকেট, ড্রেস বা কোটের মতো কাপড়ে, যেখানে আকারটা গুরুত্বপূর্ণ। টি-শার্ট বা নিটওয়্যার সমান করে রেখে তুললেও চলে। স্টাইল দেখাতে চাইলে সাথে মডেল ফটোও দিন।"
+   }
+  },
+  {
+   "slug": "image-sizes-for-online-stores",
+   "date": "2027-01-04",
+   "service": "product",
+   "img": "/img/mask.webp",
+   "en": {
+    "title": "Image sizes for online stores: save one master, export the rest",
+    "desc": "Stop resizing small files. Keep one large master image and make every other size from it.",
+    "body": "Blurry photos usually come from enlarging a small file. The fix is a habit: keep one large, clean master of every product, and export smaller copies from it.\n\n## The master file\n- At least 2,000 pixels on the longest side\n- The product cut out on its own layer, or a PNG with a transparent background\n- Saved with a name you can search, such as the SKU\n\n## The copies\n- Marketplace listing: a square on white, 2,000 by 2,000 pixels\n- Facebook and Instagram feed: 1,080 by 1,350 pixels\n- Stories and Reels covers: 1,080 by 1,920 pixels\n- Your own website: as large as the space it fills, saved as WebP or JPG\n\n## Keep pages quick\nLarge files slow a page down on mobile data. For website images, try to stay under about 200 KB each. If a photo looks the same at 80% quality, use 80%."
+   },
+   "bn": {
+    "title": "অনলাইন শপের ছবির মাপ: একটি বড় ফাইল রাখুন, বাকি সব সেখান থেকে",
+    "desc": "ছোট ফাইল টেনে বড় করবেন না। একটি বড় মাস্টার ছবি রাখুন, অন্য সব মাপ সেখান থেকে বানান।",
+    "body": "ছবি ঘোলা হওয়ার বড় কারণ ছোট ফাইলকে বড় করা। সমাধান একটা অভ্যাস: প্রতিটি প্রোডাক্টের একটি বড়, পরিষ্কার মাস্টার ফাইল রাখা।\n\n## মাস্টার ফাইল\n- লম্বা দিকে কমপক্ষে ২,০০০ পিক্সেল\n- প্রোডাক্ট আলাদা লেয়ারে, অথবা স্বচ্ছ ব্যাকগ্রাউন্ডের PNG\n- খুঁজে পাওয়া যায় এমন নাম, যেমন SKU\n\n## অন্য মাপগুলো\n- মার্কেটপ্লেস: সাদা ব্যাকগ্রাউন্ডে বর্গাকার, ২,০০০ × ২,০০০ পিক্সেল\n- ফেসবুক ও ইনস্টাগ্রাম ফিড: ১,০৮০ × ১,৩৫০ পিক্সেল\n- স্টোরি ও রিলস কভার: ১,০৮০ × ১,৯২০ পিক্সেল\n- নিজের ওয়েবসাইট: যতটুকু জায়গায় দেখাবে ততটুকু, WebP বা JPG\n\n## পেজ দ্রুত রাখুন\nমোবাইল ডেটায় বড় ফাইল পেজ ধীর করে দেয়। ওয়েবসাইটের ছবি প্রতিটি ২০০ KB-এর নিচে রাখার চেষ্টা করুন। ৮০% মানে একই রকম দেখালে ৮০%-ই যথেষ্ট।"
+   }
+  },
+  {
+   "slug": "product-color-matching",
+   "date": "2027-01-08",
+   "service": "product",
+   "img": "/img/knit-after.webp",
+   "en": {
+    "title": "Why your product looks a different color online, and how to fix it",
+    "desc": "Wrong color is a common reason for returns. Three causes and a simple way to match the real item.",
+    "body": "A buyer who orders dusty pink and receives salmon will send it back. Color problems start in the photo, and most have one of three causes.\n\n## The three causes\n- Mixed light. Window light is bluish, bulbs are yellowish, and the camera cannot fix both.\n- Automatic white balance. The phone changes it from shot to shot, so one shirt has five colors.\n- Editing by memory, on a bright screen, late at night.\n\n## A simple method\n- Put a plain white card next to the product in the first photo of each set.\n- Shoot the whole set in the same place and at the same time of day.\n- When editing, make the card neutral first, then copy that setting to the full set.\n- Hold the real product beside the screen in daylight and compare.\n\nScreens differ, so a perfect match for every buyer is not possible. Add the color name and one close-up in daylight, and most surprises disappear."
+   },
+   "bn": {
+    "title": "অনলাইনে প্রোডাক্টের রং আলাদা দেখায় কেন, সমাধান কী",
+    "desc": "ভুল রং প্রোডাক্ট ফেরত আসার একটি বড় কারণ। তিনটি কারণ আর মিলিয়ে নেওয়ার সহজ উপায়।",
+    "body": "যিনি হালকা গোলাপি অর্ডার করে কমলা ঘেঁষা রং পান, তিনি ফেরত দেবেন। রঙের সমস্যা শুরু হয় ছবি তোলার সময়েই।\n\n## তিনটি কারণ\n- দুই রকম আলো। জানালার আলো নীলচে, বাল্বের আলো হলদেটে। ক্যামেরা দুটো একসাথে সামলাতে পারে না।\n- অটো হোয়াইট ব্যালান্স। ফোন প্রতি ছবিতে এটা বদলায়, তাই একই শার্টের পাঁচ রকম রং হয়।\n- আসল প্রোডাক্ট না দেখে আন্দাজে এডিট করা।\n\n## সহজ পদ্ধতি\n- প্রতি সেটের প্রথম ছবিতে প্রোডাক্টের পাশে একটি সাদা কার্ড রাখুন।\n- পুরো সেট একই জায়গায়, একই সময়ে তুলুন।\n- এডিটে আগে কার্ডটিকে ঠিক সাদা করুন, তারপর একই সেটিং পুরো সেটে দিন।\n- দিনের আলোয় আসল প্রোডাক্ট স্ক্রিনের পাশে ধরে মেলান।\n\nসব ফোনের স্ক্রিন এক নয়, তাই শতভাগ মিল সম্ভব না। রঙের নাম আর দিনের আলোয় তোলা একটি কাছের ছবি দিলে ভুল বোঝাবুঝি অনেক কমে।"
+   }
+  },
+  {
+   "slug": "outsource-wedding-editing",
+   "date": "2027-01-12",
+   "service": "wedding",
+   "img": "",
+   "en": {
+    "title": "Outsourcing wedding photo editing without losing your style",
+    "desc": "How to brief an editor so the gallery still looks like your work, and what to test before you hand over a full wedding.",
+    "body": "Editing takes longer than the wedding itself. Handing it over works well when your editor knows exactly what your photos look like when they are finished.\n\n## What to send\n- 10 to 20 finished photos you are proud of, from different light: church, garden, evening\n- Your preset or catalog, if you use one\n- A short list of things you never want, such as heavy skin smoothing or orange skin\n- The number of photos you want delivered\n\n## Test first\nSend 20 photos from a wedding you already edited. Compare the editor's version with yours, side by side. Give notes once, clearly, and send the same 20 again. If the second round is close, send a full wedding.\n\n## Protect your files\nKeep your own backup until the couple has received everything. Send smart previews or copies, never your only originals. Agree in writing that the photos will not be published by the editor."
+   },
+   "bn": {
+    "title": "নিজের স্টাইল ঠিক রেখে ওয়েডিং ছবি এডিট করাবেন কীভাবে",
+    "desc": "এডিটরকে কী বুঝিয়ে দেবেন, আর পুরো বিয়ের ছবি দেওয়ার আগে কী পরীক্ষা করবেন।",
+    "body": "বিয়ের অনুষ্ঠানের চেয়ে ছবি এডিটে বেশি সময় যায়। কাজটা অন্যকে দেওয়া সহজ হয়, যদি এডিটর জানেন আপনার শেষ হওয়া ছবি দেখতে কেমন।\n\n## কী কী পাঠাবেন\n- আপনার পছন্দের ১০ থেকে ২০টি এডিট করা ছবি, আলাদা আলাদা আলোর\n- প্রিসেট বা ক্যাটালগ, যদি থাকে\n- যা কখনো চান না তার ছোট তালিকা, যেমন বেশি স্কিন স্মুথ বা কমলা ত্বক\n- কতটি ছবি ডেলিভারি চান\n\n## আগে পরীক্ষা\nআগেই এডিট করা একটি বিয়ের ২০টি ছবি দিন। আপনারটার পাশে রেখে তুলনা করুন। একবারে পরিষ্কার করে মতামত দিন, একই ২০টি আবার করান। দ্বিতীয়বারে কাছাকাছি এলে পুরো বিয়ে দিন।\n\n## ফাইল নিরাপদ রাখুন\nবর-কনে সব ছবি পাওয়া পর্যন্ত নিজের ব্যাকআপ রাখুন। একমাত্র আসল ফাইল কখনো পাঠাবেন না, কপি পাঠান। এডিটর ছবি কোথাও প্রকাশ করবেন না, এটা লিখিতভাবে ঠিক করে নিন।"
+   }
+  },
+  {
+   "slug": "one-month-content-plan",
+   "date": "2027-01-16",
+   "service": "social",
+   "img": "/img/mask.webp",
+   "en": {
+    "title": "A one-month Facebook content plan for a small shop",
+    "desc": "Twenty posts, five types, one afternoon of planning. A simple mix that does not feel like shouting.",
+    "body": "Posting every day without a plan leads to twenty price posts in a row. A simple mix keeps the page useful, and people come back to a useful page.\n\n## Five types of post\n- Product: one item, one photo, the price\n- In use: the product in someone's hands or home\n- Proof: how it is packed, made or checked\n- Help: how to choose a size, how to wash it, how long it lasts\n- Offer: a bundle or a deadline, at most once a week\n\n## A week that works\n- Saturday: product\n- Sunday: help\n- Tuesday: in use\n- Wednesday: proof\n- Thursday: offer or product\n\nFour weeks of this gives you twenty posts. Design them together in one sitting, with the same two colors and one font, and schedule them in Meta Business Suite.\n\n## After a month\nLook at messages, not likes. Make more of the post types that brought questions about price and delivery, and drop the ones that brought silence."
+   },
+   "bn": {
+    "title": "ছোট শপের জন্য এক মাসের ফেসবুক পোস্ট প্ল্যান",
+    "desc": "বিশটি পোস্ট, পাঁচ ধরন, এক বিকেলের পরিকল্পনা। পেজ যেন শুধু দামের তালিকা না হয়ে যায়।",
+    "body": "পরিকল্পনা ছাড়া প্রতিদিন পোস্ট করলে টানা বিশটা দামের পোস্ট হয়ে যায়। একটু মিশিয়ে দিলে পেজটা কাজের মনে হয়, মানুষও ফিরে আসে।\n\n## পাঁচ ধরনের পোস্ট\n- প্রোডাক্ট: একটি জিনিস, একটি ছবি, দাম\n- ব্যবহার: কারও হাতে বা ঘরে প্রোডাক্টটি\n- বিশ্বাস: কীভাবে প্যাক, তৈরি বা পরীক্ষা করা হয়\n- সাহায্য: সাইজ বাছাই, ধোয়ার নিয়ম, কতদিন টেকে\n- অফার: কম্বো বা সময়সীমা, সপ্তাহে একবারের বেশি নয়\n\n## একটি সপ্তাহ\n- শনিবার: প্রোডাক্ট\n- রবিবার: সাহায্য\n- মঙ্গলবার: ব্যবহার\n- বুধবার: বিশ্বাস\n- বৃহস্পতিবার: অফার বা প্রোডাক্ট\n\nচার সপ্তাহে বিশটি পোস্ট হয়ে যায়। একই দুটি রং আর একটি ফন্ট দিয়ে সব একসাথে ডিজাইন করুন, তারপর Meta Business Suite-এ শিডিউল করে রাখুন।\n\n## এক মাস পরে\nলাইক নয়, মেসেজ দেখুন। যে ধরনের পোস্টে মানুষ দাম ও ডেলিভারি জানতে চেয়েছে, সেগুলো বাড়ান।"
+   }
+  },
+  {
+   "slug": "natural-shadows-product-photos",
+   "date": "2027-01-20",
+   "service": "product",
+   "img": "/img/bottle-before.webp",
+   "en": {
+    "title": "Natural shadow, drop shadow or none? Choosing for product photos",
+    "desc": "A product with no shadow looks like it is floating. Which shadow to use for which place.",
+    "body": "After a background is removed, a product can look like a sticker. A shadow puts it back on a surface. The right kind depends on where the photo will be used.\n\n## Natural shadow\nThe real shadow from the photo is kept, or painted softly where the product touches the surface. It suits bottles, shoes, furniture and most listings. It is quiet and believable.\n\n## Reflection\nA faint mirror image below the product. It suits perfume, watches and electronics. On clothes it looks strange.\n\n## Drop shadow\nAn even shadow behind the product, as if it hangs in front of a wall. It suits flat items such as cards and phone cases. On standing products it looks artificial.\n\n## None\nUse no shadow when a marketplace or a printer asks for a clean cutout, or when the product will be placed on many different backgrounds.\n\nWhatever you choose, use the same one across the whole store. Buyers notice when half the products float and half stand."
+   },
+   "bn": {
+    "title": "ন্যাচারাল শ্যাডো, ড্রপ শ্যাডো, নাকি কিছুই না?",
+    "desc": "ছায়া ছাড়া প্রোডাক্ট ভাসছে বলে মনে হয়। কোথায় কোন ছায়া মানায় জেনে নিন।",
+    "body": "ব্যাকগ্রাউন্ড সরানোর পর প্রোডাক্ট স্টিকারের মতো লাগতে পারে। ছায়া দিলে মনে হয় কোথাও রাখা আছে। কোন ছায়া দেবেন তা নির্ভর করে ছবিটা কোথায় যাবে তার ওপর।\n\n## ন্যাচারাল শ্যাডো\nছবির আসল ছায়া রাখা হয়, অথবা প্রোডাক্ট যেখানে মাটি ছুঁয়েছে সেখানে হালকা করে আঁকা হয়। বোতল, জুতা, ফার্নিচার আর বেশিরভাগ লিস্টিংয়ে মানায়।\n\n## রিফ্লেকশন\nনিচে আয়নার মতো হালকা প্রতিচ্ছবি। পারফিউম, ঘড়ি, ইলেকট্রনিকসে ভালো লাগে, কাপড়ে নয়।\n\n## ড্রপ শ্যাডো\nপেছনে সমান ছায়া, যেন দেয়ালের সামনে ঝুলছে। কার্ড বা ফোন কভারের মতো চ্যাপ্টা জিনিসে মানায়। দাঁড়ানো প্রোডাক্টে কৃত্রিম লাগে।\n\n## ছায়া ছাড়া\nমার্কেটপ্লেস বা প্রেস পরিষ্কার কাটআউট চাইলে, অথবা একই ছবি অনেক ব্যাকগ্রাউন্ডে বসাতে হলে।\n\nযেটাই নিন, পুরো স্টোরে একই রাখুন।"
+   }
+  },
+  {
+   "slug": "brief-a-photo-editor",
+   "date": "2027-01-24",
+   "service": "product",
+   "img": "/img/coat-after.webp",
+   "en": {
+    "title": "How to brief a photo editor and get it right the first time",
+    "desc": "One reference image saves three rounds of changes. A short checklist you can copy.",
+    "body": "Most extra rounds happen because two people imagine different things. A clear brief takes five minutes and saves days.\n\n## Copy this checklist\n- Where will the images be used? Amazon, your website, Facebook ads?\n- What size and file type do you need?\n- What background? White, transparent, a color code, a scene?\n- One image that looks the way you want yours to look\n- What must not change? Label, color, logo, texture?\n- How many photos, and by which date?\n- How should files be named?\n\n## Give useful feedback\nPoint at a place and say what should be different. \"The left sleeve is too dark, match the right one\" can be done in minutes. \"Make it pop\" cannot.\n\nCollect all your notes and send them once. Notes that arrive one by one often cancel each other out.\n\n## Start small\nAsk for two or three photos first. When they are right, approve them as the standard for the rest of the set."
+   },
+   "bn": {
+    "title": "ফটো এডিটরকে কাজ বোঝাবেন কীভাবে, যাতে প্রথমবারেই ঠিক হয়",
+    "desc": "একটি নমুনা ছবি তিনবারের সংশোধন বাঁচায়। কপি করে নেওয়ার মতো ছোট চেকলিস্ট।",
+    "body": "বারবার সংশোধন হয় কারণ দুজন মানুষ মনে মনে দুই রকম ছবি ভাবেন। পাঁচ মিনিটের পরিষ্কার নির্দেশনা কয়েক দিন বাঁচায়।\n\n## এই চেকলিস্ট কপি করুন\n- ছবি কোথায় যাবে? Amazon, ওয়েবসাইট, নাকি ফেসবুক অ্যাড?\n- কোন মাপ ও ফাইল টাইপ লাগবে?\n- ব্যাকগ্রাউন্ড কেমন? সাদা, স্বচ্ছ, নির্দিষ্ট রং, নাকি দৃশ্য?\n- যেমন চান তেমন একটি নমুনা ছবি\n- কী বদলানো যাবে না? লেবেল, রং, লোগো, টেক্সচার?\n- কতটি ছবি, কবের মধ্যে?\n- ফাইলের নাম কেমন হবে?\n\n## কাজের মতামত দিন\nজায়গা দেখিয়ে বলুন কী বদলাতে হবে। \"বাঁ হাতা বেশি গাঢ়, ডান হাতার মতো করুন\" বললে কয়েক মিনিটেই হয়ে যায়। \"আরও সুন্দর করুন\" বললে হয় না।\n\nসব মতামত একসাথে পাঠান। একটা একটা করে পাঠালে একটার সাথে আরেকটা মেলে না।\n\n## ছোট করে শুরু করুন\nআগে দুই-তিনটি ছবি করান। ঠিক হলে সেটাকেই বাকি সব ছবির মান হিসেবে ধরুন।"
+   }
+  },
+  {
+   "slug": "simple-brand-look",
+   "date": "2027-01-28",
+   "service": "social",
+   "img": "/img/knit-after.webp",
+   "en": {
+    "title": "Give your small shop a brand look in one evening",
+    "desc": "Two colors, two fonts, one photo style. The smallest brand kit that still works.",
+    "body": "A brand look is a set of choices you stop changing. You can make them in one evening and use them for years.\n\n## Choose four things\n- One main color and one quiet color. Take them from your product or packaging.\n- One font for headings and one for text. They must be readable on a phone.\n- One photo style: white and clean, or warm and in use. Do not switch between posts.\n- One place for the logo, always the same size.\n\n## Write them down\nPut the color codes, font names and two example images on a single page. Send that page to anyone who designs for you. It removes most of the questions.\n\n## Test it\nOpen your page and look at the last nine posts together, without reading. If a stranger could tell they come from one shop, the look works. If they look like nine shops, simplify.\n\nA logo can come later. Consistency does more for a small shop than a perfect logo."
+   },
+   "bn": {
+    "title": "এক সন্ধ্যায় ছোট শপের ব্র্যান্ড লুক",
+    "desc": "দুটি রং, দুটি ফন্ট, একটি ছবির স্টাইল। সবচেয়ে ছোট ব্র্যান্ড কিট, যা সত্যিই কাজ করে।",
+    "body": "ব্র্যান্ড লুক মানে কিছু সিদ্ধান্ত, যা আপনি আর বারবার বদলাবেন না। এক সন্ধ্যাতেই ঠিক করা যায়, চলে বছরের পর বছর।\n\n## চারটি জিনিস ঠিক করুন\n- একটি মূল রং আর একটি শান্ত রং। প্রোডাক্ট বা প্যাকেট থেকে নিন।\n- শিরোনামের জন্য একটি ফন্ট, লেখার জন্য একটি। মোবাইলে যেন পড়া যায়।\n- একটি ছবির স্টাইল: সাদা পরিষ্কার, অথবা উষ্ণ ব্যবহারের দৃশ্য। পোস্টে পোস্টে বদলাবেন না।\n- লোগোর একটি জায়গা, সবসময় একই মাপে।\n\n## লিখে রাখুন\nরঙের কোড, ফন্টের নাম আর দুটি নমুনা ছবি এক পাতায় রাখুন। যিনি ডিজাইন করবেন তাঁকে পাতাটি দিন, বেশিরভাগ প্রশ্ন আর থাকবে না।\n\n## পরীক্ষা করুন\nপেজের শেষ নয়টি পোস্ট একসাথে দেখুন, না পড়ে। অচেনা কেউ যদি বোঝে সব এক দোকানের, তাহলে লুক ঠিক আছে। নয় দোকানের মতো লাগলে আরও সহজ করুন।\n\nলোগো পরে হলেও চলে। ছোট শপের জন্য নিখুঁত লোগোর চেয়ে সব পোস্ট একই রকম হওয়া বেশি কাজের।"
+   }
+  }
+ ],
+ "tips": [
+  {
+   "en": "Wipe your phone lens before every product shoot.",
+   "bn": "প্রোডাক্টের ছবি তোলার আগে প্রতিবার ফোনের লেন্স মুছে নিন।"
+  },
+  {
+   "en": "Shoot beside a window and turn the room lights off.",
+   "bn": "জানালার পাশে ছবি তুলুন, ঘরের বাতি বন্ধ রাখুন।"
+  },
+  {
+   "en": "Leave empty space around the product. Cropping is easy, adding space is not.",
+   "bn": "প্রোডাক্টের চারপাশে একটু ফাঁকা রাখুন। কাটা সহজ, জায়গা বাড়ানো কঠিন।"
+  },
+  {
+   "en": "Send photos on WhatsApp as a document to keep full quality.",
+   "bn": "WhatsApp-এ ছবি Document হিসেবে পাঠান, মান ঠিক থাকবে।"
+  },
+  {
+   "en": "Put a white card in the first photo of each set. It makes color matching easy.",
+   "bn": "প্রতি সেটের প্রথম ছবিতে একটি সাদা কার্ড রাখুন, রং মেলানো সহজ হবে।"
+  },
+  {
+   "en": "Steam clothes before you shoot. Creases take longer to edit than to iron.",
+   "bn": "ছবি তোলার আগে কাপড় ইস্ত্রি করুন। ভাঁজ এডিট করতে সময় বেশি লাগে।"
+  },
+  {
+   "en": "Keep one large master file of every product photo.",
+   "bn": "প্রতিটি প্রোডাক্টের একটি বড় মাস্টার ফাইল রেখে দিন।"
+  },
+  {
+   "en": "Use the same angle for every product in a category.",
+   "bn": "একই ধরনের সব প্রোডাক্ট একই কোণ থেকে তুলুন।"
+  },
+  {
+   "en": "Show the size: put the product in a hand or next to something familiar.",
+   "bn": "মাপ বোঝান: হাতে ধরে বা চেনা কিছুর পাশে রেখে তুলুন।"
+  },
+  {
+   "en": "One product per ad image. Collages get lost on a phone.",
+   "bn": "বিজ্ঞাপনের এক ছবিতে একটি প্রোডাক্ট। কোলাজ মোবাইলে বোঝা যায় না।"
+  },
+  {
+   "en": "Hold the phone at the height of the product, not above it.",
+   "bn": "ফোন প্রোডাক্টের সমান উচ্চতায় ধরুন, ওপর থেকে নয়।"
+  },
+  {
+   "en": "Read every word on the label before you publish an AI image.",
+   "bn": "AI ছবি পোস্ট করার আগে লেবেলের প্রতিটি শব্দ পড়ুন।"
+  },
+  {
+   "en": "Name files by SKU. You will thank yourself at 500 photos.",
+   "bn": "ফাইলের নাম SKU দিয়ে রাখুন। ৫০০ ছবি হলে কাজে লাগবে।"
+  },
+  {
+   "en": "Use the 4:5 shape for feed posts. It fills more of the screen.",
+   "bn": "ফিড পোস্টে ৪:৫ মাপ দিন, মোবাইলে বেশি জায়গা পায়।"
+  },
+  {
+   "en": "Take one more photo from further back. You will often use that one.",
+   "bn": "একটু পেছন থেকে আরেকটি ছবি তুলুন। অনেক সময় সেটাই কাজে লাগে।"
+  },
+  {
+   "en": "Check your listing photos on a phone, not only on a computer.",
+   "bn": "লিস্টিংয়ের ছবি শুধু কম্পিউটারে নয়, মোবাইলেও দেখুন।"
+  },
+  {
+   "en": "Glass and metal: shoot them with a large white sheet in front, so they reflect something clean.",
+   "bn": "কাচ ও ধাতু: সামনে বড় সাদা কাগজ ধরুন, প্রতিফলন পরিষ্কার হবে।"
+  },
+  {
+   "en": "Choose two brand colors and keep them for a month.",
+   "bn": "দুটি ব্র্যান্ড রং ঠিক করে অন্তত এক মাস সেটাই রাখুন।"
+  },
+  {
+   "en": "Show the back of the product. Buyers look for it.",
+   "bn": "প্রোডাক্টের পেছনের ছবিও দিন। ক্রেতারা সেটা খোঁজেন।"
+  },
+  {
+   "en": "Give an editor one reference image. It saves rounds of changes.",
+   "bn": "এডিটরকে একটি নমুনা ছবি দিন, বারবার সংশোধন লাগবে না।"
+  },
+  {
+   "en": "Do not use flash on shiny packaging.",
+   "bn": "চকচকে প্যাকেটে ফ্ল্যাশ ব্যবহার করবেন না।"
+  },
+  {
+   "en": "Put the price in the post. It saves you twenty messages.",
+   "bn": "পোস্টে দাম লিখে দিন, বিশটা মেসেজ বাঁচবে।"
+  },
+  {
+   "en": "Remove price stickers and dust before you shoot.",
+   "bn": "ছবি তোলার আগে দামের স্টিকার ও ধুলা সরান।"
+  },
+  {
+   "en": "Photograph the texture up close at least once.",
+   "bn": "অন্তত একটি ছবিতে কাপড় বা উপাদানের টেক্সচার কাছ থেকে দেখান।"
+  },
+  {
+   "en": "Use one model across a collection. It makes a small shop look planned.",
+   "bn": "পুরো কালেকশনে একই মডেল রাখুন, ছোট শপও গোছানো লাগে।"
+  },
+  {
+   "en": "Your first image earns the click. The second should answer a question.",
+   "bn": "প্রথম ছবি ক্লিক আনে, দ্বিতীয় ছবি যেন প্রশ্নের উত্তর দেয়।"
+  },
+  {
+   "en": "Keep backgrounds quiet. The product should be the brightest thing in the photo.",
+   "bn": "ব্যাকগ্রাউন্ড শান্ত রাখুন। ছবিতে প্রোডাক্টই যেন সবচেয়ে উজ্জ্বল হয়।"
+  },
+  {
+   "en": "Back up your originals in two places.",
+   "bn": "আসল ছবি দুই জায়গায় ব্যাকআপ রাখুন।"
+  },
+  {
+   "en": "Collect your feedback and send it once, in a list.",
+   "bn": "সব মতামত একসাথে তালিকা করে একবারে পাঠান।"
+  },
+  {
+   "en": "Show how you pack an order. It builds trust faster than a slogan.",
+   "bn": "অর্ডার কীভাবে প্যাক করেন দেখান। স্লোগানের চেয়ে বেশি বিশ্বাস আনে।"
+  },
+  {
+   "en": "Replace your oldest listing photo this week.",
+   "bn": "এই সপ্তাহে সবচেয়ে পুরোনো লিস্টিং ছবিটি বদলে ফেলুন।"
+  }
+ ],
+ "works": [
+  {
+   "id": "bottle",
+   "service": "model",
+   "before": "/img/bottle-before.webp",
+   "after": "/img/bottle-after.webp",
+   "en": "Supplement bottle, AI model",
+   "bn": "সাপ্লিমেন্ট বোতল, AI মডেল"
+  },
+  {
+   "id": "coat",
+   "service": "model",
+   "before": "/img/coat-before.webp",
+   "after": "/img/coat-after.webp",
+   "en": "Trench coat, AI model",
+   "bn": "ট্রেঞ্চ কোট, AI মডেল"
+  },
+  {
+   "id": "knit",
+   "service": "model",
+   "before": "/img/knit-before.webp",
+   "after": "/img/knit-after.webp",
+   "en": "Blue knit, same model",
+   "bn": "নীল নিট, একই মডেল"
+  },
+  {
+   "id": "mask",
+   "service": "product",
+   "before": "",
+   "after": "/img/mask.webp",
+   "en": "Hair mask scene for Niboi",
+   "bn": "নিবই শপের হেয়ার মাস্ক"
+  },
+  {
+   "id": "shampoo",
+   "service": "product",
+   "before": "",
+   "after": "/img/shampoo.webp",
+   "en": "Shampoo scene for Niboi",
+   "bn": "নিবই শপের শ্যাম্পু"
+  },
+  {
+   "id": "serum",
+   "service": "product",
+   "before": "",
+   "after": "/img/serum.webp",
+   "en": "Hair serum scene for Niboi",
+   "bn": "নিবই শপের হেয়ার সিরাম"
+  }
+ ]
+}

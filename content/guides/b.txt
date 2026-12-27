@@ -1,0 +1,220 @@
+@@ product-color-matching | 2027-01-08 | product | knit-after
+EN Why your product looks a different color online, and how to fix it
+Wrong color is a common reason for returns. Three causes and a simple way to match the real item.
+A buyer who orders dusty pink and receives salmon will send it back. Color problems start in the photo, and most have one of three causes.
+
+## The three causes
+- Mixed light. Window light is bluish, bulbs are yellowish, and the camera cannot fix both.
+- Automatic white balance. The phone changes it from shot to shot, so one shirt has five colors.
+- Editing by memory, on a bright screen, late at night.
+
+## A simple method
+- Put a plain white card next to the product in the first photo of each set.
+- Shoot the whole set in the same place and at the same time of day.
+- When editing, make the card neutral first, then copy that setting to the full set.
+- Hold the real product beside the screen in daylight and compare.
+
+Screens differ, so a perfect match for every buyer is not possible. Add the color name and one close-up in daylight, and most surprises disappear.
+BN অনলাইনে প্রোডাক্টের রং আলাদা দেখায় কেন, সমাধান কী
+ভুল রং প্রোডাক্ট ফেরত আসার একটি বড় কারণ। তিনটি কারণ আর মিলিয়ে নেওয়ার সহজ উপায়।
+যিনি হালকা গোলাপি অর্ডার করে কমলা ঘেঁষা রং পান, তিনি ফেরত দেবেন। রঙের সমস্যা শুরু হয় ছবি তোলার সময়েই।
+
+## তিনটি কারণ
+- দুই রকম আলো। জানালার আলো নীলচে, বাল্বের আলো হলদেটে। ক্যামেরা দুটো একসাথে সামলাতে পারে না।
+- অটো হোয়াইট ব্যালান্স। ফোন প্রতি ছবিতে এটা বদলায়, তাই একই শার্টের পাঁচ রকম রং হয়।
+- আসল প্রোডাক্ট না দেখে আন্দাজে এডিট করা।
+
+## সহজ পদ্ধতি
+- প্রতি সেটের প্রথম ছবিতে প্রোডাক্টের পাশে একটি সাদা কার্ড রাখুন।
+- পুরো সেট একই জায়গায়, একই সময়ে তুলুন।
+- এডিটে আগে কার্ডটিকে ঠিক সাদা করুন, তারপর একই সেটিং পুরো সেটে দিন।
+- দিনের আলোয় আসল প্রোডাক্ট স্ক্রিনের পাশে ধরে মেলান।
+
+সব ফোনের স্ক্রিন এক নয়, তাই শতভাগ মিল সম্ভব না। রঙের নাম আর দিনের আলোয় তোলা একটি কাছের ছবি দিলে ভুল বোঝাবুঝি অনেক কমে।
+@@ outsource-wedding-editing | 2027-01-12 | wedding | 
+EN Outsourcing wedding photo editing without losing your style
+How to brief an editor so the gallery still looks like your work, and what to test before you hand over a full wedding.
+Editing takes longer than the wedding itself. Handing it over works well when your editor knows exactly what your photos look like when they are finished.
+
+## What to send
+- 10 to 20 finished photos you are proud of, from different light: church, garden, evening
+- Your preset or catalog, if you use one
+- A short list of things you never want, such as heavy skin smoothing or orange skin
+- The number of photos you want delivered
+
+## Test first
+Send 20 photos from a wedding you already edited. Compare the editor's version with yours, side by side. Give notes once, clearly, and send the same 20 again. If the second round is close, send a full wedding.
+
+## Protect your files
+Keep your own backup until the couple has received everything. Send smart previews or copies, never your only originals. Agree in writing that the photos will not be published by the editor.
+BN নিজের স্টাইল ঠিক রেখে ওয়েডিং ছবি এডিট করাবেন কীভাবে
+এডিটরকে কী বুঝিয়ে দেবেন, আর পুরো বিয়ের ছবি দেওয়ার আগে কী পরীক্ষা করবেন।
+বিয়ের অনুষ্ঠানের চেয়ে ছবি এডিটে বেশি সময় যায়। কাজটা অন্যকে দেওয়া সহজ হয়, যদি এডিটর জানেন আপনার শেষ হওয়া ছবি দেখতে কেমন।
+
+## কী কী পাঠাবেন
+- আপনার পছন্দের ১০ থেকে ২০টি এডিট করা ছবি, আলাদা আলাদা আলোর
+- প্রিসেট বা ক্যাটালগ, যদি থাকে
+- যা কখনো চান না তার ছোট তালিকা, যেমন বেশি স্কিন স্মুথ বা কমলা ত্বক
+- কতটি ছবি ডেলিভারি চান
+
+## আগে পরীক্ষা
+আগেই এডিট করা একটি বিয়ের ২০টি ছবি দিন। আপনারটার পাশে রেখে তুলনা করুন। একবারে পরিষ্কার করে মতামত দিন, একই ২০টি আবার করান। দ্বিতীয়বারে কাছাকাছি এলে পুরো বিয়ে দিন।
+
+## ফাইল নিরাপদ রাখুন
+বর-কনে সব ছবি পাওয়া পর্যন্ত নিজের ব্যাকআপ রাখুন। একমাত্র আসল ফাইল কখনো পাঠাবেন না, কপি পাঠান। এডিটর ছবি কোথাও প্রকাশ করবেন না, এটা লিখিতভাবে ঠিক করে নিন।
+@@ one-month-content-plan | 2027-01-16 | social | mask
+EN A one-month Facebook content plan for a small shop
+Twenty posts, five types, one afternoon of planning. A simple mix that does not feel like shouting.
+Posting every day without a plan leads to twenty price posts in a row. A simple mix keeps the page useful, and people come back to a useful page.
+
+## Five types of post
+- Product: one item, one photo, the price
+- In use: the product in someone's hands or home
+- Proof: how it is packed, made or checked
+- Help: how to choose a size, how to wash it, how long it lasts
+- Offer: a bundle or a deadline, at most once a week
+
+## A week that works
+- Saturday: product
+- Sunday: help
+- Tuesday: in use
+- Wednesday: proof
+- Thursday: offer or product
+
+Four weeks of this gives you twenty posts. Design them together in one sitting, with the same two colors and one font, and schedule them in Meta Business Suite.
+
+## After a month
+Look at messages, not likes. Make more of the post types that brought questions about price and delivery, and drop the ones that brought silence.
+BN ছোট শপের জন্য এক মাসের ফেসবুক পোস্ট প্ল্যান
+বিশটি পোস্ট, পাঁচ ধরন, এক বিকেলের পরিকল্পনা। পেজ যেন শুধু দামের তালিকা না হয়ে যায়।
+পরিকল্পনা ছাড়া প্রতিদিন পোস্ট করলে টানা বিশটা দামের পোস্ট হয়ে যায়। একটু মিশিয়ে দিলে পেজটা কাজের মনে হয়, মানুষও ফিরে আসে।
+
+## পাঁচ ধরনের পোস্ট
+- প্রোডাক্ট: একটি জিনিস, একটি ছবি, দাম
+- ব্যবহার: কারও হাতে বা ঘরে প্রোডাক্টটি
+- বিশ্বাস: কীভাবে প্যাক, তৈরি বা পরীক্ষা করা হয়
+- সাহায্য: সাইজ বাছাই, ধোয়ার নিয়ম, কতদিন টেকে
+- অফার: কম্বো বা সময়সীমা, সপ্তাহে একবারের বেশি নয়
+
+## একটি সপ্তাহ
+- শনিবার: প্রোডাক্ট
+- রবিবার: সাহায্য
+- মঙ্গলবার: ব্যবহার
+- বুধবার: বিশ্বাস
+- বৃহস্পতিবার: অফার বা প্রোডাক্ট
+
+চার সপ্তাহে বিশটি পোস্ট হয়ে যায়। একই দুটি রং আর একটি ফন্ট দিয়ে সব একসাথে ডিজাইন করুন, তারপর Meta Business Suite-এ শিডিউল করে রাখুন।
+
+## এক মাস পরে
+লাইক নয়, মেসেজ দেখুন। যে ধরনের পোস্টে মানুষ দাম ও ডেলিভারি জানতে চেয়েছে, সেগুলো বাড়ান।
+@@ natural-shadows-product-photos | 2027-01-20 | product | bottle-before
+EN Natural shadow, drop shadow or none? Choosing for product photos
+A product with no shadow looks like it is floating. Which shadow to use for which place.
+After a background is removed, a product can look like a sticker. A shadow puts it back on a surface. The right kind depends on where the photo will be used.
+
+## Natural shadow
+The real shadow from the photo is kept, or painted softly where the product touches the surface. It suits bottles, shoes, furniture and most listings. It is quiet and believable.
+
+## Reflection
+A faint mirror image below the product. It suits perfume, watches and electronics. On clothes it looks strange.
+
+## Drop shadow
+An even shadow behind the product, as if it hangs in front of a wall. It suits flat items such as cards and phone cases. On standing products it looks artificial.
+
+## None
+Use no shadow when a marketplace or a printer asks for a clean cutout, or when the product will be placed on many different backgrounds.
+
+Whatever you choose, use the same one across the whole store. Buyers notice when half the products float and half stand.
+BN ন্যাচারাল শ্যাডো, ড্রপ শ্যাডো, নাকি কিছুই না?
+ছায়া ছাড়া প্রোডাক্ট ভাসছে বলে মনে হয়। কোথায় কোন ছায়া মানায় জেনে নিন।
+ব্যাকগ্রাউন্ড সরানোর পর প্রোডাক্ট স্টিকারের মতো লাগতে পারে। ছায়া দিলে মনে হয় কোথাও রাখা আছে। কোন ছায়া দেবেন তা নির্ভর করে ছবিটা কোথায় যাবে তার ওপর।
+
+## ন্যাচারাল শ্যাডো
+ছবির আসল ছায়া রাখা হয়, অথবা প্রোডাক্ট যেখানে মাটি ছুঁয়েছে সেখানে হালকা করে আঁকা হয়। বোতল, জুতা, ফার্নিচার আর বেশিরভাগ লিস্টিংয়ে মানায়।
+
+## রিফ্লেকশন
+নিচে আয়নার মতো হালকা প্রতিচ্ছবি। পারফিউম, ঘড়ি, ইলেকট্রনিকসে ভালো লাগে, কাপড়ে নয়।
+
+## ড্রপ শ্যাডো
+পেছনে সমান ছায়া, যেন দেয়ালের সামনে ঝুলছে। কার্ড বা ফোন কভারের মতো চ্যাপ্টা জিনিসে মানায়। দাঁড়ানো প্রোডাক্টে কৃত্রিম লাগে।
+
+## ছায়া ছাড়া
+মার্কেটপ্লেস বা প্রেস পরিষ্কার কাটআউট চাইলে, অথবা একই ছবি অনেক ব্যাকগ্রাউন্ডে বসাতে হলে।
+
+যেটাই নিন, পুরো স্টোরে একই রাখুন।
+@@ brief-a-photo-editor | 2027-01-24 | product | coat-after
+EN How to brief a photo editor and get it right the first time
+One reference image saves three rounds of changes. A short checklist you can copy.
+Most extra rounds happen because two people imagine different things. A clear brief takes five minutes and saves days.
+
+## Copy this checklist
+- Where will the images be used? Amazon, your website, Facebook ads?
+- What size and file type do you need?
+- What background? White, transparent, a color code, a scene?
+- One image that looks the way you want yours to look
+- What must not change? Label, color, logo, texture?
+- How many photos, and by which date?
+- How should files be named?
+
+## Give useful feedback
+Point at a place and say what should be different. "The left sleeve is too dark, match the right one" can be done in minutes. "Make it pop" cannot.
+
+Collect all your notes and send them once. Notes that arrive one by one often cancel each other out.
+
+## Start small
+Ask for two or three photos first. When they are right, approve them as the standard for the rest of the set.
+BN ফটো এডিটরকে কাজ বোঝাবেন কীভাবে, যাতে প্রথমবারেই ঠিক হয়
+একটি নমুনা ছবি তিনবারের সংশোধন বাঁচায়। কপি করে নেওয়ার মতো ছোট চেকলিস্ট।
+বারবার সংশোধন হয় কারণ দুজন মানুষ মনে মনে দুই রকম ছবি ভাবেন। পাঁচ মিনিটের পরিষ্কার নির্দেশনা কয়েক দিন বাঁচায়।
+
+## এই চেকলিস্ট কপি করুন
+- ছবি কোথায় যাবে? Amazon, ওয়েবসাইট, নাকি ফেসবুক অ্যাড?
+- কোন মাপ ও ফাইল টাইপ লাগবে?
+- ব্যাকগ্রাউন্ড কেমন? সাদা, স্বচ্ছ, নির্দিষ্ট রং, নাকি দৃশ্য?
+- যেমন চান তেমন একটি নমুনা ছবি
+- কী বদলানো যাবে না? লেবেল, রং, লোগো, টেক্সচার?
+- কতটি ছবি, কবের মধ্যে?
+- ফাইলের নাম কেমন হবে?
+
+## কাজের মতামত দিন
+জায়গা দেখিয়ে বলুন কী বদলাতে হবে। "বাঁ হাতা বেশি গাঢ়, ডান হাতার মতো করুন" বললে কয়েক মিনিটেই হয়ে যায়। "আরও সুন্দর করুন" বললে হয় না।
+
+সব মতামত একসাথে পাঠান। একটা একটা করে পাঠালে একটার সাথে আরেকটা মেলে না।
+
+## ছোট করে শুরু করুন
+আগে দুই-তিনটি ছবি করান। ঠিক হলে সেটাকেই বাকি সব ছবির মান হিসেবে ধরুন।
+@@ simple-brand-look | 2027-01-28 | social | knit-after
+EN Give your small shop a brand look in one evening
+Two colors, two fonts, one photo style. The smallest brand kit that still works.
+A brand look is a set of choices you stop changing. You can make them in one evening and use them for years.
+
+## Choose four things
+- One main color and one quiet color. Take them from your product or packaging.
+- One font for headings and one for text. They must be readable on a phone.
+- One photo style: white and clean, or warm and in use. Do not switch between posts.
+- One place for the logo, always the same size.
+
+## Write them down
+Put the color codes, font names and two example images on a single page. Send that page to anyone who designs for you. It removes most of the questions.
+
+## Test it
+Open your page and look at the last nine posts together, without reading. If a stranger could tell they come from one shop, the look works. If they look like nine shops, simplify.
+
+A logo can come later. Consistency does more for a small shop than a perfect logo.
+BN এক সন্ধ্যায় ছোট শপের ব্র্যান্ড লুক
+দুটি রং, দুটি ফন্ট, একটি ছবির স্টাইল। সবচেয়ে ছোট ব্র্যান্ড কিট, যা সত্যিই কাজ করে।
+ব্র্যান্ড লুক মানে কিছু সিদ্ধান্ত, যা আপনি আর বারবার বদলাবেন না। এক সন্ধ্যাতেই ঠিক করা যায়, চলে বছরের পর বছর।
+
+## চারটি জিনিস ঠিক করুন
+- একটি মূল রং আর একটি শান্ত রং। প্রোডাক্ট বা প্যাকেট থেকে নিন।
+- শিরোনামের জন্য একটি ফন্ট, লেখার জন্য একটি। মোবাইলে যেন পড়া যায়।
+- একটি ছবির স্টাইল: সাদা পরিষ্কার, অথবা উষ্ণ ব্যবহারের দৃশ্য। পোস্টে পোস্টে বদলাবেন না।
+- লোগোর একটি জায়গা, সবসময় একই মাপে।
+
+## লিখে রাখুন
+রঙের কোড, ফন্টের নাম আর দুটি নমুনা ছবি এক পাতায় রাখুন। যিনি ডিজাইন করবেন তাঁকে পাতাটি দিন, বেশিরভাগ প্রশ্ন আর থাকবে না।
+
+## পরীক্ষা করুন
+পেজের শেষ নয়টি পোস্ট একসাথে দেখুন, না পড়ে। অচেনা কেউ যদি বোঝে সব এক দোকানের, তাহলে লুক ঠিক আছে। নয় দোকানের মতো লাগলে আরও সহজ করুন।
+
+লোগো পরে হলেও চলে। ছোট শপের জন্য নিখুঁত লোগোর চেয়ে সব পোস্ট একই রকম হওয়া বেশি কাজের।

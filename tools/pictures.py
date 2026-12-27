@@ -14,6 +14,7 @@ with P() as p:
     shot(og('Product photos that look expensive.'),'public/img/og-en.jpg',1200,630,type='jpeg',quality=88)
     shot(og('আপনার প্রোডাক্টের ছবি হোক দামি ব্র্যান্ডের মতো'),'public/img/og-bn.jpg',1200,630,type='jpeg',quality=88)
     shot(icon(512,76,'#e01a22'),'public/img/icon.png',512,512)
+    shot(icon(512,72,'#26060a'),'public/img/admin-icon.png',512,512)
     A='android/app/src/main/res/'
     for d,s in dict(mdpi=48,hdpi=72,xhdpi=96,xxhdpi=144,xxxhdpi=192).items():shot(icon(s,80,'#e01a22'),A+f'mipmap-{d}/ic_launcher.png',s,s)
     shot(icon(432,50,'transparent'),A+'drawable-nodpi/ic_fg.png',432,432,omit_background=True)
