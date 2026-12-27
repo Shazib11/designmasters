@@ -106,7 +106,7 @@ class MainActivity : ComponentActivity() {
     Scaffold(containerColor = Color.White, topBar = { Bar(vm) }, bottomBar = {
         NavigationBar(containerColor = Color.White) {
             listOf(Triple(Tab.HOME, Icons.Outlined.Home, t("Home", "হোম")), Triple(Tab.PACKS, Icons.Outlined.LocalOffer, t("Packages", "প্যাকেজ")), Triple(Tab.WORK, Icons.Outlined.PhotoLibrary, t("Work", "কাজ")), Triple(Tab.GUIDES, Icons.AutoMirrored.Outlined.MenuBook, t("Guides", "গাইড")), Triple(Tab.ORDERS, Icons.AutoMirrored.Outlined.ReceiptLong, t("Orders", "অর্ডার"))).forEach { (k, i, n) ->
-                NavigationBarItem(vm.tab == k, { vm.tab = k }, { Icon(i, null) }, Modifier.testTag("tab_$k"), label = { Text(n, style = bodyStyle(12, true), maxLines = 1, softWrap = false) }, colors = NavigationBarItemDefaults.colors(selectedIconColor = Deep, selectedTextColor = Deep, indicatorColor = Color(0xFFFBDAD7)))
+                NavigationBarItem(vm.tab == k, { vm.tab = k }, { Icon(i, null) }, Modifier.testTag("tab_$k"), label = { Text(n, style = bodyStyle(12, true), maxLines = 1, softWrap = false) }, colors = NavigationBarItemDefaults.colors(selectedIconColor = Deep, selectedTextColor = Deep, indicatorColor = Pop))
             }
         }
     }) { p -> Box(Modifier.padding(p).fillMaxSize()) { AnimatedContent(vm.tab, transitionSpec = { (fadeIn(tween(420)) + slideInVertically(tween(520, easing = Ease)) { it / 14 }) togetherWith fadeOut(tween(140)) }, label = "tab") { k -> when (k) { Tab.HOME -> Home(vm); Tab.PACKS -> Packs(vm); Tab.WORK -> Work(vm); Tab.GUIDES -> Guides(vm); Tab.ORDERS -> Orders(vm) } } } }
