@@ -5,7 +5,7 @@ const T={en:{pick:'Choose this package',best:'Recommended',days:n=>`Delivered in
 bn:{pick:'এই প্যাকেজ নিন',best:'আমাদের পরামর্শ',days:n=>`${bn(n)} দিনে ডেলিভারি`,mon:'/ মাস',monl:'পরের মাস শুধু আপনি চাইলে',b:'আগে',a:'পরে',drag:'টেনে আগের ও পরের ছবি দেখুন',custom:'অন্য কিছু (দাম জানতে চাই)',sample:'ফ্রি স্যাম্পল, একটি ছবি',free:'ফ্রি',quote:'আলোচনা',need:'আপনার নাম আর মোবাইল নম্বর বা ইমেইল দিন।',bad:'নম্বর বা ইমেইলটি ঠিক মনে হচ্ছে না।',busy:'পাঠানো হচ্ছে…',send:'অর্ডার পাঠান',net:'অর্ডারটি জমা হয়নি। WhatsApp-এ পাঠিয়ে দিন, আপনার লেখা সবকিছু মেসেজে আছে।',okh:'অর্ডার পেয়েছি',okp:'নিচের মেসেজটি WhatsApp-এ পাঠান, তাহলে এখনই ছবি নিয়ে কথা বলা যাবে। দাম ও তারিখ নিশ্চিত হওয়ার পরেই টাকা দেবেন।',no:'অর্ডার নম্বর',wa:'WhatsApp-এ চালিয়ে যান',wah:'আর একটি ধাপ',msg:'আসসালামু আলাইকুম Design Masters, আমি অর্ডার করতে চাই',nm:'নাম',ct:'যোগাযোগ',fl:'ফাইল',nt:'বিস্তারিত',py:'পেমেন্ট'}}[L];
 function bn(n){return String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const money=p=>{const n=Number(p[CUR]).toLocaleString('en-US');return L==='bn'?'৳\u2009'+bn(n):'$'+n};
+const money=p=>{const n=Number(p[CUR]).toLocaleString('en-US');return L==='bn'?'৳\u200A'+bn(n):'$'+n};
 let C=JSON.parse($('#content').textContent),cur=C.services[0].id;
 const find=id=>{for(const s of C.services)for(const p of s.packs)if(p.id===id)return {s,p}};
 const https=u=>/^https:\/\//.test(u||'')?u:'';

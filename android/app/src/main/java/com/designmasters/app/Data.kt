@@ -11,7 +11,7 @@ data class Two(val en: String, val bn: String) { fun get(b: Boolean) = if (b) bn
 
 data class Pack(val id: String, val usd: Double, val bdt: Double, val days: Int, val top: Boolean, val name: Two, val qty: Two, val itemsEn: List<String>, val itemsBn: List<String>) {
     fun items(b: Boolean) = if (b) itemsBn.ifEmpty { itemsEn } else itemsEn
-    fun price(b: Boolean) = if (b) "৳\u2009" + bnNum(money(bdt)) else "$" + money(usd)
+    fun price(b: Boolean) = if (b) "৳\u200A" + bnNum(money(bdt)) else "$" + money(usd)
 }
 data class Service(val id: String, val img: String, val monthly: Boolean, val name: Two, val line: Two, val packs: List<Pack>)
 data class Contact(val whatsapp: String, val phone: String, val email: String, val facebook: String, val messenger: String, val upwork: String)

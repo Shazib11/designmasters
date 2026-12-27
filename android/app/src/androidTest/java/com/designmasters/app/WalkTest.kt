@@ -34,7 +34,7 @@ class WalkTest {
             shot("$l-1-home")
             r.onNodeWithTag("home").performScrollToNode(hasTestTag("svc_wedding")); shot("$l-2-services")
             r.onNodeWithTag("home").performScrollToIndex(r.activity.vm.content.services.size + 5); shot("$l-3-contact")
-            tap("tab_PACKS"); shot("$l-4-packs")
+            tap("tab_PACKS"); r.onNodeWithTag("chip_product").performScrollTo(); tap("chip_product"); shot("$l-4-packs")
             r.onNodeWithTag("packs").performScrollToIndex(2); r.onNodeWithTag("take_p2", true).assertExists(); shot("$l-5-pack2")
             r.onNodeWithTag("chip_social").performScrollTo(); tap("chip_social"); shot("$l-6-social")
             tap("tab_WORK"); shot("$l-7-work"); r.onNodeWithTag("work").performScrollToIndex(3); shot("$l-8-work2")
