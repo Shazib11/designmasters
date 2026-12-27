@@ -11,12 +11,12 @@ export async function connect(env,{app,secret,token,page},wanted,base){
  if(!p)return {choose:list.map(x=>({id:x.id,name:x.name}))};
  await get(p.id+'/published_posts',{fields:'id',limit:1,access_token:p.access_token},base);
  const old=await env.DB.get('fb','json');await env.DB.put('fb',JSON.stringify({page:p.id,name:p.name,token:p.access_token,auto:old?.auto!==false,since:Date.now()}));return {name:p.name}}
-const KINDS=['work','tip','offer','news','other'],SV=['product','model','social','wedding'];
+const KINDS=['work','tip','offer','news','other'],SV=['product','model','social','video','aivideo','invite','growth','ads','seo','brand','web','shoot','software','wedding'];
 const ASK=`You file Facebook posts of Design Masters, a photo editing and design studio in Dhaka, on its website. You get the text of one post and sometimes its picture.
 Answer with JSON only: {"show":true,"kind":"work","service":"product","en":{"title":"","text":""},"bn":{"title":"","text":""}}
 show: true only if the post is about the studio's work, services, offers, or advice about photos and design. false for personal, political, religious or festival greetings, complaints, jokes, shared news, or anything unclear.
 kind: work (finished work), tip (advice), offer (price or discount), news (about the studio), other.
-service: product (product photo editing, background removal, retouching), model (AI or model photos, clothes shown on a person), social (post, banner, logo or print design), wedding (wedding or event photos), or "" if none fits.
+service: product (product photo editing, background removal, retouching), model (AI or model photos, clothes shown on a person), social (social media post design), video (reels, motion graphics), aivideo (AI video), invite (digital invitation cards), growth (page management), ads (Facebook ads, boosting), seo, brand (logo, packaging, print), web (websites), shoot (photo or video shoots), software (apps, software), wedding (wedding or event photo editing), or "" if none fits.
 en: natural American English. bn: natural Bangla in Bangla script. title: at most 60 characters. text: one or two sentences, at most 260 characters.
 Use only facts that are in the post or clearly visible in the picture. Never invent prices, names, brands or results. No emoji, hashtags, phone numbers or links.`;
 const str=(v,n)=>typeof v=='string'?v.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/#\S+/g,'').replace(/https?:\S+/g,'').replace(/\s+/g,' ').trim().slice(0,n):'';

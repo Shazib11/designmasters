@@ -8,7 +8,7 @@ class LogicTest {
     private val text = File("src/main/assets/content.json").readText()
     @Test fun bundledListIsComplete() {
         val c = parse(text)!!
-        assertEquals(14, c.services.size)
+        assertEquals(15, c.services.size)
         for (bn in listOf(false, true)) c.shown(bn).forEach { s -> assertTrue(s.name.get(bn).isNotEmpty() && s.line.get(bn).isNotEmpty()); s.packs.forEach { assertTrue(it.id, it.items(bn).isNotEmpty() && it.qty.get(bn).isNotEmpty()) }; assertEquals(s.id, if (s.packs.isEmpty()) 0 else 1, s.packs.count { it.top }) }
         assertEquals("8801843791918", c.contact.whatsapp)
     }

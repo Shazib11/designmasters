@@ -8,6 +8,7 @@ Website in English and Bangla, Facebook landing pages, admin panel and native An
 | Service pages | `/services/...`, `/bn/services/...` | `P` in `lib/copy.js` |
 | Guides | `/guides`, `/bn/guides` | admin panel, starting set in `content/guides` |
 | Facebook ad pages | `/start` (USA), `/bd` (Bangladesh), not indexed | `lib/page.js` |
+| Digital invitations | `/services/digital-invitation-card`, maker inside the site at `/invitation-maker` | the maker itself is the separate project `Shazib11/nimontron` |
 | Admin panel | `/admin`, can be installed as its own app | `src/admin.html`, `src/admin.js` |
 | API | `/api/...` | `functions/api` |
 | Android app (Kotlin, Compose) | | `android/` |

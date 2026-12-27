@@ -50,7 +50,7 @@ F?.addEventListener('submit',async e=>{e.preventDefault();const err=$('#err'),b=
 // ---- motion ----
 const split=(h,c)=>{const t=h.textContent.trim(),w=t.split(/\s+/);h.setAttribute('aria-label',t);h.setAttribute('role',/^H/.test(h.tagName)?'heading':'paragraph');if(/^H/.test(h.tagName))h.setAttribute('aria-level',h.tagName[1]);h.innerHTML=w.map((x,i)=>c(esc(x),i)).join(' ')};
 if(!calm){
- $$('h1,.work h2,.packs h2,.steps h2,.who h2,.gh h2,.svs h2,.rev h2,.vid h2,.order h2,.faq h2,.last h2').forEach(h=>split(h,(x,i)=>`<span class="ln" aria-hidden="true"><span style="--i:${i}">${x}</span></span>`));
+ $$('h1,.work h2,.packs h2,.steps h2,.who h2,.gh h2,.svs h2,.ivs h2,.rev h2,.vid h2,.order h2,.faq h2,.last h2').forEach(h=>split(h,(x,i)=>`<span class="ln" aria-hidden="true"><span style="--i:${i}">${x}</span></span>`));
  $$('.lit').forEach(h=>split(h,x=>`<span class="lw" aria-hidden="true">${x}</span>`));
  const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
  $$('h1,h2,.lead,.hero p,.hero .cta,.ph1 p,.work figure,.steps li,.who .btn,.order form,.ways a,.faq details,.last p,.last .cta,.fg>div,.cards,.gc,.sv,.rl figure,.calc,.rates,.bigw,.day,.pts>.in>div,.body>*').forEach(e=>{if(!$('.ln',e)||!/^H/.test(e.tagName))e.classList.add('rise');o.observe(e)});
@@ -59,6 +59,8 @@ if(!calm){
 const intro=$('.intro');if(intro){let seen=calm||H.dataset.preview===undefined&&/bot|crawl|spider|lighthouse/i.test(navigator.userAgent);try{seen=seen||sessionStorage.dm==='1';sessionStorage.dm='1'}catch{}if(seen)intro.remove();else{H.classList.add('opening');setTimeout(()=>H.classList.remove('opening'),1500);setTimeout(()=>intro.remove(),2700)}}else H.classList.remove('opening');
 
 // the pen that draws the four steps
+const ivr=$('.ivr');if(ivr&&!calm){const c=[...ivr.children];let q=0;const turn=()=>{q=0;const m=ivr.scrollLeft+ivr.clientWidth/2;for(const a of c){const k=Math.max(-1.6,Math.min(1.6,(a.offsetLeft+a.offsetWidth/2-m)/(ivr.clientWidth*.42)));a.style.transform=`perspective(1100px) rotateY(${-k*30}deg) translateZ(${-Math.abs(k)*90}px)`}};ivr.addEventListener('scroll',()=>{q||=requestAnimationFrame(turn)},{passive:true});new ResizeObserver(turn).observe(ivr);
+ new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();ivr.scrollTo({left:(ivr.scrollWidth-ivr.clientWidth)*.38,behavior:'smooth'})},{threshold:.4}).observe(ivr)}
 const ink=$('.ink'),svg=ink&&$('svg',ink);let len=0,k1;
 function lay(){if(!ink)return;const w=ink.clientWidth,h=ink.clientHeight,k0=$('.k0',svg);k1=$('.k1',svg);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);let d;
  if(w>820){const c=w/4;d=`M0 74`;for(let i=0;i<4;i++)d+=` C${c*(i+.3)} ${i%2?128:10} ${c*(i+.62)} ${i%2?118:20} ${c*(i+1)-(i==3?14:0)} 74`}

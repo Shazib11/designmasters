@@ -540,6 +540,100 @@
    ]
   },
   {
+   "id": "invite",
+   "img": "",
+   "link": "https://digital-invitation-card.pages.dev/",
+   "en": {
+    "name": "Digital invitation cards",
+    "line": "Animated invitations for weddings, birthdays and openings, sent as a video or a link."
+   },
+   "bn": {
+    "name": "ডিজিটাল দাওয়াত কার্ড",
+    "line": "বিয়ে, গায়ে হলুদ, জন্মদিন ও উদ্বোধনের চলন্ত দাওয়াত, ভিডিও বা লিংকে।"
+   },
+   "packs": [
+    {
+     "id": "i1",
+     "usd": 9,
+     "bdt": 499,
+     "days": 1,
+     "en": {
+      "name": "Clean video",
+      "qty": "1 animated invitation",
+      "items": [
+       "Choose from 12 designs",
+       "Vertical video for WhatsApp and Stories",
+       "No maker's name on the video",
+       "English or Bangla"
+      ]
+     },
+     "bn": {
+      "name": "পরিষ্কার ভিডিও",
+      "qty": "১টি চলন্ত দাওয়াত",
+      "items": [
+       "১২টি ডিজাইন থেকে বাছাই",
+       "WhatsApp ও স্টোরির জন্য খাড়া ভিডিও",
+       "ভিডিওতে আমাদের নাম থাকবে না",
+       "বাংলা বা ইংরেজি"
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "usd": 15,
+     "bdt": 999,
+     "days": 1,
+     "top": true,
+     "en": {
+      "name": "Cartoon invitation",
+      "qty": "1 cartoon video",
+      "items": [
+       "Cartoon characters speak your lines",
+       "You write or edit what they say",
+       "No maker's name on the video",
+       "English or Bangla"
+      ]
+     },
+     "bn": {
+      "name": "কার্টুন দাওয়াত",
+      "qty": "১টি কার্টুন ভিডিও",
+      "items": [
+       "কার্টুন চরিত্র আপনার কথা বলে",
+       "কে কী বলবে আপনি ঠিক করেন",
+       "ভিডিওতে আমাদের নাম থাকবে না",
+       "বাংলা বা ইংরেজি"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "usd": 39,
+     "bdt": 2499,
+     "days": 5,
+     "en": {
+      "name": "Made for you",
+      "qty": "Starting price",
+      "items": [
+       "Characters drawn from your photos",
+       "Your own story, written with you",
+       "Real voices",
+       "We do the whole job"
+      ]
+     },
+     "bn": {
+      "name": "আমরা বানিয়ে দিই",
+      "qty": "শুরুর দাম",
+      "items": [
+       "আপনার ছবি থেকে আঁকা চরিত্র",
+       "আপনার নিজের গল্প",
+       "আসল মানুষের কণ্ঠ",
+       "পুরো কাজ আমরা করে দিই"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "growth",
    "img": "knit-after",
    "monthly": true,

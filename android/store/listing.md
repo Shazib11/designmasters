@@ -14,6 +14,7 @@ WHAT YOU CAN ORDER
 - Social media design: monthly Facebook and Instagram designs in your brand colors
 - Reels, motion graphics and AI video
 - Page management, Facebook ads and SEO
+- Digital invitation cards and videos
 - Logo, branding, print and websites
 - Wedding photo editing for photographers, in your own style
 
@@ -40,6 +41,7 @@ Full:
 - সোশ্যাল মিডিয়া ডিজাইন: প্রতি মাসে ফেসবুক ও ইনস্টাগ্রাম পোস্ট
 - রিলস, মোশন ও AI ভিডিও
 - পেজ ম্যানেজমেন্ট, ফেসবুক বুস্টিং ও SEO
+- ডিজিটাল দাওয়াত কার্ড ও ভিডিও
 - লোগো, ব্র্যান্ডিং, প্রিন্ট ও ওয়েবসাইট
 - ওয়েডিং ফটো এডিটিং, ফটোগ্রাফারদের জন্য
 

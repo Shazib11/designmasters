@@ -42,6 +42,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.drawscope.translate
@@ -238,6 +239,8 @@ class MainActivity : ComponentActivity() {
         }
         LazyColumn(Modifier.testTag("packs"), list, PaddingValues(16.dp, 20.dp, 16.dp, 30.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             item { Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Title(s.name.get(bn), 32); Body(s.line.get(bn), Modifier.padding(top = 6.dp), color = Soft) }; Image(painterResource(thing(s.id)), null, Modifier.size(96.dp).sway(3)) } }
+            if (s.id == "invite") item { androidx.compose.foundation.lazy.LazyRow(Modifier.testTag("designs"), horizontalArrangement = Arrangement.spacedBy(12.dp)) { items(designs(bn)) { d -> Image(painterResource(d), null, Modifier.width(148.dp).aspectRatio(.5625f).clip(RoundedCornerShape(12.dp))) } } }
+            if (s.link.isNotEmpty()) item { val c = LocalContext.current; Big(if (s.id == "invite") t("Make one yourself, free", "নিজে ফ্রিতে বানান") else t("Try it yourself", "নিজে দেখে নিন"), Modifier.fillMaxWidth(), Ink) { go(c, s.link + if (s.id == "invite" && !bn) "en/" else "") } }
             items(s.packs, { it.id }) { p -> val ink = if (p.top) Color.White else Ink; val dim = if (p.top) Color.White else Soft
                 Column(Modifier.rise(1).fillMaxWidth().clip(Sq).background(if (p.top) Red else Color.White).padding(22.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

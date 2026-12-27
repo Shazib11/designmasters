@@ -13,7 +13,7 @@ data class Pack(val id: String, val usd: Double, val bdt: Double, val days: Int,
     fun items(b: Boolean) = if (b) itemsBn.ifEmpty { itemsEn } else itemsEn
     fun price(b: Boolean) = if (b) "৳\u200A" + bnNum(money(bdt)) else "$" + money(usd)
 }
-data class Service(val id: String, val img: String, val monthly: Boolean, val name: Two, val line: Two, val packs: List<Pack>, val ask: Boolean = false)
+data class Service(val id: String, val img: String, val monthly: Boolean, val name: Two, val line: Two, val packs: List<Pack>, val ask: Boolean = false, val link: String = "")
 /** One item with a price for each, without a monthly package. */
 data class Rate(val id: String, val usd: Double, val bdt: Double, val name: Two, val unit: Two)
 data class Offer(val code: String, val pct: Int, val ends: String, val text: Two)
@@ -65,7 +65,7 @@ fun parse(text: String): Content? = runCatching {
         Service(x.getString("id"), x.optString("img"), x.optBoolean("monthly"), x.two("name"), x.two("line"), x.optJSONArray("packs").objects().map { k ->
             Pack(k.getString("id"), k.optDouble("usd", 0.0), k.optDouble("bdt", 0.0), k.optInt("days"), k.optBoolean("top"), k.two("name"), k.two("qty"),
                 k.optJSONObject("en")?.optJSONArray("items").strings(), k.optJSONObject("bn")?.optJSONArray("items").strings())
-        }, x.optBoolean("ask"))
+        }, x.optBoolean("ask"), safe(x.optString("link")))
     }.filter { it.packs.isNotEmpty() || it.ask }
     require(services.isNotEmpty())
     val home = s.optJSONObject("home") ?: JSONObject()
