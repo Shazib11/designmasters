@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -22,6 +23,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -54,6 +56,21 @@ val LocalBn = staticCompositionLocalOf { false }
 @Composable fun Title(s: String, size: Int = 32, color: Color = Color.Unspecified, modifier: Modifier = Modifier) {
     val bn = LocalBn.current; val z = if (bn) size * .84f else size.toFloat()
     Text(s, modifier.semantics { heading() }, color = color, style = TextStyle(fontFamily = if (bn) Tiro else Bodoni, fontSize = z.sp, lineHeight = (z * if (bn) 1.35f else 1.1f).sp))
+}
+/** Prices and numbers use the plain text face, so a 1 never looks like a letter I. */
+@Composable fun Num(s: String, size: Int, color: Color = Color.Unspecified, modifier: Modifier = Modifier) = Text(s, modifier, style = bodyStyle(size, true, color).copy(lineHeight = (size * 1.2f).sp, letterSpacing = if (LocalBn.current) 0.sp else (-size * .03f).sp))
+/** Slides in and fades up the first time it is shown. Stays still when the phone has animations off. */
+@Composable fun Modifier.rise(order: Int = 0): Modifier {
+    val a = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { a.animateTo(1f, tween(750, order * 90, Ease)) }
+    return graphicsLayer { alpha = a.value; translationY = (1f - a.value) * 36.dp.toPx() }
+}
+val Ease = CubicBezierEasing(.2f, .75f, .15f, 1f)
+/** Opens a picture from top to bottom, like a curtain. */
+@Composable fun Modifier.unveil(order: Int = 0): Modifier {
+    val a = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { a.animateTo(1f, tween(1000, order * 120, Ease)) }
+    return drawWithContent { clipRect(bottom = size.height * a.value) { this@drawWithContent.drawContent() } }
 }
 @Composable fun Body(s: String, modifier: Modifier = Modifier, size: Int = 16, bold: Boolean = false, color: Color = Color.Unspecified) = Text(s, modifier, style = bodyStyle(size, bold, color))
 

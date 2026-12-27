@@ -24,6 +24,8 @@ class Vm(app: Application) : AndroidViewModel(app) {
     /** "en", "bn", or empty before the first choice. */
     var lang by mutableStateOf(prefs.getString("lang", "").orEmpty()); private set
     var orders by mutableStateOf(ordersFrom(prefs.getString("orders", "[]").orEmpty())); private set
+    /** The opening screen plays once each time the app starts. */
+    var opened by mutableStateOf(false)
     var tab by mutableStateOf(Tab.HOME)
     var service by mutableStateOf("")
     var form by mutableStateOf<String?>(null); private set
@@ -50,7 +52,7 @@ class Vm(app: Application) : AndroidViewModel(app) {
     fun close() { form = null; done = null; error = "" }
 
     fun label(id: String): String = content.find(id)?.let { (s, p) -> "${s.name.get(bn)}: ${p.name.get(bn)}, ${p.qty.get(bn)}" }
-        ?: if (id == "sample") (if (bn) "ফ্রি স্যাম্পল (১টি ছবি)" else "Free sample edit (1 photo)") else if (bn) "অন্য কাজ, দাম জানতে চাই" else "Something else (get a quote)"
+        ?: if (id == "sample") (if (bn) "ফ্রি স্যাম্পল, একটি ছবি" else "Free sample edit, one photo") else if (bn) "অন্য কাজ, দাম জানতে চাই" else "Something else (get a quote)"
     fun price(id: String): String = content.find(id)?.let { (s, p) -> p.price(bn) + if (s.monthly) (if (bn) " / মাস" else " / month") else "" }
         ?: if (id == "sample") (if (bn) "ফ্রি" else "Free") else if (bn) "আলোচনা" else "Quote"
 

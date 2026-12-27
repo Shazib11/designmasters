@@ -11,7 +11,6 @@
   "app": "",
   "pixel": "",
   "sample": true,
-  "proof": {"jss": "100%", "badge": "Top Rated", "rating": "5.0", "reviews": 20, "jobs": 28, "asof": "2026-12-27"},
   "pay": {
    "en": ["Payoneer", "Wise or bank transfer", "Upwork contract"],
    "bn": ["বিকাশ", "নগদ", "ব্যাংক ট্রান্সফার"]
@@ -27,7 +26,7 @@
      "en": {"name": "Starter", "qty": "25 photos", "items": ["Background removed by hand", "Pure white or transparent background", "Crop and size for your store", "Natural shadow", "2 rounds of changes"]},
      "bn": {"name": "স্টার্টার", "qty": "২৫টি ছবি", "items": ["হাতে করা ব্যাকগ্রাউন্ড রিমুভ", "সাদা বা স্বচ্ছ ব্যাকগ্রাউন্ড", "পেজ বা স্টোরের মাপে ক্রপ", "স্বাভাবিক ছায়া", "২ বার সংশোধন"]}},
     {"id": "p2", "usd": 79, "bdt": 3500, "days": 4, "top": true,
-     "en": {"name": "Store", "qty": "100 photos", "items": ["Everything in Starter", "Colour matched to the real product", "Dust, scratches and creases cleaned", "Same look across the whole set", "3 rounds of changes"]},
+     "en": {"name": "Store", "qty": "100 photos", "items": ["Everything in Starter", "Color matched to the real product", "Dust, scratches and creases cleaned", "Same look across the whole set", "3 rounds of changes"]},
      "bn": {"name": "স্টোর", "qty": "১০০টি ছবি", "items": ["স্টার্টারের সবকিছু", "আসল প্রোডাক্টের সাথে রং মেলানো", "দাগ, ধুলা ও ভাঁজ পরিষ্কার", "সব ছবিতে একই লুক", "৩ বার সংশোধন"]}},
     {"id": "p3", "usd": 299, "bdt": 14000, "days": 10,
      "en": {"name": "Catalog", "qty": "500 photos", "items": ["Everything in Store", "Ghost mannequin on up to 50 photos", "Files named by SKU", "Delivered in batches as they finish", "3 rounds of changes"]},
@@ -56,11 +55,11 @@
    "bn": {"name": "সোশ্যাল মিডিয়া ডিজাইন", "line": "পুরো মাসের ফেসবুক ও ইনস্টাগ্রাম পোস্ট, সব একই ব্র্যান্ডের লুকে।"},
    "packs": [
     {"id": "s1", "usd": 159, "bdt": 8000, "days": 30,
-     "en": {"name": "Monthly 20", "qty": "20 designs a month", "items": ["Facebook and Instagram sizes", "Your colours, fonts and logo", "1 cover or banner", "2 rounds of changes per design"]},
+     "en": {"name": "Monthly 20", "qty": "20 designs a month", "items": ["Facebook and Instagram sizes", "Your colors, fonts and logo", "1 cover or banner", "2 rounds of changes per design"]},
      "bn": {"name": "মাসিক ২০", "qty": "মাসে ২০টি ডিজাইন", "items": ["ফেসবুক ও ইনস্টাগ্রামের মাপ", "আপনার রং, ফন্ট ও লোগো", "১টি কভার বা ব্যানার", "প্রতি ডিজাইনে ২ বার সংশোধন"]}},
     {"id": "s2", "usd": 225, "bdt": 11500, "days": 30, "top": true,
      "en": {"name": "Monthly 30", "qty": "30 designs a month", "items": ["Everything in Monthly 20", "Up to 8 of them as ad creatives", "Product photo clean-up included", "Story size for each post"]},
-     "bn": {"name": "মাসিক ৩০", "qty": "মাসে ৩০টি ডিজাইন", "items": ["মাসিক ২০-এর সবকিছু", "এর মধ্যে ৮টি পর্যন্ত বিজ্ঞাপনের ডিজাইন", "প্রোডাক্ট ছবির ক্লিন-আপ সহ", "প্রতি পোস্টের স্টোরি সাইজ"]}},
+     "bn": {"name": "মাসিক ৩০", "qty": "মাসে ৩০টি ডিজাইন", "items": ["মাসিক ২০-এর সবকিছু", "এর মধ্যে ৮টি পর্যন্ত বিজ্ঞাপনের ডিজাইন", "প্রোডাক্ট ছবির ক্লিন-আপসহ", "প্রতি পোস্টের স্টোরি সাইজ"]}},
     {"id": "s3", "usd": 349, "bdt": 18000, "days": 30,
      "en": {"name": "Monthly 50", "qty": "50 designs a month", "items": ["Everything in Monthly 30", "Up to 15 of them as ad creatives", "Carousels count as one design up to 4 slides", "First in the queue"]},
      "bn": {"name": "মাসিক ৫০", "qty": "মাসে ৫০টি ডিজাইন", "items": ["মাসিক ৩০-এর সবকিছু", "এর মধ্যে ১৫টি পর্যন্ত বিজ্ঞাপনের ডিজাইন", "৪ স্লাইড পর্যন্ত ক্যারোসেল ১টি ডিজাইন ধরা হবে", "সবার আগে কাজ"]}}
@@ -72,7 +71,7 @@
    "bn": {"name": "ওয়েডিং এডিটিং", "line": "ফটোগ্রাফারদের জন্য: আপনার স্টাইলে পুরো গ্যালারি এডিট।"},
    "packs": [
     {"id": "w1", "usd": 75, "bdt": 4500, "days": 4,
-     "en": {"name": "Small event", "qty": "Up to 300 photos", "items": ["Colour and exposure correction", "Matched to your sample edits", "Crop and straighten", "1 round of changes"]},
+     "en": {"name": "Small event", "qty": "Up to 300 photos", "items": ["Color and exposure correction", "Matched to your sample edits", "Crop and straighten", "1 round of changes"]},
      "bn": {"name": "ছোট ইভেন্ট", "qty": "৩০০টি পর্যন্ত ছবি", "items": ["রং ও আলো ঠিক করা", "আপনার নমুনার সাথে মিলিয়ে এডিট", "ক্রপ ও সোজা করা", "১ বার সংশোধন"]}},
     {"id": "w2", "usd": 159, "bdt": 9500, "days": 7, "top": true,
      "en": {"name": "Full wedding", "qty": "Up to 700 photos", "items": ["Everything in Small event", "Photo selection (culling)", "10 portraits fully retouched", "2 rounds of changes"]},

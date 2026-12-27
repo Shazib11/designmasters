@@ -25,13 +25,17 @@ class WalkTest {
     private fun back() { r.runOnUiThread { r.activity.onBackPressedDispatcher.onBackPressed() }; r.waitForIdle() }
 
     @Test fun walk() {
+        try { all() } catch (e: Throwable) { runCatching { shot("98-fail") }; r.onRoot().printToLog("WALK", 30); throw e }
+    }
+    private fun all() {
+        r.waitUntil(15_000) { r.activity.vm.opened }
         shot("00-welcome"); tap("pick_en")
         for (l in listOf("en", "bn")) {
             shot("$l-1-home")
             r.onNodeWithTag("home").performScrollToNode(hasTestTag("svc_wedding")); shot("$l-2-services")
-            r.onNodeWithTag("home").performScrollToIndex(r.activity.vm.content.services.size + 4); shot("$l-3-contact")
+            r.onNodeWithTag("home").performScrollToIndex(r.activity.vm.content.services.size + 5); shot("$l-3-contact")
             tap("tab_PACKS"); shot("$l-4-packs")
-            r.onNodeWithTag("packs").performScrollToNode(hasTestTag("take_p2")); shot("$l-5-pack2")
+            r.onNodeWithTag("packs").performScrollToIndex(2); r.onNodeWithTag("take_p2", true).assertExists(); shot("$l-5-pack2")
             r.onNodeWithTag("chip_social").performScrollTo(); tap("chip_social"); shot("$l-6-social")
             tap("tab_WORK"); shot("$l-7-work"); r.onNodeWithTag("work").performScrollToIndex(3); shot("$l-8-work2")
             tap("tab_ORDERS"); shot("$l-9-orders"); back(); assertEquals(Tab.HOME, r.activity.vm.tab)

@@ -18,14 +18,13 @@ const num=(v,max)=>{const n=Number(v);if(!Number.isFinite(n)||n<0||n>max)throw '
 // Rebuilds the document field by field, so nothing unexpected from the panel is ever stored.
 export function clean(d){
  if(!d||!Array.isArray(d.services)||!d.services.length||d.services.length>12)throw 'অন্তত একটি সেবা লাগবে';
- const s=d.settings||{},p=s.proof||{},ids=new Set(['sample','custom']);
+ const s=d.settings||{},ids=new Set(['sample','custom']);
  const id=v=>{v=txt(v,24);if(!/^[a-z0-9-]+$/.test(v)||ids.has(v))throw 'আইডি ঠিক নেই: '+v;ids.add(v);return v};
  const lang=(o,q)=>{const r={name:txt(o?.name,60)};if(!r.name)throw 'নাম খালি রাখা যাবে না (ইংরেজি ও বাংলা দুটোই লাগবে)';if(q){r.qty=txt(o.qty,60);r.items=(Array.isArray(o.items)?o.items:[]).map(x=>txt(x,140)).filter(Boolean).slice(0,12)}else r.line=txt(o.line,200);return r};
  const wa=txt(s.whatsapp,20).replace(/\D/g,'');if(wa.length<10)throw 'WhatsApp নম্বর দেশের কোডসহ দিন';
  const pixel=txt(s.pixel,20);if(pixel&&!/^\d{8,20}$/.test(pixel))throw 'Pixel আইডি শুধু সংখ্যা হবে';
  const mail=txt(s.email,120);if(!/^\S+@\S+\.\S+$/.test(mail))throw 'ইমেইল ঠিক নেই';
  return {v:1,updated:new Date().toISOString(),settings:{whatsapp:wa,phone:txt(s.phone,30),email:mail,facebook:url(s.facebook),messenger:url(s.messenger),upwork:url(s.upwork),app:url(s.app),pixel,sample:!!s.sample,
-  proof:{jss:txt(p.jss,8),badge:txt(p.badge,30),rating:txt(p.rating,6),reviews:num(p.reviews,1e6),jobs:num(p.jobs,1e6),asof:txt(p.asof,10)},
   pay:{en:(s.pay?.en||[]).map(x=>txt(x,50)).filter(Boolean).slice(0,8),bn:(s.pay?.bn||[]).map(x=>txt(x,50)).filter(Boolean).slice(0,8)}},
   services:d.services.map(x=>({id:id(x.id),img:/^[a-z-]{0,30}$/.test(x.img||'')?x.img||'':'',...(x.monthly?{monthly:true}:{}),en:lang(x.en),bn:lang(x.bn),
    packs:(Array.isArray(x.packs)?x.packs:[]).slice(0,8).map(k=>({id:id(k.id),usd:num(k.usd,1e5),bdt:num(k.bdt,1e7),days:num(k.days,365),...(k.top?{top:true}:{}),en:lang(k.en,1),bn:lang(k.bn,1)}))}))}}

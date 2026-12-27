@@ -8,6 +8,19 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -48,7 +61,16 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(SystemBarStyle.dark(C.TRANSPARENT), SystemBarStyle.light(C.TRANSPARENT, 0x66000000))
-        setContent { Look(vm.bn) { Root(vm) } }
+        setContent { Look(vm.bn) { Box { Root(vm); if (!vm.opened) Opening { vm.opened = true } } } }
+    }
+}
+
+/** The logo is written on, then the red curtain lifts. */
+@Composable private fun Opening(end: () -> Unit) {
+    val ink = remember { Animatable(0f) }; val lift = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { ink.animateTo(1f, tween(1000, 150, Ease)); lift.animateTo(1f, tween(800, 250, Ease)); end() }
+    Box(Modifier.fillMaxSize().graphicsLayer { translationY = -size.height * lift.value }.background(Red).pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } } }, Alignment.Center) {
+        Image(painterResource(R.drawable.logo), "Design Masters", Modifier.width(230.dp).graphicsLayer { val z = .94f + .06f * ink.value; scaleX = z; scaleY = z }.drawWithContent { clipRect(right = size.width * ink.value) { this@drawWithContent.drawContent() } })
     }
 }
 
@@ -62,7 +84,7 @@ class MainActivity : ComponentActivity() {
                 NavigationBarItem(vm.tab == k, { vm.tab = k }, { Icon(i, null) }, Modifier.testTag("tab_$k"), label = { Body(n, size = 13, bold = true) }, colors = NavigationBarItemDefaults.colors(selectedIconColor = Deep, selectedTextColor = Deep, indicatorColor = Color(0xFFFBDAD7)))
             }
         }
-    }) { p -> Box(Modifier.padding(p).fillMaxSize()) { when (vm.tab) { Tab.HOME -> Home(vm); Tab.PACKS -> Packs(vm); Tab.WORK -> Work(vm); Tab.ORDERS -> Orders(vm) } } }
+    }) { p -> Box(Modifier.padding(p).fillMaxSize()) { AnimatedContent(vm.tab, transitionSpec = { (fadeIn(tween(420)) + slideInVertically(tween(520, easing = Ease)) { it / 14 }) togetherWith fadeOut(tween(140)) }, label = "tab") { k -> when (k) { Tab.HOME -> Home(vm); Tab.PACKS -> Packs(vm); Tab.WORK -> Work(vm); Tab.ORDERS -> Orders(vm) } } } }
 }
 
 @Composable private fun Bar(vm: Vm) = Row(Modifier.fillMaxWidth().background(Red).statusBarsPadding().padding(start = 18.dp, end = 8.dp).height(60.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -91,22 +113,15 @@ class MainActivity : ComponentActivity() {
                 }
                 Wipe(R.drawable.bottle_before, R.drawable.bottle_after, t("Supplement bottle, before and after", "বোতলের আগের ও পরের ছবি"), Modifier.fillMaxWidth().aspectRatio(1.05f))
                 Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (k.sample) Big(t("Try 1 photo free", "১টি ছবি ফ্রি করে দেখুন"), Modifier.fillMaxWidth().testTag("sample"), Color.White, Deep) { vm.open("sample") }
+                    if (k.sample) Big(t("Try one photo free", "একটি ছবি ফ্রি এডিট করান"), Modifier.fillMaxWidth().testTag("sample"), Color.White, Deep) { vm.open("sample") }
                     Big(t("See packages", "প্যাকেজ দেখুন"), Modifier.fillMaxWidth(), null, Color.White, Color.White) { vm.tab = Tab.PACKS }
                 }
             }
         }
-        item {
-            Column(Modifier.fillMaxWidth().background(Ox).padding(22.dp)) {
-                val n = { s: String -> if (bn) bnNum(s) else s }
-                Row { Fact(n(k.proof.jss), t("Job Success", "জব সাকসেস"), Modifier.weight(1f)); Fact(k.proof.badge, t("Upwork badge", "Upwork ব্যাজ"), Modifier.weight(1f)) }
-                Row(Modifier.padding(top = 16.dp)) { Fact(n(k.proof.rating), t("from ${k.proof.reviews} reviews", "${n(k.proof.reviews)}টি রিভিউ থেকে"), Modifier.weight(1f)); Fact(n(k.proof.jobs), t("jobs on Upwork", "টি কাজ Upwork-এ"), Modifier.weight(1f)) }
-                if (k.contact.upwork.isNotEmpty()) TextButton({ go(c, k.contact.upwork) }, contentPadding = PaddingValues(0.dp)) { Body(t("Check the Upwork profile", "Upwork প্রোফাইল দেখুন"), bold = true, color = Color.White) }
-            }
-        }
+        item { Marquee(listOf(t("Product photos", "প্রোডাক্ট ফটো"), t("AI model photos", "AI মডেল ফটো"), t("Social media design", "সোশ্যাল মিডিয়া ডিজাইন"), t("Wedding editing", "ওয়েডিং এডিটিং"), t("Branding", "ব্র্যান্ডিং"))) }
         item { Title(t("What do you need?", "আপনার কী লাগবে?"), modifier = Modifier.padding(22.dp, 38.dp, 22.dp, 12.dp)) }
         items(k.services, { it.id }) { s ->
-            Row(Modifier.fillMaxWidth().clickable { vm.service = s.id; vm.tab = Tab.PACKS }.padding(22.dp, 12.dp).testTag("svc_${s.id}"), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.rise().fillMaxWidth().clickable { vm.service = s.id; vm.tab = Tab.PACKS }.padding(22.dp, 12.dp).testTag("svc_${s.id}"), verticalAlignment = Alignment.CenterVertically) {
                 val i = picture(s.img)
                 if (i != null) Image(painterResource(i), null, Modifier.size(84.dp).clip(Sq), contentScale = ContentScale.Crop)
                 else Box(Modifier.size(84.dp).clip(Sq).background(Red), Alignment.Center) { Icon(Icons.Outlined.FavoriteBorder, null, Modifier.size(34.dp), Color.White) }
@@ -120,7 +135,7 @@ class MainActivity : ComponentActivity() {
         }
         item {
             Column(Modifier.padding(top = 34.dp).background(Red)) {
-                Image(painterResource(R.drawable.shazib), t("Shazib, founder of Design Masters", "Shazib, Design Masters-এর প্রতিষ্ঠাতা"), Modifier.fillMaxWidth().aspectRatio(1.15f), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
+                Image(painterResource(R.drawable.shazib), t("Shazib, founder of Design Masters", "Shazib, Design Masters-এর প্রতিষ্ঠাতা"), Modifier.unveil().fillMaxWidth().aspectRatio(1.15f), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
                 Column(Modifier.padding(22.dp, 28.dp)) {
                     Title(t("You work with Shazib directly", "সরাসরি Shazib-এর সাথে কাজ করুন"), color = Color.White)
                     Body(t("The person who answers your message is the person who edits your photos.", "যিনি আপনার মেসেজের উত্তর দেন, তিনিই আপনার ছবি এডিট করেন।"), Modifier.padding(top = 10.dp), color = Color.White)
@@ -128,9 +143,13 @@ class MainActivity : ComponentActivity() {
             }
         }
         item { Reach(vm) }
+        item { Foot(vm) }
     }
 }
-@Composable private fun Fact(a: String, b: String, m: Modifier) = Column(m) { Title(a, 27, Color.White); Body(b, size = 14, color = Blush) }
+/** Service names gliding past in one endless line. */
+@Composable private fun Marquee(names: List<String>) = Row(Modifier.fillMaxWidth().background(Ox).basicMarquee(Int.MAX_VALUE, spacing = MarqueeSpacing(0.dp), initialDelayMillis = 600, velocity = 36.dp).padding(vertical = 18.dp).clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically) {
+    names.forEach { Title(it, 25, Color.White, Modifier.padding(horizontal = 18.dp)); Box(Modifier.size(9.dp).rotate(45f).background(Red)) }
+}
 
 @Composable private fun Reach(vm: Vm) {
     val c = LocalContext.current; val k = vm.content.contact
@@ -140,7 +159,18 @@ class MainActivity : ComponentActivity() {
         if (k.messenger.isNotEmpty()) Way(Icons.Outlined.Forum, "Messenger", "Design Masters") { go(c, k.messenger) }
         Way(Icons.Outlined.Call, t("Call", "কল করুন"), k.phone) { go(c, "tel:" + k.phone.filter { it.isDigit() || it == '+' }) }
         Way(Icons.Outlined.MailOutline, t("Email", "ইমেইল"), k.email) { go(c, "mailto:" + k.email) }
-        TextButton({ go(c, BuildConfig.SITE + "/privacy") }, contentPadding = PaddingValues(0.dp)) { Body(t("Privacy policy", "প্রাইভেসি পলিসি"), size = 15, color = Soft) }
+    }
+}
+@Composable private fun Foot(vm: Vm) {
+    val c = LocalContext.current; val k = vm.content.contact
+    Column(Modifier.fillMaxWidth().background(Ox).padding(22.dp, 40.dp, 22.dp, 28.dp)) {
+        Image(painterResource(R.drawable.logo), "Design Masters", Modifier.width(150.dp))
+        Body(t("Photo editing and design for online stores, brands and photographers.", "অনলাইন শপ, ব্র্যান্ড ও ফটোগ্রাফারদের জন্য ছবি এডিটিং ও ডিজাইন।"), Modifier.padding(top = 18.dp, bottom = 14.dp), color = Blush)
+        listOf("Facebook" to k.facebook, t("Upwork profile", "Upwork প্রোফাইল") to k.upwork, t("Privacy policy", "প্রাইভেসি পলিসি") to BuildConfig.SITE + "/privacy").filter { it.second.isNotEmpty() }.forEach { (n, u) ->
+            Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { go(c, u) }.padding(vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) { Body(n, Modifier.weight(1f), bold = true, color = Color.White); Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Blush) }
+        }
+        HorizontalDivider(Modifier.padding(vertical = 14.dp), color = Color(0x33FFFFFF))
+        Body(t("© 2026 Design Masters. Gulshan 2, Dhaka", "© ২০২৬ Design Masters। গুলশান ২, ঢাকা"), size = 14, color = Blush)
     }
 }
 @Composable private fun Way(i: ImageVector, a: String, b: String, f: () -> Unit) = Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = f).padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -159,14 +189,14 @@ class MainActivity : ComponentActivity() {
         LazyColumn(Modifier.testTag("packs"), list, PaddingValues(16.dp, 20.dp, 16.dp, 30.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             item { Title(s.name.get(bn), 34); Body(s.line.get(bn), Modifier.padding(top = 6.dp), color = Soft) }
             items(s.packs, { it.id }) { p -> val ink = if (p.top) Color.White else Ink; val dim = if (p.top) Color.White else Soft
-                Column(Modifier.fillMaxWidth().clip(Sq).background(if (p.top) Red else Color.White).padding(22.dp)) {
+                Column(Modifier.rise(1).fillMaxWidth().clip(Sq).background(if (p.top) Red else Color.White).padding(22.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Title(p.name.get(bn), 27, ink, Modifier.weight(1f))
                         if (p.top) Body(t("Recommended", "আমাদের পরামর্শ"), Modifier.clip(Sq).background(Color.White).padding(9.dp, 3.dp), 13, true, Deep)
                     }
                     Body(p.qty.get(bn), color = dim)
-                    Row(Modifier.padding(top = 14.dp), verticalAlignment = Alignment.Bottom) { Title(p.price(bn), 48, ink); if (s.monthly) Body(t(" / month", " / মাস"), Modifier.padding(bottom = 7.dp), color = ink) }
-                    Body(if (s.monthly) t("Renews only if you ask", "আপনি চাইলে তবেই পরের মাস") else t("Delivered in ${p.days} days", "${bnNum(p.days.toString())} দিনে ডেলিভারি"), size = 15, color = dim)
+                    Row(Modifier.padding(top = 14.dp), verticalAlignment = Alignment.Bottom) { Num(p.price(bn), 44, ink); if (s.monthly) Body(t(" / month", " / মাস"), Modifier.padding(bottom = 7.dp), color = ink) }
+                    Body(if (s.monthly) t("Renews only if you ask", "পরের মাস শুধু আপনি চাইলে") else t("Delivered in ${p.days} days", "${bnNum(p.days.toString())} দিনে ডেলিভারি"), size = 15, color = dim)
                     HorizontalDivider(Modifier.padding(vertical = 16.dp), color = if (p.top) Color(0x66FFFFFF) else Line)
                     p.items(bn).forEach { Row(Modifier.padding(bottom = 8.dp)) { Icon(Icons.Rounded.Check, null, Modifier.padding(top = 3.dp).size(18.dp), if (p.top) Color.White else Red); Body(it, Modifier.padding(start = 10.dp), color = ink) } }
                     Big(t("Choose this package", "এই প্যাকেজ নিন"), Modifier.fillMaxWidth().padding(top = 12.dp).testTag("take_${p.id}"), if (p.top) Color.White else Ink, if (p.top) Deep else Color.White) { vm.open(p.id) }
@@ -185,7 +215,7 @@ private fun Modifier.selectableTab(on: Boolean, f: () -> Unit) = this.then(Modif
         Column(Modifier.weight(1f)) { Wipe(R.drawable.coat_before, R.drawable.coat_after, t("Trench coat, before and after", "কোটের আগের ও পরের ছবি"), Modifier.fillMaxWidth().aspectRatio(.5f).border(1.dp, Line), true); Note(t("Trench coat", "ট্রেঞ্চ কোট")) }
         Column(Modifier.weight(1f)) { Wipe(R.drawable.knit_before, R.drawable.knit_after, t("Blue knit, before and after", "নিট টপের আগের ও পরের ছবি"), Modifier.fillMaxWidth().aspectRatio(.5f).border(1.dp, Line), true); Note(t("Blue knit, same model", "নীল নিট, একই মডেল")) }
     } }
-    items(listOf(R.drawable.mask, R.drawable.shampoo, R.drawable.serum)) { Image(painterResource(it), t("Hair care product on a beach", "সৈকতে হেয়ার কেয়ার প্রোডাক্ট"), Modifier.fillMaxWidth().aspectRatio(1.4f), contentScale = ContentScale.Crop) }
+    items(listOf(R.drawable.mask, R.drawable.shampoo, R.drawable.serum)) { Image(painterResource(it), t("Hair care product on a beach", "সৈকতে হেয়ার কেয়ার প্রোডাক্ট"), Modifier.unveil().fillMaxWidth().aspectRatio(1.4f), contentScale = ContentScale.Crop) }
     item { Note(t("Hair care scenes for the shop Niboi", "নিবই শপের হেয়ার কেয়ার প্রোডাক্ট")); Big(t("See packages", "প্যাকেজ দেখুন"), Modifier.fillMaxWidth().padding(top = 18.dp)) { vm.tab = Tab.PACKS } }
 }
 @Composable private fun Note(s: String) = Body(s, Modifier.padding(top = 8.dp), 14, color = Soft)
@@ -238,7 +268,7 @@ private fun Modifier.selectableTab(on: Boolean, f: () -> Unit) = this.then(Modif
             val ways = vm.content.pay(bn)
             if (pack != "sample" && ways.isNotEmpty()) Pick(t("How you would like to pay", "কীভাবে টাকা দেবেন"), vm.pay.ifEmpty { ways.first() }, ways, { it }) { vm.pay = it }
             HorizontalDivider(color = Line)
-            Row(verticalAlignment = Alignment.CenterVertically) { Body(t("Package price", "প্যাকেজের দাম"), Modifier.weight(1f)); Title(vm.price(pack), 32) }
+            Row(verticalAlignment = Alignment.CenterVertically) { Body(t("Package price", "প্যাকেজের দাম"), Modifier.weight(1f)); Num(vm.price(pack), 30) }
             if (vm.error.isNotEmpty()) Body(vm.error, Modifier.testTag("err").semantics { liveRegion = LiveRegionMode.Polite }, bold = true, color = Deep)
             Big(if (vm.sending) t("Sending…", "পাঠানো হচ্ছে…") else t("Send order", "অর্ডার পাঠান"), Modifier.fillMaxWidth().testTag("send"), enabled = !vm.sending) { vm.send() }
             Body(t("No payment now. We confirm the price and date first.", "এখন কোনো টাকা লাগবে না। আগে দাম ও তারিখ নিশ্চিত করা হবে।"), size = 14, color = Soft)

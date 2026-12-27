@@ -11,12 +11,11 @@ data class Two(val en: String, val bn: String) { fun get(b: Boolean) = if (b) bn
 
 data class Pack(val id: String, val usd: Double, val bdt: Double, val days: Int, val top: Boolean, val name: Two, val qty: Two, val itemsEn: List<String>, val itemsBn: List<String>) {
     fun items(b: Boolean) = if (b) itemsBn.ifEmpty { itemsEn } else itemsEn
-    fun price(b: Boolean) = if (b) "৳" + bnNum(money(bdt)) else "$" + money(usd)
+    fun price(b: Boolean) = if (b) "৳\u2009" + bnNum(money(bdt)) else "$" + money(usd)
 }
 data class Service(val id: String, val img: String, val monthly: Boolean, val name: Two, val line: Two, val packs: List<Pack>)
 data class Contact(val whatsapp: String, val phone: String, val email: String, val facebook: String, val messenger: String, val upwork: String)
-data class Proof(val jss: String, val badge: String, val rating: String, val reviews: String, val jobs: String)
-data class Content(val updated: String, val sample: Boolean, val contact: Contact, val proof: Proof, val payEn: List<String>, val payBn: List<String>, val services: List<Service>) {
+data class Content(val updated: String, val sample: Boolean, val contact: Contact, val payEn: List<String>, val payBn: List<String>, val services: List<Service>) {
     fun pay(b: Boolean) = if (b) payBn else payEn
     fun find(id: String): Pair<Service, Pack>? = services.firstNotNullOfOrNull { s -> s.packs.firstOrNull { it.id == id }?.let { s to it } }
 }
@@ -33,7 +32,7 @@ fun safe(u: String?) = if (u != null && u.startsWith("https://")) u else ""
 
 /** Reads the package list. Returns null when it is not usable, so the app keeps what it already has. */
 fun parse(text: String): Content? = runCatching {
-    val d = JSONObject(text); val s = d.getJSONObject("settings"); val p = s.optJSONObject("proof") ?: JSONObject(); val pay = s.optJSONObject("pay")
+    val d = JSONObject(text); val s = d.getJSONObject("settings"); val pay = s.optJSONObject("pay")
     val services = d.getJSONArray("services").objects().map { x ->
         Service(x.getString("id"), x.optString("img"), x.optBoolean("monthly"), x.two("name"), x.two("line"), x.optJSONArray("packs").objects().map { k ->
             Pack(k.getString("id"), k.optDouble("usd", 0.0), k.optDouble("bdt", 0.0), k.optInt("days"), k.optBoolean("top"), k.two("name"), k.two("qty"),
@@ -43,7 +42,6 @@ fun parse(text: String): Content? = runCatching {
     require(services.isNotEmpty())
     Content(d.optString("updated"), s.optBoolean("sample"),
         Contact(s.getString("whatsapp").filter { it.isDigit() }, s.optString("phone"), s.optString("email"), safe(s.optString("facebook")), safe(s.optString("messenger")), safe(s.optString("upwork"))),
-        Proof(p.optString("jss"), p.optString("badge"), p.optString("rating"), p.optString("reviews"), p.optString("jobs")),
         pay?.optJSONArray("en").strings(), pay?.optJSONArray("bn").strings(), services)
 }.getOrNull()
 
