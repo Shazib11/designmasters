@@ -13,10 +13,15 @@ Website in English and Bangla, Facebook landing pages, admin panel and native An
 | Android app (Kotlin, Compose) | | `android/` |
 
 ## How it updates itself
-No timer, computer or AI is involved. Every page is made when it is opened, using today's date in Dhaka: the tip of the day changes, the order of the photos changes, and a guide appears on its own date. The sitemap and the feeds follow. When dated guides run out, write new ones in the panel.
+Every page is made when it is opened, using today's date in Dhaka: the tip, the order of the photos and dated guides change by themselves.
+
+Once an hour `cron/worker.js` (a Worker with an hourly timer) and any visitor may start `functions/_lib/facebook.js`. It reads the newest posts of the owner's Facebook page, Workers AI decides which service each belongs to and writes English and Bangla text, and the post appears on the website and in the app. The page is connected in the panel. Posts deleted on Facebook disappear here too. Test: `node test/facebook.mjs`.
+
+## 3D
+`tools/scene/scene.js` (three.js) is built into `public/scene.js` with `npm i && npm run build` in that folder. Without WebGL, with motion off or with data saver on, visitors get the comparison photo and flat icons instead.
 
 ## Hosting (Cloudflare Pages)
-Build command `npm run build`, output `dist`. KV namespace bound as `DB`, secret `ADMIN_PASSWORD` (12 characters or more). After buying a domain, set the variable `SITE` (for example `https://example.com`) for both the build and the functions, and change `SITE` in `android/app/build.gradle.kts`.
+Build command `npm run build`, output `dist`. KV namespace bound as `DB` (texts, photos, uploaded files), D1 database bound as `SQL` (orders, messages, posts, reviews), Workers AI bound as `AI`, secret `ADMIN_PASSWORD` (12 characters or more). After buying a domain, set the variable `SITE` (for example `https://example.com`) for both the build and the functions, and change `SITE` in `android/app/build.gradle.kts`.
 
 If the database cannot be read, visitors get the copy from the last build.
 

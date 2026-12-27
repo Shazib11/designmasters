@@ -1,0 +1,2 @@
+import {json,content,limit} from '../_lib/util.js';import {deal} from '../../lib/deal.js';import {today} from '../../lib/page.js';
+export async function onRequestGet({request,env}){const l=await limit(request,'code',30);if(l.locked)return json({e:'limit'},429);await l.hit();const k=deal((await content(env)).settings,new URL(request.url).searchParams.get('code'),today());return k?json({code:k.code,pct:k.pct}):json({e:'code'},404)}

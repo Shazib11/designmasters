@@ -1,0 +1,4 @@
+// Shows the alert on the owner's phone. The words are fetched with the panel's own login, never sent through the notification service.
+self.addEventListener('push',e=>e.waitUntil((async()=>{let t='নতুন অর্ডার বা মেসেজ এসেছে';try{const r=await fetch('/api/admin/alerts?last=1',{credentials:'same-origin'});if(r.ok)t=(await r.json()).text||t}catch{}
+ const [a,...b]=t.split('\n');await self.registration.showNotification(a,{body:b.join('\n'),icon:'/img/admin-icon.png',badge:'/img/admin-icon.png',tag:a,data:'/admin#orders'})})()));
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{const l=await clients.matchAll({type:'window'});for(const c of l)if(new URL(c.url).pathname.startsWith('/admin')){await c.focus();c.postMessage('orders');return}await clients.openWindow('/admin#orders')})())});
