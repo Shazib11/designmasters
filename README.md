@@ -31,4 +31,4 @@ If the database cannot be read, visitors get the copy from the last build.
 ## App
 Every push that touches `android/` builds the app and walks through every screen on Android 8 and 16 emulators. The newest APK and the pictures are on the `app-files` branch. `play-store` appears when `KEYSTORE_B64` and `KEYSTORE_PASS` secrets exist (key alias `designmasters`). Raise `versionCode` for each release. `android/app/src/main/assets/content.json` and `feed.json` must stay the same as the files in `content/`.
 
-Orders are deleted automatically after two years, as the privacy page says.
+Uploaded files expire after 45 days. Orders older than two years are removed by the hourly timer, as the privacy page says.

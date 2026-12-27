@@ -97,6 +97,17 @@ fun picture(n: String) = when (n.removePrefix("/img/").substringBefore('.')) {
     "coat-before" -> R.drawable.coat_before; "coat-after" -> R.drawable.coat_after; "knit-before" -> R.drawable.knit_before; "knit-after" -> R.drawable.knit_after; else -> null
 }
 
+/** The 3D object that stands for a service, the same one as on the website. */
+fun thing(id: String) = when (id) {
+    "product" -> R.drawable.sv_product; "model" -> R.drawable.sv_model; "social" -> R.drawable.sv_social; "video" -> R.drawable.sv_video; "aivideo" -> R.drawable.sv_aivideo; "growth" -> R.drawable.sv_growth; "ads" -> R.drawable.sv_ads
+    "seo" -> R.drawable.sv_seo; "content" -> R.drawable.sv_content; "web" -> R.drawable.sv_web; "shoot" -> R.drawable.sv_shoot; "software" -> R.drawable.sv_software; "wedding" -> R.drawable.sv_wedding; else -> R.drawable.sv_brand
+}
+/** Leans slowly in space, as if it hung on a thread. */
+@Composable fun Modifier.sway(seed: Int): Modifier {
+    val a by rememberInfiniteTransition(label = "sway").animateFloat(-1f, 1f, infiniteRepeatable(tween(2600 + seed % 5 * 340, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "lean")
+    return graphicsLayer { rotationY = a * 24f; rotationX = -a * 7f; translationY = a * 5f; cameraDistance = 14f * density }
+}
+
 /** Shows a bundled photo at once, or downloads one from the website and keeps it on the phone. */
 @Composable fun Pic(path: String, what: String?, modifier: Modifier = Modifier, scale: ContentScale = ContentScale.Crop, align: Alignment = Alignment.Center) {
     val own = picture(path)

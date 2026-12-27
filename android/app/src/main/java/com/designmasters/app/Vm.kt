@@ -42,6 +42,12 @@ class Vm(app: Application) : AndroidViewModel(app) {
     var sending by mutableStateOf(false); private set
     var checking by mutableStateOf(false); private set
     var done by mutableStateOf<Done?>(null); private set
+    var qty by mutableStateOf("1")
+    var code by mutableStateOf("")
+    /** The order that is open, with its messages and files. */
+    var track by mutableStateOf<String?>(null); private set
+    var detail by mutableStateOf<Detail?>(null); private set
+    var busy by mutableStateOf(""); private set
     val bn get() = lang == "bn"
 
     init { refresh() }
@@ -59,13 +65,18 @@ class Vm(app: Application) : AndroidViewModel(app) {
         parse(t)?.let { content = it; prefs.edit { putString("content", t) } }
     }
     fun choose(l: String) { lang = l; pay = ""; prefs.edit { putString("lang", l) } }
-    fun open(pack: String) { form = pack; done = null; error = "" }
+    fun open(pack: String, about: String = "") { form = pack; qty = "1"; if (about.isNotEmpty() && note.isEmpty()) note = "$about: "; done = null; error = "" }
     fun pick(pack: String) { form = pack }
     fun close() { form = null; done = null; error = "" }
 
-    fun label(id: String): String = content.find(id)?.let { (s, p) -> "${s.name.get(bn)}: ${p.name.get(bn)}, ${p.qty.get(bn)}" }
+    private fun rate(id: String) = content.rates.firstOrNull { it.id == id }
+    fun many(id: String) = rate(id) != null
+    private fun count() = (qty.map { c -> "০১২৩৪৫৬৭৮৯".indexOf(c).let { if (it >= 0) '0' + it else c } }.joinToString("").toIntOrNull() ?: 1).coerceIn(1, 10_000)
+    private fun one(r: Rate, n: Int) = if (bn) "৳\u200A" + bnNum(money(r.bdt * n)) else "$" + money(r.usd * n)
+    fun unit(id: String) = rate(id)?.unit?.get(bn).orEmpty()
+    fun label(id: String): String = rate(id)?.name?.get(bn) ?: content.find(id)?.let { (s, p) -> "${s.name.get(bn)}: ${p.name.get(bn)}, ${p.qty.get(bn)}" }
         ?: if (id == "sample") (if (bn) "ফ্রি স্যাম্পল, একটি ছবি" else "Free sample edit, one photo") else if (bn) "অন্য কাজ, দাম জানতে চাই" else "Something else (get a quote)"
-    fun price(id: String): String = content.find(id)?.let { (s, p) -> p.price(bn) + if (s.monthly) (if (bn) " / মাস" else " / month") else "" }
+    fun price(id: String): String = rate(id)?.let { one(it, if (form == id) count() else 1) } ?: content.find(id)?.let { (s, p) -> p.price(bn) + if (s.monthly) (if (bn) " / মাস" else " / month") else "" }
         ?: if (id == "sample") (if (bn) "ফ্রি" else "Free") else if (bn) "আলোচনা" else "Quote"
 
     fun send() {
@@ -79,13 +90,14 @@ class Vm(app: Application) : AndroidViewModel(app) {
         if (error.isNotEmpty()) return
         val how = pay.ifEmpty { content.pay(bn).firstOrNull().orEmpty() }
         prefs.edit { putString("name", name.trim()); putString("contact", contact.trim()) }
-        val body = JSONObject().put("pack", pack).put("name", name.trim()).put("contact", contact.trim()).put("files", files.trim()).put("note", note.trim()).put("pay", how).put("lang", lang).put("from", "app").toString()
+        val body = JSONObject().put("pack", pack).put("name", name.trim()).put("contact", contact.trim()).put("files", files.trim()).put("note", note.trim()).put("pay", how).put("lang", lang).put("from", "app").put("qty", count()).put("code", code.trim()).toString()
         sending = true
         viewModelScope.launch {
-            val r = withContext(Dispatchers.IO) { runCatching { JSONObject(Api.call("/api/order", body)) }.getOrNull() }
+            val r = withContext(Dispatchers.IO) { runCatching { JSONObject(Api.call("/api/order", body)) }.getOrElse { if (it.message == "HTTP 400" && code.isNotBlank()) JSONObject().put("e", "code") else null } }
+            if (r?.optString("e") == "code") { sending = false; error = if (bn) "অফার কোডটি এই অর্ডারে চলবে না। কোড ছাড়া পাঠান।" else "This offer code does not work for this order. Send again without it."; return@launch }
             val id = r?.optString("id").orEmpty(); val key = r?.optString("key").orEmpty()
             if (id.isNotEmpty() && key.isNotEmpty()) {
-                orders = listOf(Order(id, key, label(pack), price(pack), "new", "", System.currentTimeMillis())) + orders
+                orders = listOf(Order(id, key, r?.optString("label").orEmpty().ifEmpty { label(pack) }, r?.optString("price").orEmpty().ifEmpty { price(pack) }, "new", "", System.currentTimeMillis())) + orders
                 prefs.edit { putString("orders", ordersTo(orders)) }
             }
             val lines = listOf(
@@ -95,7 +107,7 @@ class Vm(app: Application) : AndroidViewModel(app) {
                 if (pack == "sample") "" else (if (bn) "পেমেন্ট: " else "Payment: ") + how,
             )
             done = Done(id.isNotEmpty(), id, lines.filter { it.isNotEmpty() }.joinToString("\n"))
-            if (id.isNotEmpty()) { files = ""; note = "" }
+            if (id.isNotEmpty()) { files = ""; note = ""; code = ""; Watch.start(getApplication()) }
             sending = false
         }
     }
@@ -110,6 +122,43 @@ class Vm(app: Application) : AndroidViewModel(app) {
             orders = orders.map { o -> fresh[o.id]?.let { o.copy(status = it.optString("status", o.status), link = safe(it.optString("link"))) } ?: o }
             prefs.edit { putString("orders", ordersTo(orders)) }
             checking = false
+        }
+    }
+
+    // ---- one order ----
+    @androidx.annotation.VisibleForTesting fun sample(o: Order, d: Detail) { orders = listOf(o); track = o.id; detail = d }
+    private fun now() = orders.firstOrNull { it.id == track }
+    fun watch(id: String?) { track = id; detail = null; busy = ""; if (id != null) load() }
+    fun load() = viewModelScope.launch {
+        val o = now() ?: return@launch
+        val d = withContext(Dispatchers.IO) { runCatching { parseDetail(Api.call("/api/order?id=${o.id}", key = o.key)) }.getOrNull() }
+        if (track != o.id) return@launch
+        if (d == null) { if (detail == null) busy = if (bn) "সংযোগ নেই। আবার চেষ্টা করুন।" else "No connection. Try again."; return@launch }
+        detail = d; if (busy.isNotEmpty()) busy = ""
+        orders = orders.map { if (it.id == o.id) it.copy(status = d.status, link = d.link, seen = d.messages.count { m -> !m.mine }) else it }
+        prefs.edit { putString("orders", ordersTo(orders)) }
+    }
+    fun say(kind: String, text: String, stars: Int = 0, sent: () -> Unit = {}) {
+        val o = now() ?: return
+        viewModelScope.launch {
+            val ok = withContext(Dispatchers.IO) { runCatching { Api.call("/api/message", JSONObject().put("id", o.id).put("kind", kind).put("text", text).put("stars", stars).toString(), o.key) }.isSuccess }
+            if (ok) { sent(); load() } else busy = if (bn) "পাঠানো যায়নি। আবার চেষ্টা করুন।" else "That did not go through. Try again."
+        }
+    }
+    fun attach(l: List<android.net.Uri>) {
+        val o = now() ?: return
+        viewModelScope.launch {
+            var bad = 0
+            l.take(10).forEachIndexed { i, u ->
+                busy = if (bn) "ছবি পাঠানো হচ্ছে ${bnNum("${i + 1}/${l.size}")}" else "Sending photo ${i + 1} of ${l.size}"
+                val ok = withContext(Dispatchers.IO) { runCatching {
+                    val b = getApplication<Application>().contentResolver.openInputStream(u)!!.use { it.readBytes() }; require(b.size <= 15_000_000)
+                    Api.upload("/api/upload?id=${o.id}&name=photo-${i + 1}", o.key, b)
+                }.isSuccess }
+                if (!ok) bad++
+            }
+            load().join()
+            if (bad > 0) busy = if (bn) "${bnNum("$bad")}টি ছবি যায়নি। ১৫ MB-এর বড় হলে Drive লিংকে দিন।" else "$bad did not go through. Over 15 MB? Send a Drive link."
         }
     }
 }

@@ -34,11 +34,10 @@ class WalkTest {
             shot("$l-1-home")
             r.onNodeWithTag("home").performScrollToNode(hasTestTag("svc_wedding")); shot("$l-2-services")
             r.onNodeWithTag("home").performScrollToNode(hasTestTag("tip")); shot("$l-2b-tip")
-            r.onNodeWithTag("home").performScrollToIndex(r.activity.vm.content.services.size + 4); shot("$l-2c-steps")
             r.onNodeWithTag("home").performScrollToNode(hasTestTag("foot")); shot("$l-3-contact")
             tap("tab_PACKS"); r.onNodeWithTag("chip_product").performScrollTo(); tap("chip_product"); shot("$l-4-packs")
             r.onNodeWithTag("packs").performScrollToIndex(2); r.onNodeWithTag("take_p2", true).assertExists(); shot("$l-5-pack2")
-            r.onNodeWithTag("chip_social").performScrollTo(); tap("chip_social"); shot("$l-6-social")
+            r.onNodeWithTag("chip_social").performScrollTo(); tap("chip_social"); shot("$l-6-social"); r.onNodeWithTag("chip_web").performScrollTo(); tap("chip_web"); shot("$l-6b-quote")
             tap("tab_WORK"); shot("$l-7-work"); r.onNodeWithTag("work").performScrollToIndex(3); shot("$l-8-work2")
             tap("tab_GUIDES"); shot("$l-8b-guides"); r.onNodeWithTag("guides").performScrollToNode(hasTestTag("guide_ai-model-photos-guide")); tap("guide_ai-model-photos-guide"); shot("$l-8c-read"); back(); assertEquals(Tab.GUIDES, r.activity.vm.tab)
             tap("tab_ORDERS"); shot("$l-9-orders"); back(); assertEquals(Tab.HOME, r.activity.vm.tab)
@@ -48,6 +47,9 @@ class WalkTest {
             r.onNodeWithTag("send").performScrollTo(); tap("send"); r.onNodeWithTag("err").assertExists()
             r.activityRule.scenario.recreate(); r.waitForIdle(); assertEquals("Test", r.activity.vm.name); assertTrue(r.activity.vm.form == "sample")
             r.runOnUiThread { r.activity.vm.name = ""; r.activity.vm.contact = "" }; back(); r.waitForIdle()
+            val detail = parseDetail("""{"status":"review","label":"Store, 100 photos","cur":"BDT","amt":3500,"paid":0,"adv":50,"payto":"bKash 01XXXXXXXXX","rated":false,"messages":[{"who":"a","kind":"msg","text":"First images are up.","t":1},{"who":"c","kind":"change","text":"A softer shadow, please.","t":2}],"files":[]}""")!!
+            r.runOnUiThread { r.activity.vm.sample(Order("DM-TEST22", "x".repeat(24), detail.label, "", "delivered", "", 0), detail) }; r.waitForIdle(); shot("$l-b-track")
+            r.onNodeWithTag("t_msg").performScrollTo(); shot("$l-c-chat"); back(); r.runOnUiThread { assertEquals(null, r.activity.vm.track) }
             if (l == "en") { r.onNodeWithTag("lang").performClick(); r.waitForIdle(); assertTrue(r.activity.vm.bn) }
         }
     }

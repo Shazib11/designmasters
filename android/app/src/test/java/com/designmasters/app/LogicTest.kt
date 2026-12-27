@@ -27,4 +27,16 @@ class LogicTest {
     }
     @Test fun dhakaDay() { assertEquals("2026-12-28", today(1798394400000L)); assertEquals("২৮ ডিসেম্বর, ২০২৬", niceDate("2026-12-28", true)); assertEquals("December 28, 2026", niceDate("2026-12-28", false)) }
     @Test fun guideText() = assertEquals(listOf(Kind.TEXT to "a", Kind.HEAD to "b", Kind.ITEM to "c"), blocks("a\n\n## b\n- c"))
+    @Test fun eachLanguageHasItsOwnList() {
+        val c = parse(File("src/main/assets/content.json").readText())!!
+        assertEquals("seo has prices in dollars only", 3, c.shown(false).first { it.id == "seo" }.packs.size); assertTrue(c.shown(true).first { it.id == "seo" }.packs.isEmpty()); assertTrue(c.shown(true).none { it.id == "content" })
+        assertTrue(c.single(true).any { it.id == "r-boost" }); assertTrue(c.single(false).none { it.id == "r-boost" })
+    }
+    @Test fun orderNews() {
+        val d = parseDetail("""{"status":"review","label":"x","cur":"BDT","amt":5000,"paid":2000,"link":"javascript:1","adv":50,"payto":"","rated":false,"messages":[{"who":"a","kind":"msg","text":"hi","t":1}],"files":[{"id":"a","who":"a","name":"n","type":"image/heic"}]}""")!!
+        val o = Order("DM-1", "k", "x", "", "working", "", 0)
+        assertEquals("", d.link); assertEquals("৳\u200A৩,০০০", d.cash(d.due, true)); assertFalse(d.files[0].image)
+        assertEquals("Your images are ready to review", news(o, d, false)); assertEquals("New message from Design Masters", news(o.copy(status = "review"), d, false)); assertNull(news(o.copy(status = "review", seen = 1), d, false))
+        assertEquals(o.copy(seen = 4), ordersFrom(ordersTo(listOf(o.copy(seen = 4)))).first())
+    }
 }

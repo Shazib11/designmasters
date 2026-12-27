@@ -13,20 +13,41 @@ data class Pack(val id: String, val usd: Double, val bdt: Double, val days: Int,
     fun items(b: Boolean) = if (b) itemsBn.ifEmpty { itemsEn } else itemsEn
     fun price(b: Boolean) = if (b) "৳\u200A" + bnNum(money(bdt)) else "$" + money(usd)
 }
-data class Service(val id: String, val img: String, val monthly: Boolean, val name: Two, val line: Two, val packs: List<Pack>)
+data class Service(val id: String, val img: String, val monthly: Boolean, val name: Two, val line: Two, val packs: List<Pack>, val ask: Boolean = false)
+/** One item with a price for each, without a monthly package. */
+data class Rate(val id: String, val usd: Double, val bdt: Double, val name: Two, val unit: Two)
+data class Offer(val code: String, val pct: Int, val ends: String, val text: Two)
 data class Contact(val whatsapp: String, val phone: String, val email: String, val facebook: String, val messenger: String, val upwork: String)
-data class Content(val updated: String, val title: Two, val text: Two, val sample: Boolean, val contact: Contact, val payEn: List<String>, val payBn: List<String>, val services: List<Service>) {
+data class Content(val updated: String, val title: Two, val text: Two, val sample: Boolean, val contact: Contact, val payEn: List<String>, val payBn: List<String>, val services: List<Service>, val rates: List<Rate> = emptyList(), val offer: Offer? = null) {
+    /** What is sold in one language: a price of 0 hides a package there. */
+    fun shown(b: Boolean) = services.map { s -> s.copy(packs = s.packs.filter { (if (b) it.bdt else it.usd) > 0 }) }.filter { it.packs.isNotEmpty() || it.ask }
+    fun single(b: Boolean) = rates.filter { (if (b) it.bdt else it.usd) > 0 }
     fun pay(b: Boolean) = if (b) payBn else payEn
     fun find(id: String): Pair<Service, Pack>? = services.firstNotNullOfOrNull { s -> s.packs.firstOrNull { it.id == id }?.let { s to it } }
 }
 /** A short article. [date] is the day it becomes visible. */
 data class Guide(val slug: String, val date: String, val service: String, val img: String, val title: Two, val desc: Two, val body: Two)
 data class Work(val id: String, val before: String, val after: String, val name: Two)
-data class Feed(val guides: List<Guide>, val tips: List<Two>, val works: List<Work>) {
+/** A post from the Facebook page, already sorted and written in both languages. */
+data class Post(val id: String, val time: Long, val img: String, val link: String, val title: Two, val text: Two)
+data class Feed(val guides: List<Guide>, val tips: List<Two>, val works: List<Work>, val posts: List<Post> = emptyList()) {
     fun live(day: String) = guides.filter { it.date <= day }.sortedByDescending { it.date }
     fun tip(day: String): Two? = if (tips.isEmpty()) null else tips[Math.floorMod(days(day), tips.size.toLong()).toInt()]
 }
-data class Order(val id: String, val key: String, val label: String, val price: String, val status: String, val link: String, val time: Long)
+/** [seen] is how many messages from the studio the customer has already been shown. */
+data class Order(val id: String, val key: String, val label: String, val price: String, val status: String, val link: String, val time: Long, val seen: Int = 0)
+data class Msg(val mine: Boolean, val kind: String, val text: String, val time: Long)
+data class Att(val id: String, val mine: Boolean, val name: String, val image: Boolean)
+data class Detail(val status: String, val label: String, val bdt: Boolean, val amt: Double, val paid: Double, val link: String, val advance: Int, val payTo: String, val rated: Boolean, val messages: List<Msg>, val files: List<Att>) {
+    val due get() = (amt - paid).coerceAtLeast(0.0)
+    fun cash(v: Double, b: Boolean): String = (if (bdt) "৳\u200A" else "$") + money(v).let { if (b) bnNum(it) else it }
+}
+fun parseDetail(text: String): Detail? = runCatching {
+    val d = JSONObject(text)
+    Detail(d.getString("status"), d.optString("label"), d.optString("cur") == "BDT", d.optDouble("amt", 0.0), d.optDouble("paid", 0.0), safe(d.optString("link")), d.optInt("adv"), d.optString("payto"), d.optBoolean("rated"),
+        d.optJSONArray("messages").objects().map { Msg(it.optString("who") == "c", it.optString("kind"), it.optString("text"), it.optLong("t")) },
+        d.optJSONArray("files").objects().map { Att(it.getString("id"), it.optString("who") == "c", it.optString("name"), Regex("image/(jpeg|png|webp)").matches(it.optString("type"))) })
+}.getOrNull()
 
 fun money(v: Double): String = java.text.NumberFormat.getNumberInstance(java.util.Locale.US).apply { maximumFractionDigits = 2 }.format(v)
 fun bnNum(s: String) = buildString { for (c in s) append(if (c in '0'..'9') "০১২৩৪৫৬৭৮৯"[c - '0'] else c) }
@@ -44,13 +65,15 @@ fun parse(text: String): Content? = runCatching {
         Service(x.getString("id"), x.optString("img"), x.optBoolean("monthly"), x.two("name"), x.two("line"), x.optJSONArray("packs").objects().map { k ->
             Pack(k.getString("id"), k.optDouble("usd", 0.0), k.optDouble("bdt", 0.0), k.optInt("days"), k.optBoolean("top"), k.two("name"), k.two("qty"),
                 k.optJSONObject("en")?.optJSONArray("items").strings(), k.optJSONObject("bn")?.optJSONArray("items").strings())
-        })
-    }.filter { it.packs.isNotEmpty() }
+        }, x.optBoolean("ask"))
+    }.filter { it.packs.isNotEmpty() || it.ask }
     require(services.isNotEmpty())
     val home = s.optJSONObject("home") ?: JSONObject()
     Content(d.optString("updated"), home.two("title"), home.two("text"), s.optBoolean("sample"),
         Contact(s.getString("whatsapp").filter { it.isDigit() }, s.optString("phone"), s.optString("email"), safe(s.optString("facebook")), safe(s.optString("messenger")), safe(s.optString("upwork"))),
-        pay?.optJSONArray("en").strings(), pay?.optJSONArray("bn").strings(), services)
+        pay?.optJSONArray("en").strings(), pay?.optJSONArray("bn").strings(), services,
+        d.optJSONArray("rates").objects().map { Rate(it.getString("id"), it.optDouble("usd", 0.0), it.optDouble("bdt", 0.0), it.two("name"), it.two("unit")) },
+        s.optJSONObject("offer")?.let { Offer(it.getString("code"), it.optInt("pct"), it.optString("ends"), Two(it.optString("en"), it.optString("bn"))) })
 }.getOrNull()
 
 private fun JSONObject.pair() = Two(optString("en"), optString("bn"))
@@ -59,7 +82,8 @@ fun parseFeed(text: String): Feed? = runCatching {
     val d = JSONObject(text)
     Feed(d.getJSONArray("guides").objects().map { Guide(it.getString("slug"), it.getString("date"), it.optString("service"), it.optString("img"), it.two("title"), it.two("desc"), it.two("body")) }.filter { it.title.en.isNotEmpty() },
         d.optJSONArray("tips").objects().map { it.pair() }.filter { it.en.isNotEmpty() },
-        d.getJSONArray("works").objects().map { Work(it.optString("id"), it.optString("before"), it.getString("after"), it.pair()) }.filter { it.after.isNotEmpty() })
+        d.getJSONArray("works").objects().map { Work(it.optString("id"), it.optString("before"), it.getString("after"), it.pair()) }.filter { it.after.isNotEmpty() },
+        d.optJSONArray("posts").objects().map { Post(it.getString("id"), it.optLong("t"), it.optString("img"), safe(it.optString("link")), it.two("title"), it.two("text")) }.filter { it.title.en.isNotEmpty() })
 }.getOrNull()
 
 private val DAY = java.util.TimeZone.getTimeZone("UTC")
@@ -80,8 +104,8 @@ fun blocks(body: String): List<Pair<Kind, String>> = body.split("\n").map { it.t
     when { it.startsWith("## ") -> Kind.HEAD to it.drop(3); it.startsWith("- ") -> Kind.ITEM to it.drop(2); else -> Kind.TEXT to it }
 }
 
-fun ordersFrom(text: String): List<Order> = runCatching { JSONArray(text).objects().map { Order(it.getString("id"), it.getString("key"), it.optString("label"), it.optString("price"), it.optString("status", "new"), it.optString("link"), it.optLong("time")) } }.getOrDefault(emptyList())
-fun ordersTo(l: List<Order>): String = JSONArray(l.map { JSONObject().put("id", it.id).put("key", it.key).put("label", it.label).put("price", it.price).put("status", it.status).put("link", it.link).put("time", it.time) }).toString()
+fun ordersFrom(text: String): List<Order> = runCatching { JSONArray(text).objects().map { Order(it.getString("id"), it.getString("key"), it.optString("label"), it.optString("price"), it.optString("status", "new"), it.optString("link"), it.optLong("time"), it.optInt("seen")) } }.getOrDefault(emptyList())
+fun ordersTo(l: List<Order>): String = JSONArray(l.map { JSONObject().put("id", it.id).put("key", it.key).put("label", it.label).put("price", it.price).put("status", it.status).put("link", it.link).put("time", it.time).put("seen", it.seen) }).toString()
 
 /** An email, or a phone number in English or Bangla digits. */
 fun contactOk(s: String) = Regex("""^\S+@\S+\.\S+$""").matches(s.trim()) || s.count { it.isDigit() } >= 8
@@ -92,12 +116,20 @@ object Api {
     private const val MAX = 1_500_000
     /** A photo added in the admin panel. Only addresses of that exact form are loaded. */
     fun photo(path: String): ByteArray {
-        require(Regex("^/photo/[a-f0-9]{24}\\.jpg$").matches(path))
+        require(Regex("^/(photo/[a-f0-9]{24}\\.jpg|api/file/[a-f0-9]{32})$").matches(path))
         val c = URL(BuildConfig.SITE + path).openConnection() as HttpURLConnection
         try {
             c.connectTimeout = 12_000; c.readTimeout = 20_000
             if (c.responseCode != 200) throw java.io.IOException("HTTP ${c.responseCode}")
             return c.inputStream.use { it.readBytes() }
+        } finally { c.disconnect() }
+    }
+    /** Sends one photo exactly as it is on the phone, without making it smaller. */
+    fun upload(path: String, key: String, bytes: ByteArray) {
+        val c = URL(BuildConfig.SITE + path).openConnection() as HttpURLConnection
+        try {
+            c.connectTimeout = 12_000; c.readTimeout = 90_000; c.requestMethod = "POST"; c.doOutput = true; c.setFixedLengthStreamingMode(bytes.size); c.setRequestProperty("X-Order-Key", key)
+            c.outputStream.use { it.write(bytes) }; if (c.responseCode != 200) throw java.io.IOException("HTTP ${c.responseCode}")
         } finally { c.disconnect() }
     }
     fun call(path: String, body: String? = null, key: String? = null): String {
