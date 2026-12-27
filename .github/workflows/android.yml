@@ -77,5 +77,5 @@ jobs:
         with: { path: d }
       - run: |
           mkdir o && cp d/app/app-debug.apk o/DesignMasters.apk && cp -r d/shots-* o/ && cp d/app/lint-results-release.txt o/ || true
-          cd o && git init -q -b app-files && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Build ${{ github.sha }}"
+          cd o && git init -q -b app-files && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "[CF-Pages-Skip] Build ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" app-files
