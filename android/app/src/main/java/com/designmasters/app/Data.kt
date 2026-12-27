@@ -15,9 +15,16 @@ data class Pack(val id: String, val usd: Double, val bdt: Double, val days: Int,
 }
 data class Service(val id: String, val img: String, val monthly: Boolean, val name: Two, val line: Two, val packs: List<Pack>)
 data class Contact(val whatsapp: String, val phone: String, val email: String, val facebook: String, val messenger: String, val upwork: String)
-data class Content(val updated: String, val sample: Boolean, val contact: Contact, val payEn: List<String>, val payBn: List<String>, val services: List<Service>) {
+data class Content(val updated: String, val title: Two, val text: Two, val sample: Boolean, val contact: Contact, val payEn: List<String>, val payBn: List<String>, val services: List<Service>) {
     fun pay(b: Boolean) = if (b) payBn else payEn
     fun find(id: String): Pair<Service, Pack>? = services.firstNotNullOfOrNull { s -> s.packs.firstOrNull { it.id == id }?.let { s to it } }
+}
+/** A short article. [date] is the day it becomes visible. */
+data class Guide(val slug: String, val date: String, val service: String, val img: String, val title: Two, val desc: Two, val body: Two)
+data class Work(val id: String, val before: String, val after: String, val name: Two)
+data class Feed(val guides: List<Guide>, val tips: List<Two>, val works: List<Work>) {
+    fun live(day: String) = guides.filter { it.date <= day }.sortedByDescending { it.date }
+    fun tip(day: String): Two? = if (tips.isEmpty()) null else tips[Math.floorMod(days(day), tips.size.toLong()).toInt()]
 }
 data class Order(val id: String, val key: String, val label: String, val price: String, val status: String, val link: String, val time: Long)
 
@@ -40,10 +47,38 @@ fun parse(text: String): Content? = runCatching {
         })
     }.filter { it.packs.isNotEmpty() }
     require(services.isNotEmpty())
-    Content(d.optString("updated"), s.optBoolean("sample"),
+    val home = s.optJSONObject("home") ?: JSONObject()
+    Content(d.optString("updated"), home.two("title"), home.two("text"), s.optBoolean("sample"),
         Contact(s.getString("whatsapp").filter { it.isDigit() }, s.optString("phone"), s.optString("email"), safe(s.optString("facebook")), safe(s.optString("messenger")), safe(s.optString("upwork"))),
         pay?.optJSONArray("en").strings(), pay?.optJSONArray("bn").strings(), services)
 }.getOrNull()
+
+private fun JSONObject.pair() = Two(optString("en"), optString("bn"))
+/** Guides, tips and work photos. The website and the app read the same list. */
+fun parseFeed(text: String): Feed? = runCatching {
+    val d = JSONObject(text)
+    Feed(d.getJSONArray("guides").objects().map { Guide(it.getString("slug"), it.getString("date"), it.optString("service"), it.optString("img"), it.two("title"), it.two("desc"), it.two("body")) }.filter { it.title.en.isNotEmpty() },
+        d.optJSONArray("tips").objects().map { it.pair() }.filter { it.en.isNotEmpty() },
+        d.getJSONArray("works").objects().map { Work(it.optString("id"), it.optString("before"), it.getString("after"), it.pair()) }.filter { it.after.isNotEmpty() })
+}.getOrNull()
+
+private val DAY = java.util.TimeZone.getTimeZone("UTC")
+private fun iso() = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).apply { timeZone = DAY }
+/** Today's date in Dhaka, the same day the website uses. */
+fun today(now: Long = System.currentTimeMillis()): String = iso().format(java.util.Date(now + 6 * 3_600_000L))
+fun days(day: String): Long = (iso().parse(day)?.time ?: 0L) / 86_400_000L
+fun niceDate(day: String, bn: Boolean): String {
+    val (y, m, d) = day.split("-").map { it.toIntOrNull() ?: 1 }
+    val en = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+    val b = listOf("জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর")
+    return if (bn) bnNum("$d ${b[(m - 1).coerceIn(0, 11)]}, $y") else "${en[(m - 1).coerceIn(0, 11)]} $d, $y"
+}
+
+/** One piece of a guide: a heading, a paragraph or a list item. */
+enum class Kind { HEAD, TEXT, ITEM }
+fun blocks(body: String): List<Pair<Kind, String>> = body.split("\n").map { it.trim() }.filter { it.isNotEmpty() }.map {
+    when { it.startsWith("## ") -> Kind.HEAD to it.drop(3); it.startsWith("- ") -> Kind.ITEM to it.drop(2); else -> Kind.TEXT to it }
+}
 
 fun ordersFrom(text: String): List<Order> = runCatching { JSONArray(text).objects().map { Order(it.getString("id"), it.getString("key"), it.optString("label"), it.optString("price"), it.optString("status", "new"), it.optString("link"), it.optLong("time")) } }.getOrDefault(emptyList())
 fun ordersTo(l: List<Order>): String = JSONArray(l.map { JSONObject().put("id", it.id).put("key", it.key).put("label", it.label).put("price", it.price).put("status", it.status).put("link", it.link).put("time", it.time) }).toString()
@@ -54,7 +89,17 @@ fun contactOk(s: String) = Regex("""^\S+@\S+\.\S+$""").matches(s.trim()) || s.co
 fun waLink(number: String, text: String) = "https://wa.me/$number?text=" + URLEncoder.encode(text, "UTF-8").replace("+", "%20")
 
 object Api {
-    private const val MAX = 400_000
+    private const val MAX = 1_500_000
+    /** A photo added in the admin panel. Only addresses of that exact form are loaded. */
+    fun photo(path: String): ByteArray {
+        require(Regex("^/photo/[a-f0-9]{24}\\.jpg$").matches(path))
+        val c = URL(BuildConfig.SITE + path).openConnection() as HttpURLConnection
+        try {
+            c.connectTimeout = 12_000; c.readTimeout = 20_000
+            if (c.responseCode != 200) throw java.io.IOException("HTTP ${c.responseCode}")
+            return c.inputStream.use { it.readBytes() }
+        } finally { c.disconnect() }
+    }
     fun call(path: String, body: String? = null, key: String? = null): String {
         val c = URL(BuildConfig.SITE + path).openConnection() as HttpURLConnection
         try {

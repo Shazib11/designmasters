@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
-enum class Tab { HOME, PACKS, WORK, ORDERS }
+enum class Tab { HOME, PACKS, WORK, GUIDES, ORDERS }
 /** What the customer sees after pressing send. [saved] is false when the server could not be reached. */
 data class Done(val saved: Boolean, val id: String, val message: String)
 
@@ -21,6 +21,10 @@ class Vm(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("dm", Context.MODE_PRIVATE)
     private val bundled = parse(app.assets.open("content.json").bufferedReader().use { it.readText() })!!
     var content by mutableStateOf(prefs.getString("content", null)?.let(::parse) ?: bundled); private set
+    private val bundledFeed = parseFeed(app.assets.open("feed.json").bufferedReader().use { it.readText() })!!
+    var feed by mutableStateOf(prefs.getString("feed", null)?.let(::parseFeed) ?: bundledFeed); private set
+    var day by mutableStateOf(today()); private set
+    var guide by mutableStateOf<String?>(null)
     /** "en", "bn", or empty before the first choice. */
     var lang by mutableStateOf(prefs.getString("lang", "").orEmpty()); private set
     var orders by mutableStateOf(ordersFrom(prefs.getString("orders", "[]").orEmpty())); private set
@@ -42,7 +46,15 @@ class Vm(app: Application) : AndroidViewModel(app) {
 
     init { refresh() }
 
+    private var last = 0L
+    /** Called each time the app comes to the front: a new day brings a new tip, and packages may have changed. */
+    fun wake() { day = today(); if (System.currentTimeMillis() - last > 600_000) refresh() }
     fun refresh() = viewModelScope.launch {
+        last = System.currentTimeMillis()
+        launch {
+            val f = withContext(Dispatchers.IO) { runCatching { Api.call("/api/feed") }.getOrNull() } ?: return@launch
+            parseFeed(f)?.let { feed = it; prefs.edit { putString("feed", f) } }
+        }
         val t = withContext(Dispatchers.IO) { runCatching { Api.call("/api/content") }.getOrNull() } ?: return@launch
         parse(t)?.let { content = it; prefs.edit { putString("content", t) } }
     }

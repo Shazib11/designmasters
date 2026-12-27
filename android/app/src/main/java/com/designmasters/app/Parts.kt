@@ -3,10 +3,9 @@ package com.designmasters.app
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.widget.Toast
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.CubicBezierEasing
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
@@ -18,15 +17,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
@@ -36,6 +40,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 val Red = Color(0xFFE01A22); val Deep = Color(0xFFA80D16); val Ox = Color(0xFF26060A); val Mist = Color(0xFFF6F1F0)
 val Ink = Color(0xFF1D0B0D); val Soft = Color(0xFF6B4F52); val Line = Color(0xFFE6D9D8); val Blush = Color(0xFFF3CFCB)
@@ -79,15 +85,54 @@ val Ease = CubicBezierEasing(.2f, .75f, .15f, 1f)
         Text(text, style = bodyStyle(16, true))
     }
 
+fun share(c: Context, text: String) = c.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
 fun go(c: Context, url: String) {
     try { c.startActivity(Intent(if (url.startsWith("mailto:")) Intent.ACTION_SENDTO else if (url.startsWith("tel:")) Intent.ACTION_DIAL else Intent.ACTION_VIEW, url.toUri())) }
     catch (_: ActivityNotFoundException) { Toast.makeText(c, url.substringAfter(':'), Toast.LENGTH_LONG).show() }
 }
 
-fun picture(n: String) = when (n) { "mask" -> R.drawable.mask; "shampoo" -> R.drawable.shampoo; "serum" -> R.drawable.serum; "bottle-after" -> R.drawable.bottle_after; "coat-after" -> R.drawable.coat_after; "knit-after" -> R.drawable.knit_after; else -> null }
+/** Photos that ship with the app. Anything else is a photo from the admin panel. */
+fun picture(n: String) = when (n.removePrefix("/img/").substringBefore('.')) {
+    "mask" -> R.drawable.mask; "shampoo" -> R.drawable.shampoo; "serum" -> R.drawable.serum; "bottle-before" -> R.drawable.bottle_before; "bottle-after" -> R.drawable.bottle_after
+    "coat-before" -> R.drawable.coat_before; "coat-after" -> R.drawable.coat_after; "knit-before" -> R.drawable.knit_before; "knit-after" -> R.drawable.knit_after; else -> null
+}
+
+/** Shows a bundled photo at once, or downloads one from the website and keeps it on the phone. */
+@Composable fun Pic(path: String, what: String?, modifier: Modifier = Modifier, scale: ContentScale = ContentScale.Crop, align: Alignment = Alignment.Center) {
+    val own = picture(path)
+    if (own != null) { Image(painterResource(own), what, modifier, align, scale); return }
+    val c = LocalContext.current
+    val bmp by produceState<ImageBitmap?>(null, path) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val f = java.io.File(c.cacheDir, "p" + path.substringAfterLast('/'))
+                if (!f.exists()) { val t = java.io.File(c.cacheDir, f.name + ".part"); t.writeBytes(Api.photo(path)); t.renameTo(f) }
+                BitmapFactory.decodeFile(f.path)?.asImageBitmap()
+            }.getOrNull()
+        }
+    }
+    val b = bmp
+    if (b != null) Image(b, what, modifier, align, scale) else Box(modifier.background(Mist))
+}
+
+/** Two slow folds of light in the red, like silk. */
+@Composable fun Modifier.silk(): Modifier {
+    val a by rememberInfiniteTransition(label = "silk").animateFloat(0f, 1f, infiniteRepeatable(tween(15000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "fold")
+    return drawBehind {
+        drawRect(Red)
+        val w = size.width; val h = size.height
+        drawRect(Brush.radialGradient(listOf(Color(0x99FF5A4A), Color.Transparent), Offset(w * (.1f + .55f * a), h * (.15f + .3f * a)), w * .95f))
+        drawRect(Brush.radialGradient(listOf(Color(0xB36D040C), Color.Transparent), Offset(w * (1f - .5f * a), h * (.95f - .35f * a)), w * .9f))
+    }
+}
+/** A band of light that crosses now and then. */
+@Composable fun Modifier.glint(): Modifier {
+    val a by rememberInfiniteTransition(label = "glint").animateFloat(-.6f, 4f, infiniteRepeatable(tween(6500, easing = LinearEasing)), label = "band")
+    return drawWithContent { drawContent(); val x = size.width * a; drawRect(Brush.linearGradient(listOf(Color.Transparent, Color(0x38FFFFFF), Color.Transparent), Offset(x, 0f), Offset(x + size.width * .4f, size.height * .5f))) }
+}
 
 /** Before and after. Drag sideways, or change it as a slider with a screen reader. */
-@Composable fun Wipe(before: Int, after: Int, what: String, modifier: Modifier = Modifier, fit: Boolean = false) {
+@Composable fun Wipe(before: String, after: String, what: String, modifier: Modifier = Modifier, fit: Boolean = false) {
     val x = remember { Animatable(.92f) }
     var held by remember { mutableStateOf<Float?>(null) }
     var w by remember { mutableIntStateOf(1) }
@@ -99,8 +144,8 @@ fun picture(n: String) = when (n) { "mask" -> R.drawable.mask; "shampoo" -> R.dr
             contentDescription = what; progressBarRangeInfo = ProgressBarRangeInfo(at(), 0f..1f)
             setProgress { held = it.coerceIn(0f, 1f); true }
         }) {
-        Image(painterResource(before), null, Modifier.fillMaxSize().padding(if (fit) 14.dp else 0.dp), contentScale = if (fit) ContentScale.Fit else ContentScale.Crop)
-        Image(painterResource(after), null, Modifier.fillMaxSize().drawWithContent { clipRect(left = size.width * at()) { this@drawWithContent.drawContent() } }, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
+        Pic(before, null, Modifier.fillMaxSize().padding(if (fit) 14.dp else 0.dp), if (fit) ContentScale.Fit else ContentScale.Crop)
+        Pic(after, null, Modifier.fillMaxSize().drawWithContent { clipRect(left = size.width * at()) { this@drawWithContent.drawContent() } }, align = Alignment.TopCenter)
         Canvas(Modifier.fillMaxSize()) {
             val p = size.width * at(); val c = Offset(p, size.height / 2); val r = 21.dp.toPx(); val a = 5.dp.toPx(); val s = 2.dp.toPx()
             drawLine(Color.White, Offset(p, 0f), Offset(p, size.height), s)
