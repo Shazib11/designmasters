@@ -36,7 +36,7 @@ class Watch(c: Context, p: WorkerParameters) : Worker(c, p) {
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(c, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         if (Build.VERSION.SDK_INT >= 26) c.getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel("orders", c.getString(R.string.orders), NotificationManager.IMPORTANCE_DEFAULT))
         val go = PendingIntent.getActivity(c, id.hashCode(), Intent(c, MainActivity::class.java).putExtra("order", id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        m.notify(id.hashCode(), NotificationCompat.Builder(c, "orders").setSmallIcon(R.drawable.note).setColor(0xFFE01A22.toInt()).setContentTitle(text).setContentText(id).setContentIntent(go).setAutoCancel(true).build())
+        m.notify(id.hashCode(), NotificationCompat.Builder(c, "orders").setSmallIcon(R.drawable.note).setColor(0xFF0F4A35.toInt()).setContentTitle(text).setContentText(id).setContentIntent(go).setAutoCancel(true).build())
     }
     companion object {
         private const val NAME = "orders"

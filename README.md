@@ -18,8 +18,11 @@ Every page is made when it is opened, using today's date in Dhaka: the tip, the 
 
 Once an hour `cron/worker.js` (a Worker with an hourly timer) and any visitor may start `functions/_lib/facebook.js`. It reads the newest posts of the owner's Facebook page, Workers AI decides which service each belongs to and writes English and Bangla text, and the post appears on the website and in the app. The page is connected in the panel. Posts deleted on Facebook disappear here too. Test: `node test/facebook.mjs`.
 
-## 3D
-`tools/scene/scene.js` (three.js) is built into `public/scene.js` with `npm i && npm run build` in that folder. Without WebGL, with motion off or with data saver on, visitors get the comparison photo and flat icons instead.
+## 3D and speed
+Visitors never download a 3D engine. The pen and the service objects are drawn once by `tools/scene` into small pictures (`npm i && npm run build && python3 render.py`), and CSS turns the photos on the first screen. Finished pages are kept in Cloudflare's cache for the visitor's city and renewed in the background after a minute, and posts and reviews are read from KV, not from the database. Changes in the panel show within about two minutes.
+
+## Brand
+`public/img/logo.svg`, `logo-dark.svg`, `mark.svg`. PNG files for Facebook are in `brand/`. `python3 tools/pictures.py` makes every icon and share picture again.
 
 ## Hosting (Cloudflare Pages)
 Build command `npm run build`, output `dist`. KV namespace bound as `DB` (texts, photos, uploaded files), D1 database bound as `SQL` (orders, messages, posts, reviews), Workers AI bound as `AI`, secret `ADMIN_PASSWORD` (12 characters or more). After buying a domain, set the variable `SITE` (for example `https://example.com`) for both the build and the functions, and change `SITE` in `android/app/build.gradle.kts`.

@@ -31,10 +31,8 @@ export async function saveFile(request,env,oid,by){
  await db.prepare('INSERT INTO files VALUES(?,?,?,?,?,?,?)').bind(id,oid,now,by,name,type,buf.byteLength).run();
  return json({id,name,type,size:buf.byteLength,who:by,t:now})}
 // ---- what the public pages show ----
-let memo=null;export const forget=()=>{memo=null};
-export async function extra(env){
- if(memo&&Date.now()-memo.at<45e3)return memo;
- try{const db=await sql(env),[p,r]=await db.batch([db.prepare('SELECT id,t,kind,service,img,link,data FROM posts WHERE show=1 ORDER BY t DESC LIMIT 60'),db.prepare('SELECT id,t,stars,name,place,lang,text FROM reviews WHERE show=1 ORDER BY t DESC LIMIT 60')]);
-  memo={at:Date.now(),posts:p.results.map(({data,...x})=>({...x,img:PHOTO.test(x.img||'')?x.img:'',...JSON.parse(data)})),reviews:r.results}}
- catch(e){console.error('extra',e);return {posts:[],reviews:[]}}
- return memo}
+/** Posts and reviews for the pages. The database is far away, so the pages read a ready list that is kept close to the visitor. */
+export async function extra(env){const x=env.DB&&await env.DB.get('extra',{type:'json',cacheTtl:60}).catch(()=>null);return x||forget(env).catch(e=>{console.error('extra',e);return {posts:[],reviews:[]}})}
+/** Makes that list again. Called whenever a post or a review changes. */
+export async function forget(env){const db=await sql(env),[p,r]=await db.batch([db.prepare('SELECT id,t,kind,service,img,link,data FROM posts WHERE show=1 ORDER BY t DESC LIMIT 60'),db.prepare('SELECT id,t,stars,name,place,lang,text FROM reviews WHERE show=1 ORDER BY t DESC LIMIT 60')]),
+ x={posts:p.results.map(({data,...y})=>({...y,img:PHOTO.test(y.img||'')?y.img:'',...JSON.parse(data)})),reviews:r.results};await env.DB.put('extra',JSON.stringify(x));return x}

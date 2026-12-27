@@ -10,4 +10,4 @@ export async function onRequestPost({request,env}){if(!sameSite(request)||!await
  else if(d.sync){const r=await sync(env,true);if(r.error)return json({e:'Facebook বলছে: '+r.error},400)}
  else if(d.post){const p=d.post,two=l=>({title:T(p[l]?.title,90),text:T(p[l]?.text,320)}),x={en:two('en'),bn:two('bn')};if(p.show&&(!x.en.title||!x.bn.title))return json({e:'দুই ভাষাতেই শিরোনাম দিন'},400);
   await db.prepare('UPDATE posts SET show=?,service=?,kind=?,data=? WHERE id=?').bind(p.show?1:0,T(p.service,24),['work','tip','offer','news','other'].includes(p.kind)?p.kind:'other',JSON.stringify(x),String(p.id)).run()}
- forget();return json(await state(env))}
+ await forget(env);return json(await state(env))}

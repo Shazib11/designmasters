@@ -43,8 +43,8 @@ import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-val Red = Color(0xFFE01A22); val Deep = Color(0xFFA80D16); val Ox = Color(0xFF26060A); val Mist = Color(0xFFF6F1F0)
-val Ink = Color(0xFF1D0B0D); val Soft = Color(0xFF6B4F52); val Line = Color(0xFFE6D9D8); val Blush = Color(0xFFF3CFCB)
+val Brand = Color(0xFF0F4A35); val Pop = Color(0xFFF2E16B); val Bad = Color(0xFFB42318); val Deep = Color(0xFF0A6B47); val Night = Color(0xFF07211A); val Mist = Color(0xFFF1F5F0)
+val Ink = Color(0xFF0D1F18); val Soft = Color(0xFF4C6158); val Line = Color(0xFFD7E1D9); val Pale = Color(0xFFCFE0D5)
 private val Bodoni = FontFamily(Font(R.font.bodoni)); private val Tiro = FontFamily(Font(R.font.tiro))
 private val Hanken = FontFamily(Font(R.font.hanken), Font(R.font.hanken_bold, FontWeight.SemiBold)); private val Hind = FontFamily(Font(R.font.hind), Font(R.font.hind_bold, FontWeight.SemiBold))
 val Sq = RoundedCornerShape(3.dp)
@@ -53,7 +53,7 @@ val LocalBn = staticCompositionLocalOf { false }
 @Composable fun t(en: String, bn: String) = if (LocalBn.current) bn else en
 
 @Composable fun Look(bn: Boolean, body: @Composable () -> Unit) = CompositionLocalProvider(LocalBn provides bn) {
-    MaterialTheme(colorScheme = lightColorScheme(primary = Red, onPrimary = Color.White, background = Color.White, surface = Color.White, onSurface = Ink, onBackground = Ink, error = Deep, outline = Color(0xFFCDB9B8), surfaceContainer = Color.White, secondaryContainer = Color(0xFFFBDAD7), onSecondaryContainer = Deep, onSurfaceVariant = Soft)) {
+    MaterialTheme(colorScheme = lightColorScheme(primary = Brand, onPrimary = Color.White, background = Color.White, surface = Color.White, onSurface = Ink, onBackground = Ink, error = Deep, outline = Color(0xFFB9C8BF), surfaceContainer = Color.White, secondaryContainer = Color(0xFFFBDAD7), onSecondaryContainer = Deep, onSurfaceVariant = Soft)) {
         CompositionLocalProvider(LocalTextStyle provides bodyStyle(), content = body)
     }
 }
@@ -80,7 +80,7 @@ val Ease = CubicBezierEasing(.2f, .75f, .15f, 1f)
 }
 @Composable fun Body(s: String, modifier: Modifier = Modifier, size: Int = 16, bold: Boolean = false, color: Color = Color.Unspecified) = Text(s, modifier, style = bodyStyle(size, bold, color))
 
-@Composable fun Big(text: String, modifier: Modifier = Modifier, fill: Color? = Red, ink: Color = Color.White, edge: Color? = null, enabled: Boolean = true, onClick: () -> Unit) =
+@Composable fun Big(text: String, modifier: Modifier = Modifier, fill: Color? = Brand, ink: Color = Color.White, edge: Color? = null, enabled: Boolean = true, onClick: () -> Unit) =
     Button(onClick, modifier.heightIn(min = 54.dp), enabled, Sq, ButtonDefaults.buttonColors(fill ?: Color.Transparent, ink), elevation = null, border = edge?.let { BorderStroke(1.5.dp, it) }, contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp)) {
         Text(text, style = bodyStyle(16, true))
     }
@@ -132,10 +132,10 @@ fun designs(bn: Boolean) = if (bn) listOf(R.drawable.iv_nodi, R.drawable.iv_jamd
 @Composable fun Modifier.silk(): Modifier {
     val a by rememberInfiniteTransition(label = "silk").animateFloat(0f, 1f, infiniteRepeatable(tween(15000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "fold")
     return drawBehind {
-        drawRect(Red)
+        drawRect(Brand)
         val w = size.width; val h = size.height
-        drawRect(Brush.radialGradient(listOf(Color(0x99FF5A4A), Color.Transparent), Offset(w * (.1f + .55f * a), h * (.15f + .3f * a)), w * .95f))
-        drawRect(Brush.radialGradient(listOf(Color(0xB36D040C), Color.Transparent), Offset(w * (1f - .5f * a), h * (.95f - .35f * a)), w * .9f))
+        drawRect(Brush.radialGradient(listOf(Color(0x802B8A63), Color.Transparent), Offset(w * (.1f + .55f * a), h * (.15f + .3f * a)), w * .95f))
+        drawRect(Brush.radialGradient(listOf(Color(0xB3052619), Color.Transparent), Offset(w * (1f - .5f * a), h * (.95f - .35f * a)), w * .9f))
     }
 }
 /** A band of light that crosses now and then. */
@@ -162,12 +162,12 @@ fun designs(bn: Boolean) = if (bn) listOf(R.drawable.iv_nodi, R.drawable.iv_jamd
         Canvas(Modifier.fillMaxSize()) {
             val p = size.width * at(); val c = Offset(p, size.height / 2); val r = 21.dp.toPx(); val a = 5.dp.toPx(); val s = 2.dp.toPx()
             drawLine(Color.White, Offset(p, 0f), Offset(p, size.height), s)
-            drawCircle(Color.White, r + s, c); drawCircle(Red, r, c)
+            drawCircle(Color.White, r + s, c); drawCircle(Brand, r, c)
             for (d in listOf(-1, 1)) { val tip = c + Offset(d * 11.dp.toPx(), 0f); for (v in listOf(-1, 1)) drawLine(Color.White, tip, tip + Offset(-d * a, v * a), s, StrokeCap.Round) }
         }
-        Tagged(t("Before", "আগে"), Color.White, Ink, Modifier.align(Alignment.BottomStart)); Tagged(t("After", "পরে"), Red, Color.White, Modifier.align(Alignment.BottomEnd))
+        Tagged(t("Before", "আগে"), Color.White, Ink, Modifier.align(Alignment.BottomStart)); Tagged(t("After", "পরে"), Brand, Color.White, Modifier.align(Alignment.BottomEnd))
     }
 }
 @Composable private fun Tagged(s: String, bg: Color, ink: Color, m: Modifier) = Body(s, m.padding(10.dp).clip(Sq).background(bg).padding(horizontal = 10.dp, vertical = 3.dp), 13, true, ink)
 
-@Composable fun Dot(on: Boolean) = Box(Modifier.size(14.dp).clip(CircleShape).background(if (on) Red else Line))
+@Composable fun Dot(on: Boolean) = Box(Modifier.size(14.dp).clip(CircleShape).background(if (on) Brand else Line))

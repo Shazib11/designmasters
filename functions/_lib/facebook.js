@@ -41,12 +41,12 @@ export async function sync(env,force=false,base,pic=picture){
  const put=(k,v)=>db.prepare('INSERT OR REPLACE INTO meta VALUES(?,?)').bind(k,String(v)).run();
  try{
   const rows=((await get(fb.page+'/published_posts',{fields:'id,message,created_time,permalink_url,full_picture',limit:25,access_token:fb.token},base)).data||[]).map(p=>({id:p.id,t:Date.parse(String(p.created_time).replace(/([+-]\d\d)(\d\d)$/,'$1:$2'))||now,text:String(p.message||'').slice(0,3000),pic:p.full_picture||'',link:/^https:\/\/(www\.)?facebook\.com\//.test(p.permalink_url||'')?p.permalink_url:''})).filter(p=>p.text||p.pic);
-  const have=new Map((await db.prepare('SELECT id,t,hash FROM posts').all()).results.map(x=>[x.id,x]));let added=0,left=0,bad='';
+  const have=new Map((await db.prepare('SELECT id,t,hash FROM posts').all()).results.map(x=>[x.id,x]));let added=0,left=0,bad='',gone=0;
   // A post that was removed on Facebook leaves the website too.
-  if(rows.length){const ids=new Set(rows.map(r=>r.id)),old=Math.min(...rows.map(r=>r.t));for(const [id,x] of have)if(x.t>old&&!ids.has(id)&&!id.startsWith('own'))await db.prepare('DELETE FROM posts WHERE id=?').bind(id).run()}
+  if(rows.length){const ids=new Set(rows.map(r=>r.id)),old=Math.min(...rows.map(r=>r.t));for(const [id,x] of have)if(x.t>old&&!ids.has(id)&&!id.startsWith('own'))await db.prepare('DELETE FROM posts WHERE id=?').bind(id).run(),gone++}
   for(const p of rows){const h=await print(p.text);if(have.get(p.id)?.hash==h)continue;if(added>=4){left++;continue}
    const im=await pic(env,p.pic);let o;try{o=await analyse(env,p.text,im.bytes)}catch(e){bad=String(e.message||e)}
    if(!o){left++;continue}
    await db.prepare('INSERT INTO posts VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET hash=excluded.hash,kind=excluded.kind,service=excluded.service,img=excluded.img,data=excluded.data').bind(p.id,p.t,h,o.show&&fb.auto!==false?1:0,o.kind,o.service,im.url||'',p.link,JSON.stringify({en:o.en,bn:o.bn})).run();added++}
-  if(left)await put('fbnext',now+(bad?18e5:12e4));await put('fblast',now);await put('fberr',bad&&left?'AI: '+bad.slice(0,200):'');if(added)forget();return {added,left,seen:rows.length}
+  if(left)await put('fbnext',now+(bad?18e5:12e4));await put('fblast',now);await put('fberr',bad&&left?'AI: '+bad.slice(0,200):'');if(added||gone)await forget(env);return {added,left,seen:rows.length}
  }catch(e){const had=(await db.prepare("SELECT v FROM meta WHERE k='fberr'").first())?.v;await put('fberr',String(e.message||e).slice(0,300));if(e.code==190&&!had)await notify(env,'Facebook পেজের সংযোগ কেটে গেছে। অ্যাডমিনের "ফেসবুক" ট্যাব থেকে আবার যুক্ত করুন।');return {error:String(e.message||e)}}}

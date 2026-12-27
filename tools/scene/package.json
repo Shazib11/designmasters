@@ -1,1 +1,14 @@
-{"name":"scene","private":true,"type":"module","scripts":{"build":"esbuild scene.js --bundle --minify --format=esm --target=es2021 --legal-comments=none --banner:js=\"/* three.js, MIT License, (c) 2010-2026 three.js authors */\" --outfile=../../public/scene.js"},"dependencies":{"three":"0.188.0"},"devDependencies":{"esbuild":"0.28.2"}}
+{
+ "name": "scene",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "esbuild scene.js --bundle --format=esm --outfile=out.js"
+ },
+ "dependencies": {
+  "three": "0.188.0"
+ },
+ "devDependencies": {
+  "esbuild": "0.28.2"
+ }
+}

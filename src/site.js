@@ -56,7 +56,7 @@ if(!calm){
  $$('h1,h2,.lead,.hero p,.hero .cta,.ph1 p,.work figure,.steps li,.who .btn,.order form,.ways a,.faq details,.last p,.last .cta,.fg>div,.cards,.gc,.sv,.rl figure,.calc,.rates,.bigw,.day,.pts>.in>div,.body>*').forEach(e=>{if(!$('.ln',e)||!/^H/.test(e.tagName))e.classList.add('rise');o.observe(e)});
  {const g=$('.who .g');if(g)o.observe(g)}
  $$('.work .row,.steps ol,.ways,.faq .list,.fg,.gl,.sg,.rl,.pts .in').forEach(r=>[...r.children].forEach((c,i)=>c.style.setProperty('--d',Math.min(i,6)*90+'ms')))}
-const intro=$('.intro');if(intro){let seen=calm||H.dataset.preview===undefined&&/bot|crawl|spider|lighthouse/i.test(navigator.userAgent);try{seen=seen||sessionStorage.dm==='1';sessionStorage.dm='1'}catch{}if(seen)intro.remove();else{H.classList.add('opening');setTimeout(()=>H.classList.remove('opening'),1500);setTimeout(()=>intro.remove(),2700)}}else H.classList.remove('opening');
+const intro=$('.intro');if(intro){let seen=calm||H.dataset.preview===undefined&&/bot|crawl|spider|lighthouse/i.test(navigator.userAgent);try{seen=seen||sessionStorage.dm==='1';sessionStorage.dm='1'}catch{}if(seen)intro.remove();else{H.classList.add('opening');setTimeout(()=>H.classList.remove('opening'),700);setTimeout(()=>intro.remove(),1700)}}else H.classList.remove('opening');
 
 // the pen that draws the four steps
 const ivr=$('.ivr');if(ivr&&!calm){const c=[...ivr.children];let q=0;const turn=()=>{q=0;const m=ivr.scrollLeft+ivr.clientWidth/2;for(const a of c){const k=Math.max(-1.6,Math.min(1.6,(a.offsetLeft+a.offsetWidth/2-m)/(ivr.clientWidth*.42)));a.style.transform=`perspective(1100px) rotateY(${-k*30}deg) translateZ(${-Math.abs(k)*90}px)`}};ivr.addEventListener('scroll',()=>{q||=requestAnimationFrame(turn)},{passive:true});new ResizeObserver(turn).observe(ivr);
@@ -69,11 +69,11 @@ function lay(){if(!ink)return;const w=ink.clientWidth,h=ink.clientHeight,k0=$('.
 function draw(){if(!len)return;const r=ink.getBoundingClientRect(),v=innerHeight,p=calm?1:Math.min(1,Math.max(0,(v*.86-r.top)/(r.height*.55+v*.42)));k1.style.strokeDashoffset=len*(1-p);const a=k1.getPointAtLength(len*p),b=k1.getPointAtLength(Math.max(0,len*p-3));$('.pen',svg).setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${Math.max(-16,Math.min(16,(a.y-b.y)*9))+18})`);$$('li',ink).forEach((l,i)=>l.classList.toggle('done1',p>(i+.35)/4))}
 if(ink){new ResizeObserver(lay).observe(ink)}
 
-// words brighten, header follows, ribbon leans with the scroll
-const top=$('.top'),burger=$('.burger'),menu=$('#menu'),lit=$$('.lit'),rib=$('.marq div');let y0=0,vel=0,tick=false;
+// words brighten and the header follows the scroll
+const top=$('.top'),burger=$('.burger'),menu=$('#menu'),lit=$$('.lit');let y0=0,tick=false;
 function frame(){tick=false;const y=scrollY,v=innerHeight;top.classList.toggle('slim',y>40);top.classList.toggle('away',y>500&&y>y0+4&&!H.classList.contains('open'));if(calm)return;
  draw();lit.forEach(p=>{const r=p.getBoundingClientRect();if(r.bottom<-50||r.top>v+50)return;const k=(v*.88-r.top)/(v*.42),w=p.children;for(let i=0;i<w.length;i++)w[i].classList.toggle('w1',k>i/w.length)})}
-addEventListener('scroll',()=>{const y=scrollY;vel=y-y0;if(!tick){tick=true;requestAnimationFrame(()=>{frame();if(Math.abs(scrollY-y0)>4)y0=scrollY})}if(rib&&!calm){rib.parentNode.style.setProperty('--sk',Math.max(-9,Math.min(9,vel*.25))+'deg');clearTimeout(rib.t);rib.t=setTimeout(()=>rib.parentNode.style.setProperty('--sk','0deg'),120)}},{passive:true});frame();
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{frame();if(Math.abs(scrollY-y0)>4)y0=scrollY})}},{passive:true});frame();
 
 if(fine&&!calm){
  // cards tilt towards the pointer, buttons lean after it
@@ -85,6 +85,6 @@ if(fine&&!calm){
 const toggle=v=>{H.classList.toggle('open',v);burger.setAttribute('aria-expanded',v);menu.inert=!v};
 burger.onclick=()=>toggle(!H.classList.contains('open'));menu.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('open')){toggle(false);burger.focus()}});
 
-// 3D comes last, after the page can be read and used
-if(H.classList.contains('g3d')&&(document.getElementById('stage')||$('[data-3d]'))){const go=()=>import('/scene.js?'+H.dataset.ver).catch(()=>H.classList.remove('g3d'));document.readyState==='complete'?go():addEventListener('load',go)}
+// the ring rests while it is out of sight
+for(const e of $$('.ring,.fan'))new IntersectionObserver(l=>e.classList.toggle('pause',!l[0].isIntersecting)).observe(e);
 }

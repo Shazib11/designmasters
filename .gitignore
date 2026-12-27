@@ -3,3 +3,4 @@ dist/
 preview/
 .wrangler/
 .dev.vars
+out.js

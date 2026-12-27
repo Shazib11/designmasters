@@ -24,7 +24,7 @@
    ]
   },
   "motion": true,
-  "intro": true,
+  "intro": false,
   "daily": true,
   "google": "",
   "bing": "",
