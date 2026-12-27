@@ -121,7 +121,7 @@ class MainActivity : ComponentActivity() {
 @Composable private fun Welcome(vm: Vm) = Column(Modifier.fillMaxSize().background(Brand).verticalScroll(rememberScrollState()).safeDrawingPadding().padding(26.dp), verticalArrangement = Arrangement.SpaceBetween) {
     Image(painterResource(R.drawable.logo), "Design Masters", Modifier.padding(top = 60.dp, bottom = 60.dp).width(230.dp))
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Title("Product photos that look expensive.", 40, Color.White, Modifier.padding(bottom = 20.dp))
+        Title("Images, video and ads that sell.", 40, Color.White, Modifier.padding(bottom = 20.dp))
         Big("English, prices in US dollars", Modifier.fillMaxWidth().testTag("pick_en"), Pop, Night) { vm.choose("en") }
         CompositionLocalProvider(LocalBn provides true) { Big("বাংলা, দাম টাকায়", Modifier.fillMaxWidth().testTag("pick_bn"), null, Color.White, Color.White) { vm.choose("bn") } }
     }
@@ -133,7 +133,7 @@ class MainActivity : ComponentActivity() {
         item {
             Column(Modifier.silk()) {
                 Column(Modifier.padding(22.dp, 18.dp, 22.dp, 24.dp)) {
-                    Title(k.title.get(bn).ifEmpty { t("Product photos that look expensive.", "আপনার প্রোডাক্টের ছবি হোক দামি ব্র্যান্ডের মতো") }, 42, Color.White, Modifier.rise())
+                    Title(k.title.get(bn).ifEmpty { t("Images, video and ads that sell.", "ছবি, ভিডিও আর বিজ্ঞাপন, যা বিক্রি বাড়ায়") }, 42, Color.White, Modifier.rise())
                     Body(k.text.get(bn).ifEmpty { t("Send a plain photo of what you sell. Get back clean listing images and realistic model shots.", "মোবাইলে তোলা একটি ছবি পাঠান, মডেলসহ বিজ্ঞাপনের ছবি নিন।") }, Modifier.rise(2).padding(top = 12.dp), 17, color = Color.White)
                 }
                 val w = vm.feed.works.firstOrNull { it.before.isNotEmpty() }

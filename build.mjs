@@ -9,7 +9,7 @@ if(process.argv.includes('--preview')){
  for(const [n,p] of [['index','/'],['bn','/bn'],['start','/start'],['bd','/bd']]){
   let h=page({path:p,c,f,d,site,ver,prev:true}).html;const st=css.replace(/url\((\/fonts\/[^)]+)\)/g,(m,x)=>n=='index'||n=='start'?(/bengali-[45]00|tiro/.test(x)?m:`url(${b(x,'font/woff2')})`):`url(${b(x,'font/woff2')})`);
   h=h.replace(/<link rel="(icon|apple-touch-icon|preload|alternate)"[^>]*>/g,'').replace(/<link rel="stylesheet"[^>]*>/,()=>`<style>${st}</style>`).replace(/<script src="\/site\.js[^>]*><\/script>/,()=>`<script>${js}</script>`)
-   .replace(/src="(\/img\/[^"]+)"/g,(_,x)=>`src="${b(x,x.endsWith('svg')?'image/svg+xml':'image/webp')}"`).replace(/href="\/(?!\/)/g,`target="_blank" rel="noopener" href="${site}/`);
+   .replace(/src="(\/img\/[^"?]+)[^"]*"/g,(_,x)=>`src="${b(x,x.endsWith('svg')?'image/svg+xml':'image/webp')}"`).replace(/href="\/(?!\/)/g,`target="_blank" rel="noopener" href="${site}/`);
   fs.writeFileSync(`preview/${n}.html`,h)}
 }else{
  fs.writeFileSync('lib/version.js',`// Written by build.mjs\nexport const VER='${ver}',SITE='${site}';\n`);
