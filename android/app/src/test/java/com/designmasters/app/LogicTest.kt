@@ -8,8 +8,8 @@ class LogicTest {
     private val text = File("src/main/assets/content.json").readText()
     @Test fun bundledListIsComplete() {
         val c = parse(text)!!
-        assertEquals(4, c.services.size)
-        c.services.forEach { s -> assertTrue(s.name.bn.isNotEmpty()); s.packs.forEach { assertTrue(it.id, it.usd > 0 && it.bdt > 0 && it.itemsEn.size == it.itemsBn.size && it.itemsEn.isNotEmpty()) }; assertEquals(1, s.packs.count { it.top }) }
+        assertEquals(14, c.services.size)
+        for (bn in listOf(false, true)) c.shown(bn).forEach { s -> assertTrue(s.name.get(bn).isNotEmpty() && s.line.get(bn).isNotEmpty()); s.packs.forEach { assertTrue(it.id, it.items(bn).isNotEmpty() && it.qty.get(bn).isNotEmpty()) }; assertEquals(s.id, if (s.packs.isEmpty()) 0 else 1, s.packs.count { it.top }) }
         assertEquals("8801843791918", c.contact.whatsapp)
     }
     @Test fun prices() { val p = parse(text)!!.find("p3")!!.second; assertEquals("$299", p.price(false)); assertEquals("৳\u200A১৪,০০০", p.price(true)) }
