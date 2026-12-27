@@ -1,0 +1,86 @@
+{
+ "v": 1,
+ "updated": "2026-12-27T00:00:00Z",
+ "settings": {
+  "whatsapp": "8801843791918",
+  "phone": "+880 1843-791918",
+  "email": "niboi.com@gmail.com",
+  "facebook": "https://www.facebook.com/DesignMastersbd/",
+  "messenger": "https://m.me/DesignMastersbd",
+  "upwork": "https://www.upwork.com/freelancers/~01640eecac9a8957ba",
+  "app": "",
+  "pixel": "",
+  "sample": true,
+  "proof": {"jss": "100%", "badge": "Top Rated", "rating": "5.0", "reviews": 20, "jobs": 28, "asof": "2026-12-27"},
+  "pay": {
+   "en": ["Payoneer", "Wise or bank transfer", "Upwork contract"],
+   "bn": ["বিকাশ", "নগদ", "ব্যাংক ট্রান্সফার"]
+  }
+ },
+ "services": [
+  {
+   "id": "product", "img": "mask",
+   "en": {"name": "Product photos", "line": "Clean, consistent listing images for Amazon, Shopify and Etsy."},
+   "bn": {"name": "প্রোডাক্ট ফটো", "line": "ফেসবুক পেজ, দারাজ বা নিজের ওয়েবসাইটের জন্য ঝকঝকে প্রোডাক্ট ছবি।"},
+   "packs": [
+    {"id": "p1", "usd": 25, "bdt": 1000, "days": 2,
+     "en": {"name": "Starter", "qty": "25 photos", "items": ["Background removed by hand", "Pure white or transparent background", "Crop and size for your store", "Natural shadow", "2 rounds of changes"]},
+     "bn": {"name": "স্টার্টার", "qty": "২৫টি ছবি", "items": ["হাতে করা ব্যাকগ্রাউন্ড রিমুভ", "সাদা বা স্বচ্ছ ব্যাকগ্রাউন্ড", "পেজ বা স্টোরের মাপে ক্রপ", "স্বাভাবিক ছায়া", "২ বার সংশোধন"]}},
+    {"id": "p2", "usd": 79, "bdt": 3500, "days": 4, "top": true,
+     "en": {"name": "Store", "qty": "100 photos", "items": ["Everything in Starter", "Colour matched to the real product", "Dust, scratches and creases cleaned", "Same look across the whole set", "3 rounds of changes"]},
+     "bn": {"name": "স্টোর", "qty": "১০০টি ছবি", "items": ["স্টার্টারের সবকিছু", "আসল প্রোডাক্টের সাথে রং মেলানো", "দাগ, ধুলা ও ভাঁজ পরিষ্কার", "সব ছবিতে একই লুক", "৩ বার সংশোধন"]}},
+    {"id": "p3", "usd": 299, "bdt": 14000, "days": 10,
+     "en": {"name": "Catalog", "qty": "500 photos", "items": ["Everything in Store", "Ghost mannequin on up to 50 photos", "Files named by SKU", "Delivered in batches as they finish", "3 rounds of changes"]},
+     "bn": {"name": "ক্যাটালগ", "qty": "৫০০টি ছবি", "items": ["স্টোরের সবকিছু", "৫০টি পর্যন্ত ছবিতে ঘোস্ট ম্যানিকুইন", "SKU অনুযায়ী ফাইলের নাম", "ধাপে ধাপে ডেলিভারি", "৩ বার সংশোধন"]}}
+   ]
+  },
+  {
+   "id": "model", "img": "bottle-after",
+   "en": {"name": "AI model photos", "line": "Your real product on a realistic AI model. No studio, no shipping."},
+   "bn": {"name": "AI মডেল ফটো", "line": "আপনার আসল প্রোডাক্ট, বাস্তবের মতো AI মডেলের সাথে। স্টুডিও লাগে না।"},
+   "packs": [
+    {"id": "m1", "usd": 29, "bdt": 1500, "days": 2,
+     "en": {"name": "First look", "qty": "5 images", "items": ["1 product, 1 model", "Hand retouched in Photoshop", "Product shape and label checked", "2 rounds of changes"]},
+     "bn": {"name": "ফার্স্ট লুক", "qty": "৫টি ছবি", "items": ["১টি প্রোডাক্ট, ১ জন মডেল", "ফটোশপে হাতে রিটাচ", "প্রোডাক্টের আকার ও লেবেল মিলিয়ে দেখা", "২ বার সংশোধন"]}},
+    {"id": "m2", "usd": 95, "bdt": 5000, "days": 4, "top": true,
+     "en": {"name": "Collection", "qty": "20 images", "items": ["Same model across every outfit", "Up to 10 products", "Studio or outdoor scenes", "Hand retouched in Photoshop", "3 rounds of changes"]},
+     "bn": {"name": "কালেকশন", "qty": "২০টি ছবি", "items": ["সব পোশাকে একই মডেল", "সর্বোচ্চ ১০টি প্রোডাক্ট", "স্টুডিও বা আউটডোর দৃশ্য", "ফটোশপে হাতে রিটাচ", "৩ বার সংশোধন"]}},
+    {"id": "m3", "usd": 219, "bdt": 11000, "days": 8,
+     "en": {"name": "Campaign", "qty": "50 images", "items": ["Everything in Collection", "Up to 25 products", "Sizes for store, Instagram and ads", "3 rounds of changes"]},
+     "bn": {"name": "ক্যাম্পেইন", "qty": "৫০টি ছবি", "items": ["কালেকশনের সবকিছু", "সর্বোচ্চ ২৫টি প্রোডাক্ট", "স্টোর, ইনস্টাগ্রাম ও বিজ্ঞাপনের মাপ", "৩ বার সংশোধন"]}}
+   ]
+  },
+  {
+   "id": "social", "img": "serum", "monthly": true,
+   "en": {"name": "Social media design", "line": "A month of Facebook and Instagram posts that all look like one brand."},
+   "bn": {"name": "সোশ্যাল মিডিয়া ডিজাইন", "line": "পুরো মাসের ফেসবুক ও ইনস্টাগ্রাম পোস্ট, সব একই ব্র্যান্ডের লুকে।"},
+   "packs": [
+    {"id": "s1", "usd": 159, "bdt": 8000, "days": 30,
+     "en": {"name": "Monthly 20", "qty": "20 designs a month", "items": ["Facebook and Instagram sizes", "Your colours, fonts and logo", "1 cover or banner", "2 rounds of changes per design"]},
+     "bn": {"name": "মাসিক ২০", "qty": "মাসে ২০টি ডিজাইন", "items": ["ফেসবুক ও ইনস্টাগ্রামের মাপ", "আপনার রং, ফন্ট ও লোগো", "১টি কভার বা ব্যানার", "প্রতি ডিজাইনে ২ বার সংশোধন"]}},
+    {"id": "s2", "usd": 225, "bdt": 11500, "days": 30, "top": true,
+     "en": {"name": "Monthly 30", "qty": "30 designs a month", "items": ["Everything in Monthly 20", "Up to 8 of them as ad creatives", "Product photo clean-up included", "Story size for each post"]},
+     "bn": {"name": "মাসিক ৩০", "qty": "মাসে ৩০টি ডিজাইন", "items": ["মাসিক ২০-এর সবকিছু", "এর মধ্যে ৮টি পর্যন্ত বিজ্ঞাপনের ডিজাইন", "প্রোডাক্ট ছবির ক্লিন-আপ সহ", "প্রতি পোস্টের স্টোরি সাইজ"]}},
+    {"id": "s3", "usd": 349, "bdt": 18000, "days": 30,
+     "en": {"name": "Monthly 50", "qty": "50 designs a month", "items": ["Everything in Monthly 30", "Up to 15 of them as ad creatives", "Carousels count as one design up to 4 slides", "First in the queue"]},
+     "bn": {"name": "মাসিক ৫০", "qty": "মাসে ৫০টি ডিজাইন", "items": ["মাসিক ৩০-এর সবকিছু", "এর মধ্যে ১৫টি পর্যন্ত বিজ্ঞাপনের ডিজাইন", "৪ স্লাইড পর্যন্ত ক্যারোসেল ১টি ডিজাইন ধরা হবে", "সবার আগে কাজ"]}}
+   ]
+  },
+  {
+   "id": "wedding", "img": "",
+   "en": {"name": "Wedding editing", "line": "For photographers: galleries edited in your style, ready to hand over."},
+   "bn": {"name": "ওয়েডিং এডিটিং", "line": "ফটোগ্রাফারদের জন্য: আপনার স্টাইলে পুরো গ্যালারি এডিট।"},
+   "packs": [
+    {"id": "w1", "usd": 75, "bdt": 4500, "days": 4,
+     "en": {"name": "Small event", "qty": "Up to 300 photos", "items": ["Colour and exposure correction", "Matched to your sample edits", "Crop and straighten", "1 round of changes"]},
+     "bn": {"name": "ছোট ইভেন্ট", "qty": "৩০০টি পর্যন্ত ছবি", "items": ["রং ও আলো ঠিক করা", "আপনার নমুনার সাথে মিলিয়ে এডিট", "ক্রপ ও সোজা করা", "১ বার সংশোধন"]}},
+    {"id": "w2", "usd": 159, "bdt": 9500, "days": 7, "top": true,
+     "en": {"name": "Full wedding", "qty": "Up to 700 photos", "items": ["Everything in Small event", "Photo selection (culling)", "10 portraits fully retouched", "2 rounds of changes"]},
+     "bn": {"name": "পুরো বিয়ে", "qty": "৭০০টি পর্যন্ত ছবি", "items": ["ছোট ইভেন্টের সবকিছু", "সেরা ছবি বাছাই", "১০টি পোর্ট্রেট পুরো রিটাচ", "২ বার সংশোধন"]}},
+    {"id": "w3", "usd": 259, "bdt": 15500, "days": 10,
+     "en": {"name": "Signature", "qty": "Up to 700 photos", "items": ["Everything in Full wedding", "40 portraits fully retouched", "Unwanted objects removed on retouched photos", "3 rounds of changes"]},
+     "bn": {"name": "সিগনেচার", "qty": "৭০০টি পর্যন্ত ছবি", "items": ["পুরো বিয়ের সবকিছু", "৪০টি পোর্ট্রেট পুরো রিটাচ", "রিটাচ করা ছবি থেকে অবাঞ্ছিত জিনিস সরানো", "৩ বার সংশোধন"]}}
+   ]
+  }
+ ]
+}

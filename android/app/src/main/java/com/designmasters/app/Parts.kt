@@ -1,0 +1,98 @@
+package com.designmasters.app
+
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.widget.Toast
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.*
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
+
+val Red = Color(0xFFE01A22); val Deep = Color(0xFFA80D16); val Ox = Color(0xFF26060A); val Mist = Color(0xFFF6F1F0)
+val Ink = Color(0xFF1D0B0D); val Soft = Color(0xFF6B4F52); val Line = Color(0xFFE6D9D8); val Blush = Color(0xFFF3CFCB)
+private val Bodoni = FontFamily(Font(R.font.bodoni)); private val Tiro = FontFamily(Font(R.font.tiro))
+private val Hanken = FontFamily(Font(R.font.hanken), Font(R.font.hanken_bold, FontWeight.SemiBold)); private val Hind = FontFamily(Font(R.font.hind), Font(R.font.hind_bold, FontWeight.SemiBold))
+val Sq = RoundedCornerShape(3.dp)
+
+val LocalBn = staticCompositionLocalOf { false }
+@Composable fun t(en: String, bn: String) = if (LocalBn.current) bn else en
+
+@Composable fun Look(bn: Boolean, body: @Composable () -> Unit) = CompositionLocalProvider(LocalBn provides bn) {
+    MaterialTheme(colorScheme = lightColorScheme(primary = Red, onPrimary = Color.White, background = Color.White, surface = Color.White, onSurface = Ink, onBackground = Ink, error = Deep, outline = Color(0xFFCDB9B8), surfaceContainer = Color.White, secondaryContainer = Color(0xFFFBDAD7), onSecondaryContainer = Deep, onSurfaceVariant = Soft)) {
+        CompositionLocalProvider(LocalTextStyle provides bodyStyle(), content = body)
+    }
+}
+@Composable fun bodyStyle(size: Int = 16, bold: Boolean = false, color: Color = Color.Unspecified) =
+    TextStyle(fontFamily = if (LocalBn.current) Hind else Hanken, fontSize = size.sp, lineHeight = (size * 1.5).sp, fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal, color = color)
+@Composable fun Title(s: String, size: Int = 32, color: Color = Color.Unspecified, modifier: Modifier = Modifier) {
+    val bn = LocalBn.current; val z = if (bn) size * .84f else size.toFloat()
+    Text(s, modifier.semantics { heading() }, color = color, style = TextStyle(fontFamily = if (bn) Tiro else Bodoni, fontSize = z.sp, lineHeight = (z * if (bn) 1.35f else 1.1f).sp))
+}
+@Composable fun Body(s: String, modifier: Modifier = Modifier, size: Int = 16, bold: Boolean = false, color: Color = Color.Unspecified) = Text(s, modifier, style = bodyStyle(size, bold, color))
+
+@Composable fun Big(text: String, modifier: Modifier = Modifier, fill: Color? = Red, ink: Color = Color.White, edge: Color? = null, enabled: Boolean = true, onClick: () -> Unit) =
+    Button(onClick, modifier.heightIn(min = 54.dp), enabled, Sq, ButtonDefaults.buttonColors(fill ?: Color.Transparent, ink), elevation = null, border = edge?.let { BorderStroke(1.5.dp, it) }, contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp)) {
+        Text(text, style = bodyStyle(16, true))
+    }
+
+fun go(c: Context, url: String) {
+    try { c.startActivity(Intent(if (url.startsWith("mailto:")) Intent.ACTION_SENDTO else if (url.startsWith("tel:")) Intent.ACTION_DIAL else Intent.ACTION_VIEW, url.toUri())) }
+    catch (_: ActivityNotFoundException) { Toast.makeText(c, url.substringAfter(':'), Toast.LENGTH_LONG).show() }
+}
+
+fun picture(n: String) = when (n) { "mask" -> R.drawable.mask; "shampoo" -> R.drawable.shampoo; "serum" -> R.drawable.serum; "bottle-after" -> R.drawable.bottle_after; "coat-after" -> R.drawable.coat_after; "knit-after" -> R.drawable.knit_after; else -> null }
+
+/** Before and after. Drag sideways, or change it as a slider with a screen reader. */
+@Composable fun Wipe(before: Int, after: Int, what: String, modifier: Modifier = Modifier, fit: Boolean = false) {
+    val x = remember { Animatable(.92f) }
+    var held by remember { mutableStateOf<Float?>(null) }
+    var w by remember { mutableIntStateOf(1) }
+    LaunchedEffect(Unit) { x.animateTo(.12f, tween(1500, 500)); x.animateTo(.38f, tween(900)) }
+    val at = { held ?: x.value }
+    Box(modifier.clipToBounds().background(Color.White).onSizeChanged { w = it.width.coerceAtLeast(1) }
+        .pointerInput(Unit) { detectHorizontalDragGestures(onDragStart = { held = (it.x / w).coerceIn(0f, 1f) }) { c, _ -> c.consume(); held = (c.position.x / w).coerceIn(0f, 1f) } }
+        .semantics(mergeDescendants = true) {
+            contentDescription = what; progressBarRangeInfo = ProgressBarRangeInfo(at(), 0f..1f)
+            setProgress { held = it.coerceIn(0f, 1f); true }
+        }) {
+        Image(painterResource(before), null, Modifier.fillMaxSize().padding(if (fit) 14.dp else 0.dp), contentScale = if (fit) ContentScale.Fit else ContentScale.Crop)
+        Image(painterResource(after), null, Modifier.fillMaxSize().drawWithContent { clipRect(left = size.width * at()) { this@drawWithContent.drawContent() } }, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
+        Canvas(Modifier.fillMaxSize()) {
+            val p = size.width * at(); val c = Offset(p, size.height / 2); val r = 21.dp.toPx(); val a = 5.dp.toPx(); val s = 2.dp.toPx()
+            drawLine(Color.White, Offset(p, 0f), Offset(p, size.height), s)
+            drawCircle(Color.White, r + s, c); drawCircle(Red, r, c)
+            for (d in listOf(-1, 1)) { val tip = c + Offset(d * 11.dp.toPx(), 0f); for (v in listOf(-1, 1)) drawLine(Color.White, tip, tip + Offset(-d * a, v * a), s, StrokeCap.Round) }
+        }
+        Tagged(t("Before", "আগে"), Color.White, Ink, Modifier.align(Alignment.BottomStart)); Tagged(t("After", "পরে"), Red, Color.White, Modifier.align(Alignment.BottomEnd))
+    }
+}
+@Composable private fun Tagged(s: String, bg: Color, ink: Color, m: Modifier) = Body(s, m.padding(10.dp).clip(Sq).background(bg).padding(horizontal = 10.dp, vertical = 3.dp), 13, true, ink)
+
+@Composable fun Dot(on: Boolean) = Box(Modifier.size(14.dp).clip(CircleShape).background(if (on) Red else Line))

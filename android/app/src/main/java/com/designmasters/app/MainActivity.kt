@@ -1,0 +1,258 @@
+package com.designmasters.app
+
+import android.graphics.Color as C
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+
+class MainActivity : ComponentActivity() {
+    val vm: Vm by viewModels()
+    override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge(SystemBarStyle.dark(C.TRANSPARENT), SystemBarStyle.light(C.TRANSPARENT, 0x66000000))
+        setContent { Look(vm.bn) { Root(vm) } }
+    }
+}
+
+@Composable fun Root(vm: Vm) {
+    if (vm.lang.isEmpty()) { Welcome(vm); return }
+    BackHandler(vm.form != null || vm.tab != Tab.HOME) { if (vm.form != null) vm.close() else vm.tab = Tab.HOME }
+    if (vm.form != null) { Form(vm); return }
+    Scaffold(containerColor = Color.White, topBar = { Bar(vm) }, bottomBar = {
+        NavigationBar(containerColor = Color.White) {
+            listOf(Triple(Tab.HOME, Icons.Outlined.Home, t("Home", "হোম")), Triple(Tab.PACKS, Icons.Outlined.LocalOffer, t("Packages", "প্যাকেজ")), Triple(Tab.WORK, Icons.Outlined.PhotoLibrary, t("Work", "কাজ")), Triple(Tab.ORDERS, Icons.AutoMirrored.Outlined.ReceiptLong, t("My orders", "অর্ডার"))).forEach { (k, i, n) ->
+                NavigationBarItem(vm.tab == k, { vm.tab = k }, { Icon(i, null) }, Modifier.testTag("tab_$k"), label = { Body(n, size = 13, bold = true) }, colors = NavigationBarItemDefaults.colors(selectedIconColor = Deep, selectedTextColor = Deep, indicatorColor = Color(0xFFFBDAD7)))
+            }
+        }
+    }) { p -> Box(Modifier.padding(p).fillMaxSize()) { when (vm.tab) { Tab.HOME -> Home(vm); Tab.PACKS -> Packs(vm); Tab.WORK -> Work(vm); Tab.ORDERS -> Orders(vm) } } }
+}
+
+@Composable private fun Bar(vm: Vm) = Row(Modifier.fillMaxWidth().background(Red).statusBarsPadding().padding(start = 18.dp, end = 8.dp).height(60.dp), verticalAlignment = Alignment.CenterVertically) {
+    Image(painterResource(R.drawable.logo), "Design Masters", Modifier.height(42.dp))
+    Spacer(Modifier.weight(1f))
+    TextButton({ vm.choose(if (vm.bn) "en" else "bn") }, Modifier.testTag("lang")) { Body(if (vm.bn) "English, $" else "বাংলা, ৳", bold = true, color = Color.White) }
+}
+
+@Composable private fun Welcome(vm: Vm) = Column(Modifier.fillMaxSize().background(Red).verticalScroll(rememberScrollState()).safeDrawingPadding().padding(26.dp), verticalArrangement = Arrangement.SpaceBetween) {
+    Image(painterResource(R.drawable.logo), "Design Masters", Modifier.padding(top = 60.dp, bottom = 60.dp).width(230.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Title("Product photos that look expensive.", 40, Color.White, Modifier.padding(bottom = 20.dp))
+        Big("English, prices in US dollars", Modifier.fillMaxWidth().testTag("pick_en"), Color.White, Deep) { vm.choose("en") }
+        CompositionLocalProvider(LocalBn provides true) { Big("বাংলা, দাম টাকায়", Modifier.fillMaxWidth().testTag("pick_bn"), null, Color.White, Color.White) { vm.choose("bn") } }
+    }
+}
+
+@Composable private fun Home(vm: Vm) {
+    val c = LocalContext.current; val k = vm.content; val bn = vm.bn
+    LazyColumn(Modifier.testTag("home")) {
+        item {
+            Column(Modifier.background(Red)) {
+                Column(Modifier.padding(22.dp, 18.dp, 22.dp, 24.dp)) {
+                    Title(t("Product photos that look expensive.", "আপনার প্রোডাক্টের ছবি হোক দামি ব্র্যান্ডের মতো"), 42, Color.White)
+                    Body(t("Send a plain photo of what you sell. Get back clean listing images and realistic model shots.", "মোবাইলে তোলা একটি ছবি পাঠান, মডেলসহ বিজ্ঞাপনের ছবি নিন।"), Modifier.padding(top = 12.dp), 17, color = Color.White)
+                }
+                Wipe(R.drawable.bottle_before, R.drawable.bottle_after, t("Supplement bottle, before and after", "বোতলের আগের ও পরের ছবি"), Modifier.fillMaxWidth().aspectRatio(1.05f))
+                Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (k.sample) Big(t("Try 1 photo free", "১টি ছবি ফ্রি করে দেখুন"), Modifier.fillMaxWidth().testTag("sample"), Color.White, Deep) { vm.open("sample") }
+                    Big(t("See packages", "প্যাকেজ দেখুন"), Modifier.fillMaxWidth(), null, Color.White, Color.White) { vm.tab = Tab.PACKS }
+                }
+            }
+        }
+        item {
+            Column(Modifier.fillMaxWidth().background(Ox).padding(22.dp)) {
+                val n = { s: String -> if (bn) bnNum(s) else s }
+                Row { Fact(n(k.proof.jss), t("Job Success", "জব সাকসেস"), Modifier.weight(1f)); Fact(k.proof.badge, t("Upwork badge", "Upwork ব্যাজ"), Modifier.weight(1f)) }
+                Row(Modifier.padding(top = 16.dp)) { Fact(n(k.proof.rating), t("from ${k.proof.reviews} reviews", "${n(k.proof.reviews)}টি রিভিউ থেকে"), Modifier.weight(1f)); Fact(n(k.proof.jobs), t("jobs on Upwork", "টি কাজ Upwork-এ"), Modifier.weight(1f)) }
+                if (k.contact.upwork.isNotEmpty()) TextButton({ go(c, k.contact.upwork) }, contentPadding = PaddingValues(0.dp)) { Body(t("Check the Upwork profile", "Upwork প্রোফাইল দেখুন"), bold = true, color = Color.White) }
+            }
+        }
+        item { Title(t("What do you need?", "আপনার কী লাগবে?"), modifier = Modifier.padding(22.dp, 38.dp, 22.dp, 12.dp)) }
+        items(k.services, { it.id }) { s ->
+            Row(Modifier.fillMaxWidth().clickable { vm.service = s.id; vm.tab = Tab.PACKS }.padding(22.dp, 12.dp).testTag("svc_${s.id}"), verticalAlignment = Alignment.CenterVertically) {
+                val i = picture(s.img)
+                if (i != null) Image(painterResource(i), null, Modifier.size(84.dp).clip(Sq), contentScale = ContentScale.Crop)
+                else Box(Modifier.size(84.dp).clip(Sq).background(Red), Alignment.Center) { Icon(Icons.Outlined.FavoriteBorder, null, Modifier.size(34.dp), Color.White) }
+                Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
+                    Body(s.name.get(bn), size = 18, bold = true)
+                    val low = s.packs.minBy { if (bn) it.bdt else it.usd }.price(bn)
+                    Body(t("From $low", "$low থেকে"), size = 15, color = Soft)
+                }
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Red)
+            }
+        }
+        item {
+            Column(Modifier.padding(top = 34.dp).background(Red)) {
+                Image(painterResource(R.drawable.shazib), t("Shazib, founder of Design Masters", "Shazib, Design Masters-এর প্রতিষ্ঠাতা"), Modifier.fillMaxWidth().aspectRatio(1.15f), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
+                Column(Modifier.padding(22.dp, 28.dp)) {
+                    Title(t("You work with Shazib directly", "সরাসরি Shazib-এর সাথে কাজ করুন"), color = Color.White)
+                    Body(t("The person who answers your message is the person who edits your photos.", "যিনি আপনার মেসেজের উত্তর দেন, তিনিই আপনার ছবি এডিট করেন।"), Modifier.padding(top = 10.dp), color = Color.White)
+                }
+            }
+        }
+        item { Reach(vm) }
+    }
+}
+@Composable private fun Fact(a: String, b: String, m: Modifier) = Column(m) { Title(a, 27, Color.White); Body(b, size = 14, color = Blush) }
+
+@Composable private fun Reach(vm: Vm) {
+    val c = LocalContext.current; val k = vm.content.contact
+    Column(Modifier.padding(22.dp, 36.dp)) {
+        Title(t("Talk to us", "যোগাযোগ করুন")); Spacer(Modifier.height(10.dp))
+        Way(Icons.Outlined.Chat, "WhatsApp", k.phone) { go(c, waLink(k.whatsapp, "Hello Design Masters!")) }
+        if (k.messenger.isNotEmpty()) Way(Icons.Outlined.Forum, "Messenger", "Design Masters") { go(c, k.messenger) }
+        Way(Icons.Outlined.Call, t("Call", "কল করুন"), k.phone) { go(c, "tel:" + k.phone.filter { it.isDigit() || it == '+' }) }
+        Way(Icons.Outlined.MailOutline, t("Email", "ইমেইল"), k.email) { go(c, "mailto:" + k.email) }
+        TextButton({ go(c, BuildConfig.SITE + "/privacy") }, contentPadding = PaddingValues(0.dp)) { Body(t("Privacy policy", "প্রাইভেসি পলিসি"), size = 15, color = Soft) }
+    }
+}
+@Composable private fun Way(i: ImageVector, a: String, b: String, f: () -> Unit) = Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = f).padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Icon(i, null, tint = Red); Column(Modifier.padding(start = 16.dp)) { Body(a, bold = true); Body(b, size = 15, color = Soft) }
+}
+
+@Composable private fun Packs(vm: Vm) {
+    val bn = vm.bn; val s = vm.content.services.firstOrNull { it.id == vm.service } ?: vm.content.services.first(); val list = rememberLazyListState()
+    LaunchedEffect(s.id) { list.scrollToItem(0) }
+    Column(Modifier.fillMaxSize().background(Mist)) {
+        Row(Modifier.fillMaxWidth().background(Color.White).horizontalScroll(rememberScrollState()).padding(16.dp, 10.dp), Arrangement.spacedBy(8.dp)) {
+            vm.content.services.forEach { x -> val on = x.id == s.id
+                Box(Modifier.clip(Sq).background(if (on) Ink else Color.White).border(1.5.dp, if (on) Ink else Line, Sq).selectableTab(on) { vm.service = x.id }.testTag("chip_${x.id}").heightIn(min = 48.dp).padding(horizontal = 16.dp), Alignment.Center) { Body(x.name.get(bn), bold = true, color = if (on) Color.White else Ink) }
+            }
+        }
+        LazyColumn(Modifier.testTag("packs"), list, PaddingValues(16.dp, 20.dp, 16.dp, 30.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            item { Title(s.name.get(bn), 34); Body(s.line.get(bn), Modifier.padding(top = 6.dp), color = Soft) }
+            items(s.packs, { it.id }) { p -> val ink = if (p.top) Color.White else Ink; val dim = if (p.top) Color.White else Soft
+                Column(Modifier.fillMaxWidth().clip(Sq).background(if (p.top) Red else Color.White).padding(22.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Title(p.name.get(bn), 27, ink, Modifier.weight(1f))
+                        if (p.top) Body(t("Recommended", "আমাদের পরামর্শ"), Modifier.clip(Sq).background(Color.White).padding(9.dp, 3.dp), 13, true, Deep)
+                    }
+                    Body(p.qty.get(bn), color = dim)
+                    Row(Modifier.padding(top = 14.dp), verticalAlignment = Alignment.Bottom) { Title(p.price(bn), 48, ink); if (s.monthly) Body(t(" / month", " / মাস"), Modifier.padding(bottom = 7.dp), color = ink) }
+                    Body(if (s.monthly) t("Renews only if you ask", "আপনি চাইলে তবেই পরের মাস") else t("Delivered in ${p.days} days", "${bnNum(p.days.toString())} দিনে ডেলিভারি"), size = 15, color = dim)
+                    HorizontalDivider(Modifier.padding(vertical = 16.dp), color = if (p.top) Color(0x66FFFFFF) else Line)
+                    p.items(bn).forEach { Row(Modifier.padding(bottom = 8.dp)) { Icon(Icons.Rounded.Check, null, Modifier.padding(top = 3.dp).size(18.dp), if (p.top) Color.White else Red); Body(it, Modifier.padding(start = 10.dp), color = ink) } }
+                    Big(t("Choose this package", "এই প্যাকেজ নিন"), Modifier.fillMaxWidth().padding(top = 12.dp).testTag("take_${p.id}"), if (p.top) Color.White else Ink, if (p.top) Deep else Color.White) { vm.open(p.id) }
+                }
+            }
+            item { Big(t("Something else? Get a quote", "অন্য কিছু লাগবে? দাম জানুন"), Modifier.fillMaxWidth(), null, Ink, Ink) { vm.open("custom") } }
+        }
+    }
+}
+private fun Modifier.selectableTab(on: Boolean, f: () -> Unit) = this.then(Modifier.clickable(role = Role.Tab, onClick = f).semantics { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = on })
+
+@Composable private fun Work(vm: Vm) = LazyColumn(Modifier.testTag("work"), contentPadding = PaddingValues(18.dp, 26.dp, 18.dp, 34.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    item { Title(t("One flat photo in, a full campaign out", "একটি সাধারণ ছবি থেকে পুরো ক্যাম্পেইন"), 34); Body(t("Drag across a photo to compare.", "ছবির ওপর টেনে আগের ও পরের ছবি দেখুন।"), Modifier.padding(top = 8.dp, bottom = 10.dp), color = Soft) }
+    item { Wipe(R.drawable.bottle_before, R.drawable.bottle_after, t("Supplement bottle, before and after", "বোতলের আগের ও পরের ছবি"), Modifier.fillMaxWidth().aspectRatio(.9f).border(1.dp, Line)); Note(t("Packshot to lifestyle photo, AI model", "সাধারণ ছবি থেকে লাইফস্টাইল ছবি, AI মডেল")) }
+    item { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.weight(1f)) { Wipe(R.drawable.coat_before, R.drawable.coat_after, t("Trench coat, before and after", "কোটের আগের ও পরের ছবি"), Modifier.fillMaxWidth().aspectRatio(.5f).border(1.dp, Line), true); Note(t("Trench coat", "ট্রেঞ্চ কোট")) }
+        Column(Modifier.weight(1f)) { Wipe(R.drawable.knit_before, R.drawable.knit_after, t("Blue knit, before and after", "নিট টপের আগের ও পরের ছবি"), Modifier.fillMaxWidth().aspectRatio(.5f).border(1.dp, Line), true); Note(t("Blue knit, same model", "নীল নিট, একই মডেল")) }
+    } }
+    items(listOf(R.drawable.mask, R.drawable.shampoo, R.drawable.serum)) { Image(painterResource(it), t("Hair care product on a beach", "সৈকতে হেয়ার কেয়ার প্রোডাক্ট"), Modifier.fillMaxWidth().aspectRatio(1.4f), contentScale = ContentScale.Crop) }
+    item { Note(t("Hair care scenes for the shop Niboi", "নিবই শপের হেয়ার কেয়ার প্রোডাক্ট")); Big(t("See packages", "প্যাকেজ দেখুন"), Modifier.fillMaxWidth().padding(top = 18.dp)) { vm.tab = Tab.PACKS } }
+}
+@Composable private fun Note(s: String) = Body(s, Modifier.padding(top = 8.dp), 14, color = Soft)
+
+@Composable private fun Orders(vm: Vm) {
+    val c = LocalContext.current; val bn = vm.bn
+    LaunchedEffect(Unit) { vm.check() }
+    LazyColumn(Modifier.testTag("orders"), contentPadding = PaddingValues(20.dp, 26.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        item { Row(verticalAlignment = Alignment.CenterVertically) { Title(t("My orders", "আমার অর্ডার"), 34, modifier = Modifier.weight(1f)); if (vm.checking) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) else if (vm.orders.isNotEmpty()) IconButton({ vm.check() }) { Icon(Icons.Outlined.Refresh, t("Refresh", "রিফ্রেশ"), tint = Red) } } }
+        if (vm.orders.isEmpty()) item {
+            Body(t("Orders you send from this phone show up here, with their progress and your finished files.", "এই ফোন থেকে পাঠানো অর্ডার, কাজ কতদূর হলো আর তৈরি ফাইল এখানে দেখা যাবে।"), color = Soft)
+            Big(t("Choose a package", "প্যাকেজ বেছে নিন"), Modifier.fillMaxWidth().padding(top = 22.dp)) { vm.tab = Tab.PACKS }
+        }
+        items(vm.orders, { it.id }) { o ->
+            Column(Modifier.fillMaxWidth().clip(Sq).background(Mist).padding(20.dp)) {
+                Body(o.label, size = 18, bold = true); Body("${o.id}, ${o.price}", size = 15, color = Soft)
+                if (o.status == "cancelled") Body(t("Cancelled", "বাতিল হয়েছে"), Modifier.padding(top = 14.dp), bold = true, color = Deep)
+                else { val at = listOf("new", "confirmed", "working", "delivered").indexOf(o.status).coerceAtLeast(0)
+                    listOf(t("Received", "অর্ডার পেয়েছি"), t("Price and date confirmed", "দাম ও তারিখ নিশ্চিত"), t("Editing", "কাজ চলছে"), t("Delivered", "ডেলিভারি হয়েছে")).forEachIndexed { i, s -> Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) { Dot(i <= at); Body(s, Modifier.padding(start = 12.dp), bold = i == at, color = if (i <= at) Ink else Soft) } } }
+                if (o.link.isNotEmpty()) Big(t("Open my files", "আমার ফাইল খুলুন"), Modifier.fillMaxWidth().padding(top = 18.dp)) { go(c, o.link) }
+                Big(t("Ask on WhatsApp", "WhatsApp-এ জিজ্ঞেস করুন"), Modifier.fillMaxWidth().padding(top = 10.dp), null, Ink, Ink) { go(c, waLink(vm.content.contact.whatsapp, if (bn) "আমার অর্ডার ${o.id} সম্পর্কে জানতে চাই।" else "Hello, I have a question about my order ${o.id}.")) }
+            }
+        }
+    }
+}
+
+@Composable private fun Form(vm: Vm) {
+    val c = LocalContext.current; val bn = vm.bn; val pack = vm.form ?: return
+    Column(Modifier.fillMaxSize().background(Color.White)) {
+        Row(Modifier.fillMaxWidth().background(Red).statusBarsPadding().height(60.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton({ vm.close() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, t("Back", "ফিরে যান"), tint = Color.White) }
+            Title(t("Your order", "আপনার অর্ডার"), 24, Color.White)
+        }
+        val d = vm.done
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding().padding(20.dp, 24.dp).testTag("form"), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (d != null) {
+                Title(if (d.saved) t("Order received", "অর্ডার পেয়েছি") else t("One more step", "আর একটি ধাপ"), 36)
+                if (d.saved) Body(t("Order number: ", "অর্ডার নম্বর: ") + d.id, size = 18, bold = true)
+                Body(if (d.saved) t("Send the message on WhatsApp so we can talk about your files right away. You pay only after we confirm the price and date.", "মেসেজটি WhatsApp-এ পাঠান, তাহলে এখনই ছবি নিয়ে কথা বলা যাবে। দাম ও তারিখ নিশ্চিত হওয়ার পরেই টাকা দেবেন।")
+                    else t("We could not save the order. Send it on WhatsApp instead: everything you typed is already in the message.", "অর্ডারটি জমা হয়নি। WhatsApp-এ পাঠিয়ে দিন, আপনার লেখা সবকিছু মেসেজে আছে।"))
+                Big(t("Continue on WhatsApp", "WhatsApp-এ চালিয়ে যান"), Modifier.fillMaxWidth()) { go(c, waLink(vm.content.contact.whatsapp, d.message)) }
+                if (d.saved) Big(t("See my orders", "আমার অর্ডার দেখুন"), Modifier.fillMaxWidth(), null, Ink, Ink) { vm.close(); vm.tab = Tab.ORDERS }
+                return@Column
+            }
+            Pick(t("Package", "প্যাকেজ"), vm.label(pack), (if (vm.content.sample) listOf("sample") else emptyList()) + vm.content.services.flatMap { s -> s.packs.map { it.id } } + "custom", { vm.label(it) + "  " + vm.price(it) }) { vm.pick(it) }
+            Field(t("Your name", "আপনার নাম"), vm.name, 80, "f_name", KeyboardOptions(KeyboardCapitalization.Words, imeAction = ImeAction.Next)) { vm.name = it }
+            Field(t("WhatsApp or email", "মোবাইল / WhatsApp নম্বর"), vm.contact, 120, "f_contact", KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next)) { vm.contact = it }
+            Field(t("Link to your photos (optional)", "ছবির লিংক (না থাকলেও চলবে)"), vm.files, 400, "f_files", KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next)) { vm.files = it }
+            Field(t("What should we know? (optional)", "কী ধরনের কাজ চান? (না লিখলেও চলবে)"), vm.note, 1500, "f_note", KeyboardOptions(KeyboardCapitalization.Sentences), 4) { vm.note = it }
+            val ways = vm.content.pay(bn)
+            if (pack != "sample" && ways.isNotEmpty()) Pick(t("How you would like to pay", "কীভাবে টাকা দেবেন"), vm.pay.ifEmpty { ways.first() }, ways, { it }) { vm.pay = it }
+            HorizontalDivider(color = Line)
+            Row(verticalAlignment = Alignment.CenterVertically) { Body(t("Package price", "প্যাকেজের দাম"), Modifier.weight(1f)); Title(vm.price(pack), 32) }
+            if (vm.error.isNotEmpty()) Body(vm.error, Modifier.testTag("err").semantics { liveRegion = LiveRegionMode.Polite }, bold = true, color = Deep)
+            Big(if (vm.sending) t("Sending…", "পাঠানো হচ্ছে…") else t("Send order", "অর্ডার পাঠান"), Modifier.fillMaxWidth().testTag("send"), enabled = !vm.sending) { vm.send() }
+            Body(t("No payment now. We confirm the price and date first.", "এখন কোনো টাকা লাগবে না। আগে দাম ও তারিখ নিশ্চিত করা হবে।"), size = 14, color = Soft)
+        }
+    }
+}
+@Composable private fun Field(label: String, v: String, max: Int, tag: String, k: KeyboardOptions, lines: Int = 1, f: (String) -> Unit) =
+    OutlinedTextField(v, { f(it.take(max)) }, Modifier.fillMaxWidth().testTag(tag), textStyle = bodyStyle(17), label = { Body(label, size = 14) }, singleLine = lines == 1, minLines = lines, keyboardOptions = k, shape = Sq)
+@Composable private fun Pick(label: String, now: String, all: List<String>, show: (String) -> String, f: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        Row(Modifier.fillMaxWidth().clip(Sq).border(1.dp, Color(0xFFCDB9B8), Sq).clickable(role = Role.DropdownList) { open = true }.padding(16.dp, 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) { Body(label, size = 13, color = Soft); Body(now, size = 17) }; Icon(Icons.Rounded.KeyboardArrowDown, null, tint = Red)
+        }
+        DropdownMenu(open, { open = false }, containerColor = Color.White) { all.forEach { x -> DropdownMenuItem({ Body(show(x)) }, { f(x); open = false }) } }
+    }
+}
