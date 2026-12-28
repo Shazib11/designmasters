@@ -7,7 +7,7 @@ const site=process.env.SITE||'https://designmasters.pages.dev',ver=createHash('s
 if(process.argv.includes('--preview')){
  fs.rmSync('preview',{recursive:true,force:true});fs.mkdirSync('preview');const b=(f,t)=>`data:${t};base64,`+fs.readFileSync('public'+f).toString('base64');
  for(const [n,p] of [['index','/'],['bn','/bn'],['start','/start'],['bd','/bd']]){
-  let h=page({path:p,c,f,d,site,ver,prev:true}).html;const st=css.replace(/url\((\/fonts\/[^)]+)\)/g,(m,x)=>n=='index'||n=='start'?(/bengali-[45]00|tiro/.test(x)?m:`url(${b(x,'font/woff2')})`):`url(${b(x,'font/woff2')})`);
+  let h=page({path:p,c,f,d,site,ver,prev:true}).html;const st=css.replace(/url\((\/img\/[^)]+)\)/g,(m,x)=>`url(${b(x,x.endsWith('svg')?'image/svg+xml':'image/webp')})`).replace(/url\((\/fonts\/[^)]+)\)/g,(m,x)=>n=='index'||n=='start'?(/bengali-[45]00|tiro/.test(x)?m:`url(${b(x,'font/woff2')})`):`url(${b(x,'font/woff2')})`);
   h=h.replace(/<link rel="(icon|apple-touch-icon|preload|alternate)"[^>]*>/g,'').replace(/<link rel="stylesheet"[^>]*>/,()=>`<style>${st}</style>`).replace(/<script src="\/site\.js[^>]*><\/script>/,()=>`<script>${js}</script>`)
    .replace(/src="(\/img\/[^"?]+)[^"]*"/g,(_,x)=>`src="${b(x,x.endsWith('svg')?'image/svg+xml':'image/webp')}"`).replace(/href="\/(?!\/)/g,`target="_blank" rel="noopener" href="${site}/`);
   fs.writeFileSync(`preview/${n}.html`,h)}
