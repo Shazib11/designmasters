@@ -3,7 +3,7 @@
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';
 import {page,routes,today} from './lib/page.js';
 const R=f=>fs.readFileSync(f,'utf8'),c=JSON.parse(R('content/default.json')),f=JSON.parse(R('content/feed.json')),css=R('src/site.css'),js=R('src/site.js');
-const site=process.env.SITE||'https://designmasters.pages.dev',ver=createHash('sha256').update(css+js+R('src/track.js')+R('src/tool.js')).digest('hex').slice(0,10),d=today();
+const site=process.env.SITE||'https://designmasters.pages.dev',ver=createHash('sha256').update(css+js+R('src/track.js')+R('src/tool.js')+fs.readdirSync('src/invite').map(x=>R('src/invite/'+x)).join('')).digest('hex').slice(0,10),d=today();
 if(process.argv.includes('--preview')){
  fs.rmSync('preview',{recursive:true,force:true});fs.mkdirSync('preview');const b=(f,t)=>`data:${t};base64,`+fs.readFileSync('public'+f).toString('base64');
  for(const [n,p] of [['index','/'],['bn','/bn'],['start','/start'],['bd','/bd']]){
@@ -16,9 +16,10 @@ if(process.argv.includes('--preview')){
  fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('public','dist',{recursive:true});
  for(const [a,x] of [['admin.html','admin.html'],['admin.js','admin.js']])fs.copyFileSync('src/'+a,'dist/'+x);
  fs.writeFileSync('dist/site.css',css);fs.writeFileSync('dist/site.js',js);for(const x of ['track.js','tool.js','admin-sw.js'])fs.copyFileSync('src/'+x,'dist/'+x);
- const all=routes(c,f,d);for(const p of [...all.map(x=>x||'/'),...all.map(x=>'/bn'+x),'/start','/bd','/404','/track','/bn/track','/invitation-maker','/bn/invitation-maker']){const o='dist'+(p=='/'?'/index':p)+'.html';fs.mkdirSync(path.dirname(o),{recursive:true});fs.writeFileSync(o,page({path:p,c,f,d,site,ver}).html)}
- fs.writeFileSync('dist/_headers',`/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/img/*\n  Cache-Control: public, max-age=604800\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/site.*\n  Cache-Control: public, max-age=31536000, immutable\n/admin*\n  Cache-Control: no-store\n  X-Robots-Tag: noindex\n`);
- fs.writeFileSync('dist/_routes.json',JSON.stringify({version:1,include:['/*'],exclude:['/img/*','/fonts/*','/site.css','/site.js','/admin','/admin.js','/admin-sw.js','/track.js','/tool.js','/admin.webmanifest']}));
+ const J=n=>n.map(x=>R('src/invite/'+x+'.js')).join('\n;\n');fs.writeFileSync('dist/invite.js',J(['tr','engine','draw','designs','core','studio']));fs.writeFileSync('dist/invite-maker.js',"'use strict';\n"+R('src/invite/maker.js'));fs.writeFileSync('dist/invite-guest.js',"'use strict';\n"+R('src/invite/guest.js'));fs.writeFileSync('dist/invite.css',R('src/invite/fonts.css')+R('src/invite/guest.css'));fs.copyFileSync('src/invite/mp4-muxer.min.js','dist/mp4.js');fs.copyFileSync('src/invite/qr.js','dist/qr.js');
+ const all=routes(c,f,d);for(const p of [...all.map(x=>x||'/'),...all.map(x=>'/bn'+x),'/start','/bd','/404','/track','/bn/track']){const o='dist'+(p=='/'?'/index':p)+'.html';fs.mkdirSync(path.dirname(o),{recursive:true});fs.writeFileSync(o,page({path:p,c,f,d,site,ver}).html)}
+ fs.writeFileSync('dist/_headers',`/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/img/*\n  Cache-Control: public, max-age=604800\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/site.*\n  Cache-Control: public, max-age=31536000, immutable\n/invite*\n  Cache-Control: public, max-age=86400\n/mp4.js\n  Cache-Control: public, max-age=604800\n/admin*\n  Cache-Control: no-store\n  X-Robots-Tag: noindex\n`);
+ fs.writeFileSync('dist/_routes.json',JSON.stringify({version:1,include:['/*'],exclude:['/img/*','/fonts/*','/site.css','/site.js','/admin','/admin.js','/admin-sw.js','/track.js','/tool.js','/invite.js','/invite-maker.js','/invite-guest.js','/invite.css','/mp4.js','/qr.js','/admin.webmanifest']}));
  fs.writeFileSync('dist/robots.txt',`User-agent: *\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${site}/sitemap.xml\n`);
 }
 console.log('built',ver);

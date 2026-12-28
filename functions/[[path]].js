@@ -18,6 +18,7 @@ export async function onRequest(x){
  if(request.method!='GET'&&request.method!='HEAD')return new Response('Method not allowed',{status:405});
  // Any file that exists is served as it is (pictures, fonts, admin panel).
  if(/\.(?!html$)[a-z0-9]+$/i.test(p)&&!/^\/(bn\/)?(sitemap|feed)\.xml$/.test(p)||p.startsWith('/admin'))return x.next();
+ if(/^\/dawat(\/|$)/.test(p))return Response.redirect(u.origin+(p.startsWith('/dawat/en')?'':'/bn')+'/invitation-maker',302); // short link, also used by the app
  if(p.length>1&&p.endsWith('/')||p.endsWith('.html'))return Response.redirect(u.origin+(p.replace(/(\/index)?\.html$/,'').replace(/\/+$/,'')||'/')+u.search,301);
  const site=env.SITE||SITE,d=today();
  if(Date.now()-asked>6e5){asked=Date.now();x.waitUntil(sync(env).catch(e=>console.error(e)))}
