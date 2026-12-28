@@ -7,10 +7,10 @@ import java.net.URL
 import java.net.URLEncoder
 
 /** A text in both languages the app speaks. */
-data class Two(val en: String, val bn: String) { fun get(b: Boolean) = if (b) bn.ifEmpty { en } else en }
+data class Two(val en: String, val bn: String) { fun get(b: Boolean) = if (b) bnNum(bn.ifEmpty { en }) else en }
 
 data class Pack(val id: String, val usd: Double, val bdt: Double, val days: Int, val top: Boolean, val name: Two, val qty: Two, val itemsEn: List<String>, val itemsBn: List<String>) {
-    fun items(b: Boolean) = if (b) itemsBn.ifEmpty { itemsEn } else itemsEn
+    fun items(b: Boolean) = if (b) itemsBn.ifEmpty { itemsEn }.map(::bnNum) else itemsEn
     fun price(b: Boolean) = if (b) "৳\u200A" + bnNum(money(bdt)) else "$" + money(usd)
 }
 data class Service(val id: String, val img: String, val monthly: Boolean, val name: Two, val line: Two, val packs: List<Pack>, val ask: Boolean = false, val link: String = "")
@@ -27,7 +27,7 @@ data class Content(val updated: String, val title: Two, val text: Two, val sampl
 }
 /** A short article. [date] is the day it becomes visible. */
 data class Guide(val slug: String, val date: String, val service: String, val img: String, val title: Two, val desc: Two, val body: Two)
-data class Work(val id: String, val before: String, val after: String, val name: Two)
+data class Work(val id: String, val before: String, val after: String, val name: Two, val service: String = "", val demo: Boolean = false)
 /** A post from the Facebook page, already sorted and written in both languages. */
 data class Post(val id: String, val time: Long, val img: String, val link: String, val title: Two, val text: Two)
 data class Feed(val guides: List<Guide>, val tips: List<Two>, val works: List<Work>, val posts: List<Post> = emptyList()) {
@@ -50,7 +50,8 @@ fun parseDetail(text: String): Detail? = runCatching {
 }.getOrNull()
 
 fun money(v: Double): String = java.text.NumberFormat.getNumberInstance(java.util.Locale.US).apply { maximumFractionDigits = 2 }.format(v)
-fun bnNum(s: String) = buildString { for (c in s) append(if (c in '0'..'9') "০১২৩৪৫৬৭৮৯"[c - '0'] else c) }
+/** Numbers are always written 0 to 9, also in Bangla, so a price is never misread. */
+fun bnNum(s: String) = buildString { for (c in s) append(if (c in '\u09E6'..'\u09EF') '0' + (c - '\u09E6') else c) }
 
 private fun JSONArray?.strings() = if (this == null) emptyList() else (0 until length()).map { optString(it) }.filter { it.isNotBlank() }
 private fun JSONArray?.objects() = if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it) }
@@ -82,7 +83,7 @@ fun parseFeed(text: String): Feed? = runCatching {
     val d = JSONObject(text)
     Feed(d.getJSONArray("guides").objects().map { Guide(it.getString("slug"), it.getString("date"), it.optString("service"), it.optString("img"), it.two("title"), it.two("desc"), it.two("body")) }.filter { it.title.en.isNotEmpty() },
         d.optJSONArray("tips").objects().map { it.pair() }.filter { it.en.isNotEmpty() },
-        d.getJSONArray("works").objects().map { Work(it.optString("id"), it.optString("before"), it.getString("after"), it.pair()) }.filter { it.after.isNotEmpty() },
+        d.getJSONArray("works").objects().filter { !it.optBoolean("hide") }.map { Work(it.optString("id"), it.optString("before"), it.getString("after"), it.pair(), it.optString("service"), it.optBoolean("demo")) }.filter { it.after.isNotEmpty() },
         d.optJSONArray("posts").objects().map { Post(it.getString("id"), it.optLong("t"), it.optString("img"), safe(it.optString("link")), it.two("title"), it.two("text")) }.filter { it.title.en.isNotEmpty() })
 }.getOrNull()
 

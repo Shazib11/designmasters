@@ -28,7 +28,6 @@ class WalkTest {
         try { all() } catch (e: Throwable) { runCatching { shot("98-fail") }; r.onRoot().printToLog("WALK", 30); throw e }
     }
     private fun all() {
-        r.waitUntil(15_000) { r.activity.vm.opened }
         shot("00-welcome"); tap("pick_en")
         for (l in listOf("en", "bn")) {
             shot("$l-1-home")

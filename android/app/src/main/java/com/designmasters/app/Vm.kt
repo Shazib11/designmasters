@@ -29,7 +29,6 @@ class Vm(app: Application) : AndroidViewModel(app) {
     var lang by mutableStateOf(prefs.getString("lang", "").orEmpty()); private set
     var orders by mutableStateOf(ordersFrom(prefs.getString("orders", "[]").orEmpty())); private set
     /** The opening screen plays once each time the app starts. */
-    var opened by mutableStateOf(false)
     var tab by mutableStateOf(Tab.HOME)
     var service by mutableStateOf("")
     var form by mutableStateOf<String?>(null); private set
@@ -54,6 +53,8 @@ class Vm(app: Application) : AndroidViewModel(app) {
 
     private var last = 0L
     /** Called each time the app comes to the front: a new day brings a new tip, and packages may have changed. */
+    /** The first piece of work made for a service. The invitation designs ship with the app. */
+    fun cover(id: String): String? = feed.works.firstOrNull { it.service == id }?.after ?: if (id == "invite") "/img/invite${if (bn) "" else "-en"}.webp" else null
     fun wake() { day = today(); if (System.currentTimeMillis() - last > 600_000) refresh() }
     fun refresh() = viewModelScope.launch {
         last = System.currentTimeMillis()
@@ -158,7 +159,7 @@ class Vm(app: Application) : AndroidViewModel(app) {
                 if (!ok) bad++
             }
             load().join()
-            if (bad > 0) busy = if (bn) "${bnNum("$bad")}টি ছবি যায়নি। ১৫ MB-এর বড় হলে Drive লিংকে দিন।" else "$bad did not go through. Over 15 MB? Send a Drive link."
+            if (bad > 0) busy = if (bn) "${bnNum("$bad")}টি ছবি যায়নি। 15 MB-এর বড় হলে Drive লিংকে দিন।" else "$bad did not go through. Over 15 MB? Send a Drive link."
         }
     }
 }
