@@ -19,7 +19,7 @@ Every page is made when it is opened, using today's date in Dhaka: the tip, the 
 Once an hour `cron/worker.js` (a Worker with an hourly timer) and any visitor may start `functions/_lib/facebook.js`. It reads the newest posts of the owner's Facebook page, Workers AI decides which service each belongs to and writes English and Bangla text, and the post appears on the website and in the app. The page is connected in the panel. Posts deleted on Facebook disappear here too. Test: `node test/facebook.mjs`.
 
 ## 3D and speed
-Visitors never download a 3D engine. The pen and the service objects are drawn once by `tools/scene` into small pictures (`npm i && npm run build && python3 render.py`), and CSS turns the photos on the first screen. Finished pages are kept in Cloudflare's cache for the visitor's city and renewed in the background after a minute, and posts and reviews are read from KV, not from the database. Changes in the panel show within about two minutes.
+The portfolio is managed in the panel (পোর্টফোলিও): add many photos at once, change, reorder, hide, delete, and swap the front-page picture.
 
 ## Brand
 `public/img/logo.svg`, `logo-dark.svg`, `mark.svg`. PNG files for Facebook are in `brand/`. `python3 tools/pictures.py` makes every icon and share picture again.

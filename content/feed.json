@@ -347,12 +347,129 @@
    "bn": "নীল নিট, একই মডেল"
   },
   {
+   "id": "burger",
+   "service": "social",
+   "before": "",
+   "after": "/img/w-burger.webp",
+   "en": "Burger offer post",
+   "bn": "বার্গার অফার পোস্ট",
+   "demo": true
+  },
+  {
+   "id": "coffee",
+   "service": "brand",
+   "before": "",
+   "after": "/img/w-coffee.webp",
+   "en": "Coffee pouch and label",
+   "bn": "কফির প্যাকেট ও লেবেল",
+   "demo": true
+  },
+  {
+   "id": "web",
+   "service": "web",
+   "before": "",
+   "after": "/img/w-web.webp",
+   "en": "Furniture store website",
+   "bn": "ফার্নিচার শপের ওয়েবসাইট",
+   "demo": true
+  },
+  {
+   "id": "reel",
+   "service": "video",
+   "before": "",
+   "after": "/img/w-reel.webp",
+   "en": "Iced coffee reel",
+   "bn": "আইসড কফির রিল",
+   "demo": true
+  },
+  {
    "id": "mask",
    "service": "product",
    "before": "",
    "after": "/img/mask.webp",
    "en": "Hair mask scene for Niboi",
    "bn": "নিবই শপের হেয়ার মাস্ক"
+  },
+  {
+   "id": "fashion",
+   "service": "social",
+   "before": "",
+   "after": "/img/w-fashion.webp",
+   "en": "New season fashion post",
+   "bn": "নতুন কালেকশনের পোস্ট",
+   "demo": true
+  },
+  {
+   "id": "honey",
+   "service": "brand",
+   "before": "",
+   "after": "/img/w-honey.webp",
+   "en": "Honey jar packaging",
+   "bn": "মধুর বয়ামের প্যাকেজিং",
+   "demo": true
+  },
+  {
+   "id": "sneaker",
+   "service": "ads",
+   "before": "",
+   "after": "/img/w-sneaker.webp",
+   "en": "Sneaker launch ad",
+   "bn": "জুতার বিজ্ঞাপন",
+   "demo": true
+  },
+  {
+   "id": "wedding",
+   "service": "wedding",
+   "before": "",
+   "after": "/img/w-wedding.webp",
+   "en": "Wedding photo, color and retouch",
+   "bn": "বিয়ের ছবি, কালার ও রিটাচ",
+   "demo": true
+  },
+  {
+   "id": "bakery",
+   "service": "brand",
+   "before": "",
+   "after": "/img/w-bakery.webp",
+   "en": "Bakery logo and shop sign",
+   "bn": "বেকারির লোগো ও সাইনবোর্ড",
+   "demo": true
+  },
+  {
+   "id": "glow",
+   "service": "social",
+   "before": "",
+   "after": "/img/w-glow.webp",
+   "en": "Skincare product post",
+   "bn": "স্কিনকেয়ার পোস্ট",
+   "demo": true
+  },
+  {
+   "id": "dash",
+   "service": "software",
+   "before": "",
+   "after": "/img/w-dash.webp",
+   "en": "Order and stock app",
+   "bn": "অর্ডার ও স্টকের অ্যাপ",
+   "demo": true
+  },
+  {
+   "id": "card",
+   "service": "brand",
+   "before": "",
+   "after": "/img/w-card.webp",
+   "en": "Letterhead and business card",
+   "bn": "লেটারহেড ও ভিজিটিং কার্ড",
+   "demo": true
+  },
+  {
+   "id": "shoot",
+   "service": "shoot",
+   "before": "",
+   "after": "/img/w-shoot.webp",
+   "en": "Food shoot setup",
+   "bn": "খাবারের ফটোশুট",
+   "demo": true
   },
   {
    "id": "shampoo",

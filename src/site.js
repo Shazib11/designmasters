@@ -1,12 +1,12 @@
 {
 // Prices, texts and packages are already in the page. This file adds the order form and the motion.
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const G=JSON.parse($('#cfg').textContent),T=G.t,H=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches||H.classList.contains('still'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const G=JSON.parse($('#cfg').textContent),T=G.t,H=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches||H.classList.contains('still');
 if(calm)H.classList.add('still');
 
 // before / after
 $$('.wipe').forEach((w,i)=>{const r=$('input',w),set=v=>w.style.setProperty('--x',v+'%');let own=false;r.oninput=()=>{own=true;set(r.value)};if(calm)return;
- new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const t0=performance.now()+(H.classList.contains('opening')?1500:300)+(i%3)*140;(function f(t){if(own)return;const k=Math.min(1,Math.max(0,(t-t0)/2600)),v=38+34*Math.sin(k*Math.PI*2)*(1-k*.35);set(v);r.value=v;if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.4}).observe(w)});
+ new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const t0=performance.now()+300+(i%3)*140;(function f(t){if(own)return;const k=Math.min(1,Math.max(0,(t-t0)/2600)),v=62+26*Math.sin(k*Math.PI*2)*(1-k*.35);set(v);r.value=v;if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.4}).observe(w)});
 
 // ad measurement, only when the owner has set a Pixel
 function track(n,d){try{window.fbq&&fbq('track',n,d)}catch{}}
@@ -14,7 +14,7 @@ if(G.pixel&&!H.dataset.preview){const n=window.fbq=function(){n.callMethod?n.cal
  const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.append(s);fbq('init',G.pixel);fbq('track','PageView')}
 
 // package tabs
-const tab=(id,focus)=>{$$('[data-s]').forEach(b=>{const on=b.dataset.s===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});$$('.panel').forEach(p=>{p.hidden=p.id!=='s-'+id;if(!p.hidden)$('.cards',p).classList.add('swap','on')})};
+const tab=(id,focus)=>{$$('[data-s]').forEach(b=>{const on=b.dataset.s===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});$$('.panel').forEach(p=>{p.hidden=p.id!=='s-'+id})};
 $('.tabs')?.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=$$('[data-s]'),i=b.findIndex(x=>x.ariaSelected==='true'||x.getAttribute('aria-selected')==='true');tab(b[(i+d+b.length)%b.length].dataset.s,true)});
 const F=$('#form'),K=$('#pack'),opt=()=>K.selectedOptions[0],Q=$('#qty'),bnp=G.lang==='bn',num=v=>String(v),cash=v=>num(G.cur==='BDT'?'৳\u200A'+Math.round(v).toLocaleString('en-US'):'$'+(Math.round(v*100)/100).toLocaleString('en-US'));let off=null,asked='';const total=()=>{const o=opt(),q=o?.dataset.q?Math.max(1,Math.min(1e4,Math.round(+Q.value)||1)):1,u=+o?.dataset.u||0;$('#ql').hidden=!o?.dataset.q;const m=o?.dataset.m||'',tail=m.includes(' / ')?m.slice(m.indexOf(' / ')):'';$('#total').innerHTML=off&&u?`<s>${esc(cash(u*q))}</s>${esc(cash(G.cur==='BDT'?Math.round(u*q*(100-off.pct)/100):u*q*(100-off.pct)/100))}${tail}`:esc(o?.dataset.q?cash(u*q):m)};
 if(K){const has=v=>[...K.options].some(o=>o.value===v),was=has(K.dataset.first)?K.dataset.first:'custom';K.value=was;total();K.onchange=total;Q.oninput=total}
@@ -47,44 +47,10 @@ F?.addEventListener('submit',async e=>{e.preventDefault();const err=$('#err'),b=
  d.innerHTML=`<h3>${ok?T.okh:T.wah}</h3>${ok?`<p>${T.no}: <code>${esc(r.id)}</code></p>`:''}<p>${ok?T.okp:T.net}</p>${bad?`<p class="err">${G.m.upE}</p>`:''}<a class="btn r" href="${esc(G.wa)}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${T.wa}</a>${ok?`<a class="btn l" href="${G.track}#${esc(r.id)}.${esc(r.key)}">${G.m.track}</a>`:''}`;
  F.replaceWith(d);d.focus();if(ok)track('Lead',{content_name:o.pack,currency:G.cur,value:(+x.dataset.u||0)*(x.dataset.q?+Q.value||1:1)})});
 
-// ---- motion ----
-const split=(h,c)=>{const t=h.textContent.trim(),w=t.split(/\s+/);h.setAttribute('aria-label',t);h.setAttribute('role',/^H/.test(h.tagName)?'heading':'paragraph');if(/^H/.test(h.tagName))h.setAttribute('aria-level',h.tagName[1]);h.innerHTML=w.map((x,i)=>c(esc(x),i)).join(' ')};
-if(!calm){
- $$('h1,.work h2,.packs h2,.steps h2,.who h2,.gh h2,.svs h2,.ivs h2,.rev h2,.vid h2,.order h2,.faq h2,.last h2').forEach(h=>split(h,(x,i)=>`<span class="ln" aria-hidden="true"><span style="--i:${i}">${x}</span></span>`));
- $$('.lit').forEach(h=>split(h,x=>`<span class="lw" aria-hidden="true">${x}</span>`));
- const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
- $$('h1,h2,.lead,.hero p,.hero .cta,.ph1 p,.work figure,.steps li,.who .btn,.order form,.ways a,.faq details,.last p,.last .cta,.fg>div,.cards,.gc,.sv,.rl figure,.calc,.rates,.bigw,.day,.pts>.in>div,.body>*').forEach(e=>{if(!$('.ln',e)||!/^H/.test(e.tagName))e.classList.add('rise');o.observe(e)});
- {const g=$('.who .g');if(g)o.observe(g)}
- $$('.work .row,.steps ol,.ways,.faq .list,.fg,.gl,.sg,.rl,.pts .in').forEach(r=>[...r.children].forEach((c,i)=>c.style.setProperty('--d',Math.min(i,6)*90+'ms')))}
-const intro=$('.intro');if(intro){let seen=calm||H.dataset.preview===undefined&&/bot|crawl|spider|lighthouse/i.test(navigator.userAgent);try{seen=seen||sessionStorage.dm==='1';sessionStorage.dm='1'}catch{}if(seen)intro.remove();else{H.classList.add('opening');setTimeout(()=>H.classList.remove('opening'),700);setTimeout(()=>intro.remove(),1700)}}else H.classList.remove('opening');
+// portfolio: show one kind of work
+$$('.fil').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',n).forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.f;$$('.wg figure',n.parentNode).forEach(f=>f.hidden=!!k&&f.dataset.k!==k)}));
 
-// the pen that draws the four steps
-const ivr=$('.ivr');if(ivr&&!calm){const c=[...ivr.children];let q=0;const turn=()=>{q=0;const m=ivr.scrollLeft+ivr.clientWidth/2;for(const a of c){const k=Math.max(-1.6,Math.min(1.6,(a.offsetLeft+a.offsetWidth/2-m)/(ivr.clientWidth*.42)));a.style.transform=`perspective(1100px) rotateY(${-k*30}deg) translateZ(${-Math.abs(k)*90}px)`}};ivr.addEventListener('scroll',()=>{q||=requestAnimationFrame(turn)},{passive:true});new ResizeObserver(turn).observe(ivr);
- new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();ivr.scrollTo({left:(ivr.scrollWidth-ivr.clientWidth)*.38,behavior:'smooth'})},{threshold:.4}).observe(ivr)}
-const ink=$('.ink'),svg=ink&&$('svg',ink);let len=0,k1;
-function lay(){if(!ink)return;const w=ink.clientWidth,h=ink.clientHeight,k0=$('.k0',svg);k1=$('.k1',svg);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);let d;
- if(w>820){const c=w/4;d=`M0 74`;for(let i=0;i<4;i++)d+=` C${c*(i+.3)} ${i%2?128:10} ${c*(i+.62)} ${i%2?118:20} ${c*(i+1)-(i==3?14:0)} 74`}
- else{d='M14 6';const n=Math.max(3,Math.round(h/90));for(let i=0;i<n;i++){const y=h/n;d+=` C${i%2?2:26} ${6+y*(i+.3)} ${i%2?4:24} ${6+y*(i+.7)} 14 ${Math.min(h-4,6+y*(i+1))}`}}
- k0.setAttribute('d',d);k1.setAttribute('d',d);len=k1.getTotalLength();k1.style.strokeDasharray=len;draw()}
-function draw(){if(!len)return;const r=ink.getBoundingClientRect(),v=innerHeight,p=calm?1:Math.min(1,Math.max(0,(v*.86-r.top)/(r.height*.55+v*.42)));k1.style.strokeDashoffset=len*(1-p);const a=k1.getPointAtLength(len*p),b=k1.getPointAtLength(Math.max(0,len*p-3));$('.pen',svg).setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${Math.max(-16,Math.min(16,(a.y-b.y)*9))+18})`);$$('li',ink).forEach((l,i)=>l.classList.toggle('done1',p>(i+.35)/4))}
-if(ink){new ResizeObserver(lay).observe(ink)}
-
-// words brighten and the header follows the scroll
-const top=$('.top'),burger=$('.burger'),menu=$('#menu'),lit=$$('.lit');let y0=0,tick=false;
-function frame(){tick=false;const y=scrollY,v=innerHeight;top.classList.toggle('slim',y>40);top.classList.toggle('away',y>500&&y>y0+4&&!H.classList.contains('open'));if(calm)return;
- draw();lit.forEach(p=>{const r=p.getBoundingClientRect();if(r.bottom<-50||r.top>v+50)return;const k=(v*.88-r.top)/(v*.42),w=p.children;for(let i=0;i<w.length;i++)w[i].classList.toggle('w1',k>i/w.length)})}
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{frame();if(Math.abs(scrollY-y0)>4)y0=scrollY})}},{passive:true});frame();
-
-if(fine&&!calm){
- // cards tilt towards the pointer, buttons lean after it
- document.addEventListener('pointermove',e=>{const c=e.target.closest('.card,.gc,.sv');if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--rx',(.5-y)*5+'deg');c.style.setProperty('--ry',(x-.5)*6+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')}
-  const b=e.target.closest('.btn,.ic');if(b){const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.12}px ${(e.clientY-r.top-r.height/2)*.2}px`}},{passive:true});
- document.addEventListener('pointerout',e=>{const c=e.target.closest('.card,.gc,.sv'),b=e.target.closest('.btn,.ic');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}if(b&&!b.contains(e.relatedTarget))b.style.translate='0 0'});
- const hero=$('.hero,.ph1');hero?.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--px',(e.clientX/r.width-.5)*2);hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2)},{passive:true})}
-
+const burger=$('.burger'),menu=$('#menu');
 const toggle=v=>{H.classList.toggle('open',v);burger.setAttribute('aria-expanded',v);menu.inert=!v};
 burger.onclick=()=>toggle(!H.classList.contains('open'));menu.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('open')){toggle(false);burger.focus()}});
-
-// the ring rests while it is out of sight
-for(const e of $$('.ring,.fan'))new IntersectionObserver(l=>e.classList.toggle('pause',!l[0].isIntersecting)).observe(e);
 }
