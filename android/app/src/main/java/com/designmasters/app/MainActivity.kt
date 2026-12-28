@@ -267,9 +267,9 @@ private fun Modifier.selectableTab(on: Boolean, f: () -> Unit) = this.then(Modif
     val bn = vm.bn; val pairs = vm.feed.works.filter { it.before.isNotEmpty() }; val single = vm.feed.works.filter { it.before.isEmpty() }
     LazyColumn(Modifier.testTag("work"), contentPadding = PaddingValues(18.dp, 24.dp, 18.dp, 34.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item { Title(t("See the work before you order", "অর্ডারের আগে কাজ দেখুন"), 32); Body(t("Drag the red line to compare.", "লাল দাগটি টেনে আগের ও পরের ছবি দেখুন।"), Modifier.padding(top = 6.dp, bottom = 6.dp), color = Soft) }
-        pairs.firstOrNull()?.let { w -> item { Wipe(w.before, w.after, w.name.get(bn), Modifier.clip(Sq).fillMaxWidth().aspectRatio(.95f)); Note(vm, w) } }
+        pairs.firstOrNull()?.let { w -> item { Wipe(w.before, w.after, w.name.get(bn), Modifier.clip(Sq).fillMaxWidth().aspectRatio(.8f)); Note(vm, w) } }
         items(pairs.drop(1).chunked(2)) { two -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            two.forEach { w -> Column(Modifier.weight(1f)) { Wipe(w.before, w.after, w.name.get(bn), Modifier.clip(Sq).fillMaxWidth().aspectRatio(.5f), true); Note(vm, w) } }
+            two.forEach { w -> Column(Modifier.weight(1f)) { Wipe(w.before, w.after, w.name.get(bn), Modifier.clip(Sq).fillMaxWidth().aspectRatio(.8f)); Note(vm, w) } }
             if (two.size == 1) Spacer(Modifier.weight(1f))
         } }
         items(single.chunked(2), { it.first().id }) { two -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-27T07:00:00Z",
+ "updated": "2026-12-28T13:30:00Z",
  "guides": [
   {
    "slug": "amazon-product-photo-rules",
@@ -323,28 +323,67 @@
  ],
  "works": [
   {
-   "id": "bottle",
+   "id": "saree",
    "service": "model",
-   "before": "/img/bottle-before.webp",
-   "after": "/img/bottle-after.webp",
-   "en": "Supplement bottle, AI model",
-   "bn": "সাপ্লিমেন্ট বোতল, AI মডেল"
+   "before": "/img/saree-before.webp",
+   "after": "/img/saree-after.webp",
+   "en": "Jamdani saree, shop to model",
+   "bn": "জামদানি শাড়ি, দোকান থেকে মডেলে",
+   "demo": true
   },
   {
-   "id": "coat",
-   "service": "model",
-   "before": "/img/coat-before.webp",
-   "after": "/img/coat-after.webp",
-   "en": "Trench coat, AI model",
-   "bn": "ট্রেঞ্চ কোট, AI মডেল"
+   "id": "biryani",
+   "service": "product",
+   "before": "/img/biryani-before.webp",
+   "after": "/img/biryani-after.webp",
+   "en": "Kacchi biryani for a menu",
+   "bn": "মেনুর জন্য কাচ্চি বিরিয়ানি",
+   "demo": true
   },
   {
-   "id": "knit",
-   "service": "model",
-   "before": "/img/knit-before.webp",
-   "after": "/img/knit-after.webp",
-   "en": "Blue knit, same model",
-   "bn": "নীল নিট, একই মডেল"
+   "id": "jute",
+   "service": "product",
+   "before": "/img/jute-before.webp",
+   "after": "/img/jute-after.webp",
+   "en": "Handmade jute bag",
+   "bn": "হাতে বোনা পাটের ব্যাগ",
+   "demo": true
+  },
+  {
+   "id": "tin",
+   "service": "brand",
+   "before": "",
+   "after": "/img/w-tin.webp",
+   "en": "Nokshi biscuit and tea tins",
+   "bn": "নকশি বিস্কুট ও চায়ের কৌটা",
+   "demo": true
+  },
+  {
+   "id": "eid",
+   "service": "social",
+   "before": "",
+   "after": "/img/w-eid.webp",
+   "en": "Eid campaign for a panjabi brand",
+   "bn": "পাঞ্জাবি ব্র্যান্ডের ঈদ পোস্ট",
+   "demo": true
+  },
+  {
+   "id": "pickle",
+   "service": "ads",
+   "before": "",
+   "after": "/img/w-pickle.webp",
+   "en": "Mango pickle ad",
+   "bn": "আমের আচারের বিজ্ঞাপন",
+   "demo": true
+  },
+  {
+   "id": "perfume",
+   "service": "product",
+   "before": "",
+   "after": "/img/w-perfume.webp",
+   "en": "Perfume at the lily pond",
+   "bn": "শাপলা বিলে পারফিউম",
+   "demo": true
   },
   {
    "id": "burger",

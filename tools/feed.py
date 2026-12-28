@@ -8,7 +8,6 @@ for f in sorted((C/'guides').glob('*.txt')):
         def part(t):a,d,body=t.split('\n',2);return dict(title=a.strip(),desc=d.strip(),body=body.strip())
         G.append(dict(slug=slug,date=date,service=svc,img=f'/img/{img}.webp' if img else '',en=part(en),bn=part(bn)))
 T=[dict(zip(('en','bn'),l.split('|'))) for l in (C/'tips.txt').read_text().strip().split('\n')]
-W=[dict(id=i,service=s,before=f'/img/{b}.webp' if b else '',after=f'/img/{a}.webp',en=e,bn=n) for i,s,b,a,e,n in [
- ('bottle','model','bottle-before','bottle-after','Supplement bottle, AI model','সাপ্লিমেন্ট বোতল, AI মডেল'),('coat','model','coat-before','coat-after','Trench coat, AI model','ট্রেঞ্চ কোট, AI মডেল'),('knit','model','knit-before','knit-after','Blue knit, same model','নীল নিট, একই মডেল'),
- ('mask','product','','mask','Hair mask scene for Niboi','নিবই শপের হেয়ার মাস্ক'),('shampoo','product','','shampoo','Shampoo scene for Niboi','নিবই শপের শ্যাম্পু'),('serum','product','','serum','Hair serum scene for Niboi','নিবই শপের হেয়ার সিরাম')]]
+# Photos of the work are edited in feed.json itself, or in the panel.
+W=json.loads((C/'feed.json').read_text())['works']
 json.dump(dict(v=1,updated='2026-12-27T07:00:00Z',guides=G,tips=T,works=W),open(C/'feed.json','w'),ensure_ascii=False,indent=1);print(len(G),len(T),len(W))
