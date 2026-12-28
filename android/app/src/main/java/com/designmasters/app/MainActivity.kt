@@ -126,9 +126,9 @@ class MainActivity : ComponentActivity() {
     LazyColumn(Modifier.testTag("home")) {
         item {
             Box {
-                Image(painterResource(if (light) R.drawable.hero_light else R.drawable.hero), null, Modifier.fillMaxWidth().aspectRatio(.92f).drawWithContent { drawContent(); drawRect(Brush.verticalGradient(listOf(Color.Transparent, Bg), size.height * .5f, size.height)) }, contentScale = ContentScale.Crop)
+                Image(painterResource(if (light) R.drawable.hero_light else R.drawable.hero), null, Modifier.fillMaxWidth().aspectRatio(.92f).drawWithContent { drawContent(); drawRect(Brush.verticalGradient(listOf(Color.Transparent, Bg), size.height * .56f, size.height * .86f)) }, contentScale = ContentScale.Crop)
                 Column(Modifier.padding(20.dp, 0.dp, 20.dp, 8.dp)) {
-                    Spacer(Modifier.fillMaxWidth().aspectRatio(1.35f))
+                    Spacer(Modifier.fillMaxWidth().aspectRatio(1.22f))
                     Title(k.title.get(bn).ifEmpty { t("Images, video and ads that sell.", "ছবি, ভিডিও আর বিজ্ঞাপন, যা বিক্রি বাড়ায়") }, 38)
                     Body(k.text.get(bn).ifEmpty { t("Send a plain photo of what you sell. Get back clean listing images and realistic model shots.", "মোবাইলে তোলা একটি ছবি পাঠান, মডেলসহ বিজ্ঞাপনের ছবি নিন।") }, Modifier.padding(top = 10.dp, bottom = 20.dp), 17, color = Soft)
                     if (k.sample) Big(t("Try one photo free", "একটি ছবি ফ্রি এডিট করান"), Modifier.fillMaxWidth().testTag("sample")) { vm.open("sample") }
