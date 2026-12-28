@@ -2,7 +2,7 @@
 const newOf=k=>Object.hasOwn(NEW,k)?NEW[k]:null,setFonts=f=>{for(const k in FT0)FONT[k]=f?.[k]||FT0[k]};
 const OLD={dorja:[0,2],kham:[0,1,2,3],moyur:[0],mehedi:[0],mondop:[0],chand:[2,1],nodi:[0],jamdani:[0,2],rickshaw:[0],jonmodin:[1],fita:[3],cartoon:[0]};
 const OLDN={dorja:['রাজদুয়ার','Royal Doors'],kham:['সোনার খাম','Golden Envelope'],moyur:['ময়ূর মহল','Peacock Palace'],mehedi:['মেহেদি রাত','Mehendi Night'],mondop:['ছাদনাতলা','Wedding Mandap'],chand:['চাঁদের রাত','Crescent Night'],nodi:['জোছনার নৌকা','Moonlit Boat'],jamdani:['জামদানি','Jamdani'],rickshaw:['রঙিন রিকশা','Painted Rickshaw'],jonmodin:['জন্মদিনের আসর','Birthday Party'],fita:['ফিতা কাটা','Ribbon Cutting'],cartoon:['কার্টুন গল্প','Cartoon Story']};
-const KEYS=['raat','golap','nikah','dorja','deco','marble','dolna','moyur','nokshi','sagor','alpona','megh','nodi','kash','jungle','terra','borsha','jamdani','tara','kham','moncho','mehedi','rickshaw','mondop','chand','jonmodin','fita','chobi','cartoon','nijer'];
+const KEYS=[...Object.keys(STORY),'raat','golap','nikah','dorja','deco','marble','dolna','moyur','nokshi','sagor','alpona','megh','nodi','kash','jungle','terra','borsha','jamdani','tara','kham','moncho','mehedi','rickshaw','mondop','chand','jonmodin','fita','chobi','cartoon','nijer'];
 const nameOf=(k,en)=>(newOf(k)?.n||OLDN[k])[en?1:0],groupsOf=k=>newOf(k)?.g||OLD[k];
 const swatches=k=>newOf(k)?NEW[k].p.map(P=>[P.c?.[1]&&P.c.length>2?P.c[1]:P.a||P.s?.[0]||P.b?.[0]||P.k||P.bg?.[1]||P.c?.[0],P.n0||P.n1||P.n?.[1]||P.y||P.acc||P.c?.at?.(-1)]):[0,1,2,3].map(i=>[pal(i)[0],pal(i)[2]]);
 // The owner may type another title ("মিলাদ মাহফিল", "Reunion") and another line under it.
@@ -11,7 +11,7 @@ let CARD=null;
 info=(o=>function(g,t,d,cy,w,ink,soft,n0,n1,acc,s){if(MUTE)return;if(!CARD)return o(g,t,d,cy,w,ink,soft,n0,n1,acc,s);card(g,d,cy+({raat:36,nikah:70,sagor:20,mondop:24}[d.tpl]||0),w,ink,soft,n0,n1,acc,CARD.h)})(info);
 frame=(old=>function(g,t,d){const N=newOf(d.tpl);setFonts(N?.f);g.save();if(!N)old(g,t,d);else N.draw(g,t,d,N.p[(+d.pal||0)%N.p.length]);g.restore()})(frame);
 /** Everything on one still picture: names, day, place, phone. Rows are measured first and then fitted to the space. */
-const HT={jungle:760,alpona:720,dolna:1060,raat:740,golap:920,nikah:1000,sagor:740,megh:800,kash:900,tara:900,moyur:760,mondop:760,mehedi:860,rickshaw:660,nodi:690,fita:760,jonmodin:760,chand:640,chobi:620,terra:980,nokshi:1060,nijer:940,moncho:860,jamdani:940,dorja:900};
+const HT={...Object.fromEntries(Object.keys(STORY).map(k=>[k,880])),jungle:760,alpona:720,dolna:1060,raat:740,golap:920,nikah:1000,sagor:740,megh:800,kash:900,tara:900,moyur:760,mondop:760,mehedi:860,rickshaw:660,nodi:690,fita:760,jonmodin:760,chand:640,chobi:620,terra:980,nokshi:1060,nijer:940,moncho:860,jamdani:940,dorja:900};
 function card(g,d,cy,w,ink,soft,n0,n1,acc,h){const R=[],F=(s,f,z,c,pad=0,o)=>s&&R.push({s:String(s),f,z,c,h:z*1.32+pad,o}),P=(s,f,z,c,pad=0)=>{if(!s)return;g.font(f,z);g.wrap(String(s),w).slice(0,3).forEach((l,i,a)=>F(l,f,z,c,i==a.length-1?pad:0))},line=()=>R.push({orn:1,h:52});
  if(g.hasPhoto())R.push({ph:1,h:270});F(heading(d),'head',50,acc,8);
  if(couple(d)){F(d.a,'name',118,0,-14);F(d.fa,'body',31,soft,10);R.push({amp:1,h:58});F(d.b,'name',118,0,-14);F(d.fb,'body',31,soft,8)}else{F(d.a,'name',138,0,-10);P(d.fa,'body',37,soft,8)}
