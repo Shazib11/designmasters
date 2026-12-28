@@ -5,7 +5,19 @@ export const json=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,heade
 // What the owner saved, or the starting list. Settings added in later versions get their starting value.
 export const content=async env=>{const c=env.DB&&await env.DB.get('content',{type:'json',cacheTtl:60});return c?{...c,rates:c.rates||base.rates,settings:{...base.settings,...c.settings}}:base};
 export const feed=async env=>(env.DB&&await env.DB.get('feed',{type:'json',cacheTtl:60}))||feed0;
-export const PHOTO=/^\/(img\/[a-z0-9-]+\.(webp|jpg|png)|photo\/[a-z0-9]{12,40}\.jpg)$/;
+export const PHOTO=/^\/(img\/[a-z0-9-]+\.(webp|jpg|png)|photo\/[a-z0-9]{12,40}\.(jpg|png))$/;
+// Texts, colors, page order and landing pages.
+export const site=async env=>cleanSite(env.DB&&await env.DB.get('site',{type:'json',cacheTtl:60}),1);
+const HOME=['services','work','posts','video','packs','reviews','order','faq'],AD=['menu','work','video','reviews','packs','order','faq'];
+export const PAGES={home:HOME,bd:AD,start:AD};
+export function cleanSite(d,keep){d=d||{};const plain=(v,n)=>txt(v,n).replace(/[<>]/g,'').replace(/"/g,'”'),pic=v=>PHOTO.test(v||'')?v:'',go=v=>{v=txt(v,300);if(v&&!/^(https:\/\/|\/(?!\/)|#|tel:|mailto:)[^\s"'<>]*$/.test(v)){if(keep)return '';throw 'লিংক https:// বা / দিয়ে শুরু হতে হবে: '+v}return v};
+ const T={};for(const [k,v] of Object.entries(d.txt&&typeof d.txt=='object'?d.txt:{}).slice(0,3000)){if(!/^(en|bn)\.[smpn](\.[\w-]{1,30}){1,5}$/.test(k)||/__proto__|constructor|prototype/.test(k))continue;if(Array.isArray(v))T[k]=v.slice(0,20).filter(Array.isArray).map(x=>[plain(x[0],300),plain(x[1],3000)]).filter(x=>x[0]&&x[1]);else if(plain(v,4000))T[k]=plain(v,4000)}
+ const blocks=(Array.isArray(d.blocks)?d.blocks:[]).slice(0,30).map(b=>{const id=txt(b.id,24);if(!/^[a-z0-9-]+$/.test(id))throw 'আইডি ঠিক নেই';return {id,img:pic(b.img),link:go(b.link),tint:!!b.tint,...two(b,k=>({title:plain(k.title,160),text:plain(k.text,3000),btn:plain(k.btn,60)}))}}),ids=new Set(blocks.map(b=>'x-'+b.id));
+ const pages={};for(const p in PAGES){const seen=new Set(),L=(Array.isArray(d.pages?.[p])?d.pages[p]:[]).filter(s=>(PAGES[p].includes(s?.id)||ids.has(s?.id))&&!seen.has(s.id)&&seen.add(s.id)).map(s=>({id:s.id,on:s.on!==false||s.id=='order'||s.id=='packs'}));PAGES[p].forEach((id,i)=>{if(!seen.has(id))L.splice(i,0,{id,on:true})});pages[p]=L}
+ const list=v=>(Array.isArray(v)?v:[]).map(x=>txt(x,40)).filter(x=>/^[\w-]+$/.test(x)).slice(0,40),ad={};for(const p of ['bd','start'])ad[p]={menu:list(d.ad?.[p]?.menu),wall:list(d.ad?.[p]?.wall),packs:list(d.ad?.[p]?.packs)};
+ const k=d.look||{},n=d.note||{},s=d.links||{},ln=v=>{v=txt(v,300);if(v&&!/^https:\/\/[^\s"'<>]+$/.test(v)){if(keep)return '';throw 'লিংক https:// দিয়ে শুরু হতে হবে: '+v}return v};
+ return {v:1,updated:keep?d.updated||'':new Date().toISOString(),txt:T,blocks,pages,ad,look:{color:/^#[0-9a-f]{6}$/i.test(k.color||'')?k.color.toLowerCase():'#e81c23',mode:['light','dark'].includes(k.mode)?k.mode:'auto',logo:pic(k.logo),tile:['white','none'].includes(k.tile)?k.tile:'brand',icon:pic(k.icon),about:pic(k.about),share:pic(k.share)},
+  note:{on:!!n.on,link:go(n.link),en:plain(n.en,160),bn:plain(n.bn,160)},links:{instagram:ln(s.instagram),youtube:ln(s.youtube),tiktok:ln(s.tiktok),linkedin:ln(s.linkedin)},off:list(d.off).filter(x=>['guides','about','tool','for'].includes(x))}}
 const te=new TextEncoder(),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 export async function mac(env,m){const k=await crypto.subtle.importKey('raw',te.encode('dm|'+env.ADMIN_PASSWORD),{name:'HMAC',hash:'SHA-256'},false,['sign']);return b64(await crypto.subtle.sign('HMAC',k,te.encode(m)))}
 export async function same(env,a,b){const [x,y]=await Promise.all([mac(env,'c|'+a),mac(env,'c|'+b)]);let d=0;for(let i=0;i<x.length;i++)d|=x.charCodeAt(i)^y.charCodeAt(i);return d===0}
@@ -38,7 +50,7 @@ function more(s){const seen=new Set(),coupons=(Array.isArray(s.coupons)?s.coupon
  return {coupons,video:m?m[1]:'',advance:a,payto:two(s.payto,k=>txt(k,600)||''),quarter:Math.min(60,Math.max(0,Number(s.quarter)||0)),calc:s.calc!==false,posts:s.posts!==false}}
 // Rebuilds the document field by field, so nothing unexpected from the panel is ever stored.
 export function clean(d){
- if(!d||!Array.isArray(d.services)||!d.services.length||d.services.length>24)throw 'অন্তত একটি সেবা লাগবে';
+ if(!d||!Array.isArray(d.services)||!d.services.length||d.services.length>40)throw 'অন্তত একটি সেবা লাগবে, সর্বোচ্চ ৪০টি';
  const s=d.settings||{},ids=new Set(['sample','custom']);
  const id=v=>{v=txt(v,24);if(!/^[a-z0-9-]+$/.test(v)||ids.has(v))throw 'আইডি ঠিক নেই: '+v;ids.add(v);return v};
  const lang=(o,q)=>{const r={name:txt(o?.name,60)};if(!r.name)throw 'নাম খালি রাখা যাবে না (ইংরেজি ও বাংলা দুটোই লাগবে)';if(q){r.qty=txt(o.qty,60);r.items=(Array.isArray(o.items)?o.items:[]).map(x=>txt(x,140)).filter(Boolean).slice(0,12)}else r.line=txt(o.line,200);return r};
@@ -47,6 +59,6 @@ export function clean(d){
  const mail=txt(s.email,120);if(!/^\S+@\S+\.\S+$/.test(mail))throw 'ইমেইল ঠিক নেই';
  return {v:1,updated:new Date().toISOString(),settings:{whatsapp:wa,phone:txt(s.phone,30),email:mail,facebook:url(s.facebook),messenger:url(s.messenger),upwork:url(s.upwork),app:url(s.app),pixel,sample:!!s.sample,pic:PHOTO.test(s.pic||'')?s.pic:'',motion:s.motion!==false,intro:s.intro!==false,daily:s.daily!==false,...more(s),google:tag(s.google),bing:tag(s.bing),home:two(s.home,k=>({title:txt(k.title,120),text:txt(k.text,400)})),seo:two(s.seo,k=>({title:txt(k.title,120),desc:txt(k.desc,300)})),
   pay:{en:(s.pay?.en||[]).map(x=>txt(x,50)).filter(Boolean).slice(0,8),bn:(s.pay?.bn||[]).map(x=>txt(x,50)).filter(Boolean).slice(0,8)}},
-  services:d.services.map(x=>({id:id(x.id),img:/^[a-z-]{0,30}$/.test(x.img||'')?x.img||'':'',...(x.monthly?{monthly:true}:{}),...(x.ask?{ask:true}:{}),...(Array.isArray(x.rates)&&x.rates.length?{rates:x.rates.map(v=>txt(v,24)).filter(Boolean).slice(0,12)}:{}),...(url(x.link)?{link:url(x.link)}:{}),en:lang(x.en),bn:lang(x.bn),
+  services:d.services.map(x=>({id:id(x.id),img:/^[a-z-]{0,30}$/.test(x.img||'')?x.img||'':'',...(x.monthly?{monthly:true}:{}),...(x.hide?{hide:true}:{}),...(x.ask?{ask:true}:{}),...(Array.isArray(x.rates)&&x.rates.length?{rates:x.rates.map(v=>txt(v,24)).filter(Boolean).slice(0,12)}:{}),...(url(x.link)?{link:url(x.link)}:{}),en:lang(x.en),bn:lang(x.bn),
    packs:(Array.isArray(x.packs)?x.packs:[]).slice(0,8).map(k=>({id:id(k.id),usd:num(k.usd,1e5),bdt:num(k.bdt,1e7),days:num(k.days,365),...(k.top?{top:true}:{}),en:lang(k.en,1),bn:lang(k.bn,1)}))})),
   rates:(Array.isArray(d.rates)?d.rates:[]).slice(0,40).map(r=>{const w=o=>{const a={name:txt(o?.name,80),unit:txt(o?.unit,60)};if(!a.name)throw 'আলাদা কাজের নাম দুই ভাষাতেই দিন';return a};return {id:id(r.id),usd:num(r.usd,1e5),bdt:num(r.bdt,1e7),en:w(r.en),bn:w(r.bn)}})}}
