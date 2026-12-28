@@ -50,6 +50,9 @@ F?.addEventListener('submit',async e=>{e.preventDefault();const err=$('#err'),b=
 // portfolio: show one kind of work
 $$('.fil').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',n).forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.f;$$('.wg figure',n.parentNode).forEach(f=>f.hidden=!!k&&f.dataset.k!==k)}));
 
+// daylight or dark, remembered on this device
+$('.th')?.addEventListener('click',()=>{const t=H.dataset.theme==='light'?'dark':'light';H.dataset.theme=t;try{localStorage.mood=t}catch{}});
+
 const burger=$('.burger'),menu=$('#menu');
 const toggle=v=>{H.classList.toggle('open',v);burger.setAttribute('aria-expanded',v);menu.inert=!v};
 burger.onclick=()=>toggle(!H.classList.contains('open'));menu.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('open')){toggle(false);burger.focus()}});

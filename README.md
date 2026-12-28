@@ -22,7 +22,7 @@ Once an hour `cron/worker.js` (a Worker with an hourly timer) and any visitor ma
 The portfolio is managed in the panel (পোর্টফোলিও): add many photos at once, change, reorder, hide, delete, and swap the front-page picture.
 
 ## Brand
-`public/img/logo.svg`, `logo-dark.svg`, `mark.svg`. PNG files for Facebook are in `brand/`. `python3 tools/pictures.py` makes every icon and share picture again.
+`public/img/logo.svg`, `logo-red.svg`. PNG files for Facebook are in `brand/`. `python3 tools/pictures.py` makes every icon and share picture again.
 
 ## Hosting (Cloudflare Pages)
 Build command `npm run build`, output `dist`. KV namespace bound as `DB` (texts, photos, uploaded files), D1 database bound as `SQL` (orders, messages, posts, reviews), Workers AI bound as `AI`, secret `ADMIN_PASSWORD` (12 characters or more). After buying a domain, set the variable `SITE` (for example `https://example.com`) for both the build and the functions, and change `SITE` in `android/app/build.gradle.kts`.

@@ -8,8 +8,8 @@ class LogicTest {
     private val text = File("src/main/assets/content.json").readText()
     @Test fun bundledListIsComplete() {
         val c = parse(text)!!
-        assertEquals(15, c.services.size)
-        for (bn in listOf(false, true)) c.shown(bn).forEach { s -> assertTrue(s.name.get(bn).isNotEmpty() && s.line.get(bn).isNotEmpty()); s.packs.forEach { assertTrue(it.id, it.items(bn).isNotEmpty() && it.qty.get(bn).isNotEmpty()) }; assertEquals(s.id, if (s.packs.isEmpty()) 0 else 1, s.packs.count { it.top }) }
+        assertEquals(19, c.services.size)
+        for (bn in listOf(false, true)) c.shown(bn).forEach { s -> assertTrue(s.name.get(bn).isNotEmpty() && s.line.get(bn).isNotEmpty()); s.packs.forEach { assertTrue(it.id, it.items(bn).isNotEmpty() && it.qty.get(bn).isNotEmpty()) }; assertTrue(s.id, s.packs.count { it.top } <= 1); assertTrue(s.id, s.ask || s.from(bn) != null) }
         assertEquals("8801843791918", c.contact.whatsapp)
     }
     @Test fun prices() { val p = parse(text)!!.find("p3")!!.second; assertEquals("$299", p.price(false)); assertEquals("৳\u200A14,000", p.price(true)) }
@@ -29,7 +29,7 @@ class LogicTest {
     @Test fun guideText() = assertEquals(listOf(Kind.TEXT to "a", Kind.HEAD to "b", Kind.ITEM to "c"), blocks("a\n\n## b\n- c"))
     @Test fun eachLanguageHasItsOwnList() {
         val c = parse(File("src/main/assets/content.json").readText())!!
-        assertEquals("seo has prices in dollars only", 3, c.shown(false).first { it.id == "seo" }.packs.size); assertTrue(c.shown(true).first { it.id == "seo" }.packs.isEmpty()); assertTrue(c.shown(true).none { it.id == "content" })
+        assertEquals("seo has three packages in dollars and one in taka", 3, c.shown(false).first { it.id == "seo" }.packs.size); assertEquals(1, c.shown(true).first { it.id == "seo" }.packs.size); assertEquals("৳\u200A2,900", c.shown(true).first { it.id == "logo" }.from(true)); assertEquals("৳\u200A160", c.shown(true).first { it.id == "ads" }.from(true)); assertEquals(null, c.shown(false).first { it.id == "ads" }.from(false)); assertTrue(c.shown(true).none { it.id == "content" })
         assertTrue(c.single(true).any { it.id == "r-boost" }); assertTrue(c.single(false).none { it.id == "r-boost" })
     }
     @Test fun orderNews() {

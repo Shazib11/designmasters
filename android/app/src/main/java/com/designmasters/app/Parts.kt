@@ -43,8 +43,15 @@ import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-val Bg = Color(0xFF0C0C10); val Mist = Color(0xFF191920); val Card = Color(0xFF212129); val Line = Color(0xFF34343F); val Edge = Color(0xFF5B5965)
-val Ink = Color(0xFFF6F3EF); val Soft = Color(0xFFB9B5BE); val Pop = Color(0xFFFF8A3D); val On = Color(0xFF160A02); val Bad = Color(0xFFFF9D8A)
+/** Two moods, like the website. Everything on screen reads its color from here, so a tap changes the whole app at once. */
+class Palette(val bg: Long, val mist: Long, val card: Long, val line: Long, val edge: Long, val ink: Long, val soft: Long, val acc: Long, val bad: Long)
+private val Night = Palette(0xFF0F0B0C, 0xFF1B1516, 0xFF271F21, 0xFF3A2F31, 0xFF6E6164, 0xFFF8F3F2, 0xFFBEB4B5, 0xFFFF7478, 0xFFFFA08F)
+private val Day = Palette(0xFFFFFFFF, 0xFFF8F3F2, 0xFFFFFFFF, 0xFFEADFDE, 0xFFB09D9F, 0xFF1C1213, 0xFF5E5254, 0xFFC4141B, 0xFFB3261E)
+var light by mutableStateOf(false)
+private val now get() = if (light) Day else Night
+val Bg get() = Color(now.bg); val Mist get() = Color(now.mist); val Card get() = Color(now.card); val Line get() = Color(now.line); val Edge get() = Color(now.edge)
+val Ink get() = Color(now.ink); val Soft get() = Color(now.soft); val Acc get() = Color(now.acc); val Bad get() = Color(now.bad)
+val Pop = Color(0xFFE81C23); val On = Color.White; val Wine = Color(0xFFA80F15)
 private val Sora = FontFamily(Font(R.font.sora)); private val Anek = FontFamily(Font(R.font.anek), Font(R.font.anek_bold, FontWeight.SemiBold))
 private val Figtree = FontFamily(Font(R.font.figtree), Font(R.font.figtree_bold, FontWeight.SemiBold))
 val Sq = RoundedCornerShape(14.dp); val Pill = RoundedCornerShape(50)
@@ -53,7 +60,7 @@ val LocalBn = staticCompositionLocalOf { false }
 @Composable fun t(en: String, bn: String) = if (LocalBn.current) bn else en
 
 @Composable fun Look(bn: Boolean, body: @Composable () -> Unit) = CompositionLocalProvider(LocalBn provides bn) {
-    MaterialTheme(colorScheme = darkColorScheme(primary = Pop, onPrimary = On, background = Bg, surface = Bg, onSurface = Ink, onBackground = Ink, error = Bad, outline = Edge, surfaceContainer = Card, surfaceContainerHighest = Card, secondaryContainer = Pop, onSecondaryContainer = On, onSurfaceVariant = Soft)) {
+    MaterialTheme(colorScheme = (if (light) lightColorScheme() else darkColorScheme()).copy(primary = if (light) Pop else Acc, onPrimary = On, background = Bg, surface = Bg, onSurface = Ink, onBackground = Ink, error = Bad, outline = Edge, surfaceContainer = Card, surfaceContainerHighest = Card, secondaryContainer = Pop, onSecondaryContainer = On, onSurfaceVariant = Soft)) {
         CompositionLocalProvider(LocalTextStyle provides bodyStyle(), LocalContentColor provides Ink, content = body)
     }
 }
@@ -72,6 +79,8 @@ val LocalBn = staticCompositionLocalOf { false }
     return graphicsLayer { alpha = a.value; translationY = (1f - a.value) * 8.dp.toPx() }
 }
 val Ease = CubicBezierEasing(.2f, .75f, .15f, 1f)
+/** The page logo on its red tile. */
+@Composable fun Logo(width: Int, modifier: Modifier = Modifier) = Image(painterResource(R.drawable.logo), "Design Masters", modifier.clip(RoundedCornerShape((width / 9).dp)).background(Pop).padding((width * .14f).dp, (width * .09f).dp).width((width * .72f).dp))
 @Composable fun Body(s: String, modifier: Modifier = Modifier, size: Int = 16, bold: Boolean = false, color: Color = Color.Unspecified) = Text(s, modifier, style = bodyStyle(size, bold, color))
 
 @Composable fun Big(text: String, modifier: Modifier = Modifier, fill: Color? = Pop, ink: Color = On, edge: Color? = null, enabled: Boolean = true, onClick: () -> Unit) =
@@ -89,7 +98,8 @@ fun go(c: Context, url: String) {
 fun picture(n: String) = when (n.removePrefix("/img/").substringBefore('.')) {
     "mask" -> R.drawable.mask; "shampoo" -> R.drawable.shampoo; "serum" -> R.drawable.serum; "bottle-before" -> R.drawable.bottle_before; "bottle-after" -> R.drawable.bottle_after
     "coat-before" -> R.drawable.coat_before; "coat-after" -> R.drawable.coat_after; "knit-before" -> R.drawable.knit_before; "knit-after" -> R.drawable.knit_after
-    "w-glow" -> R.drawable.w_glow; "w-reel" -> R.drawable.w_reel; "w-burger" -> R.drawable.w_burger; "w-coffee" -> R.drawable.w_coffee; "w-dash" -> R.drawable.w_dash; "w-bakery" -> R.drawable.w_bakery; "w-card" -> R.drawable.w_card; "w-sneaker" -> R.drawable.w_sneaker; "w-web" -> R.drawable.w_web; "w-honey" -> R.drawable.w_honey; "w-fashion" -> R.drawable.w_fashion; "w-wedding" -> R.drawable.w_wedding; "w-shoot" -> R.drawable.w_shoot; "invite" -> R.drawable.iv_nodi; "invite-en" -> R.drawable.iv_nodi_en; else -> null
+    "w-glow" -> R.drawable.w_glow; "w-reel" -> R.drawable.w_reel; "w-burger" -> R.drawable.w_burger; "w-coffee" -> R.drawable.w_coffee; "w-dash" -> R.drawable.w_dash; "w-bakery" -> R.drawable.w_bakery; "w-card" -> R.drawable.w_card; "w-sneaker" -> R.drawable.w_sneaker; "w-web" -> R.drawable.w_web; "w-honey" -> R.drawable.w_honey; "w-fashion" -> R.drawable.w_fashion; "w-wedding" -> R.drawable.w_wedding; "w-shoot" -> R.drawable.w_shoot; "w-grow" -> R.drawable.w_grow; "w-page" -> R.drawable.w_page; "w-logos" -> R.drawable.w_logos; "w-seo" -> R.drawable.w_seo; "w-plan" -> R.drawable.w_plan; "w-profile" -> R.drawable.w_profile; "w-film" -> R.drawable.w_film
+    "invite" -> R.drawable.iv_nodi; "invite-en" -> R.drawable.iv_nodi_en; else -> null
 }
 
 /** Invitation designs that ship with the app, with the names in the chosen language. */

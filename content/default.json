@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-27T00:00:00Z",
+ "updated": "2026-12-28T06:00:00.000Z",
  "settings": {
   "whatsapp": "8801843791918",
   "phone": "+880 1843-791918",
@@ -60,6 +60,670 @@
   "quarter": 20
  },
  "services": [
+  {
+   "id": "social",
+   "img": "serum",
+   "monthly": true,
+   "en": {
+    "name": "Social media design",
+    "line": "A month of Facebook and Instagram posts that all look like one brand."
+   },
+   "bn": {
+    "name": "সোশ্যাল মিডিয়া ডিজাইন",
+    "line": "পুরো মাসের ফেসবুক ও ইনস্টাগ্রাম পোস্ট, সব একই ব্র্যান্ডের লুকে।"
+   },
+   "packs": [
+    {
+     "id": "s1",
+     "usd": 159,
+     "bdt": 4800,
+     "days": 30,
+     "en": {
+      "name": "Monthly 20",
+      "qty": "20 designs a month",
+      "items": [
+       "Facebook and Instagram sizes",
+       "Your colors, fonts and logo",
+       "1 cover or banner",
+       "2 rounds of changes per design"
+      ]
+     },
+     "bn": {
+      "name": "মাসিক 15",
+      "qty": "মাসে 15টি ডিজাইন",
+      "items": [
+       "ফেসবুক ও ইনস্টাগ্রামের মাপ",
+       "পুরো মাসের পোস্টের তালিকা",
+       "আপনার রং, ফন্ট ও লোগো",
+       "প্রতি ডিজাইনে 2 বার সংশোধন",
+       "ক্যাপশন ও পোস্ট করে দেওয়া: +৳1,900"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "usd": 225,
+     "bdt": 9500,
+     "days": 30,
+     "top": true,
+     "en": {
+      "name": "Monthly 30",
+      "qty": "30 designs a month",
+      "items": [
+       "Everything in Monthly 20",
+       "Up to 8 of them as ad creatives",
+       "Product photo clean-up included",
+       "Story size for each post"
+      ]
+     },
+     "bn": {
+      "name": "মাসিক 30",
+      "qty": "মাসে 30টি ডিজাইন",
+      "items": [
+       "মাসিক 15-এর সবকিছু",
+       "প্রতিদিন একটি পোস্ট",
+       "প্রোডাক্ট ছবির ক্লিন-আপসহ",
+       "এর মধ্যে 8টি পর্যন্ত বিজ্ঞাপনের ডিজাইন",
+       "ক্যাপশন ও পোস্ট করে দেওয়া: +৳3,800"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "usd": 349,
+     "bdt": 14500,
+     "days": 30,
+     "en": {
+      "name": "Monthly 50",
+      "qty": "50 designs a month",
+      "items": [
+       "Everything in Monthly 30",
+       "Up to 15 of them as ad creatives",
+       "Carousels count as one design up to 4 slides",
+       "First in the queue"
+      ]
+     },
+     "bn": {
+      "name": "মাসিক 50",
+      "qty": "মাসে 50টি ডিজাইন",
+      "items": [
+       "মাসিক 30-এর সবকিছু",
+       "একাধিক পেজের জন্য",
+       "প্রতি পোস্টের স্টোরি সাইজ",
+       "সবার আগে আপনার কাজ",
+       "ক্যাপশন ও পোস্ট করে দেওয়া: +৳5,700"
+      ]
+     }
+    }
+   ],
+   "rates": [
+    "r-post"
+   ]
+  },
+  {
+   "id": "grow",
+   "img": "",
+   "monthly": true,
+   "packs": [
+    {
+     "id": "gr1",
+     "usd": 349,
+     "bdt": 21000,
+     "days": 30,
+     "top": true,
+     "en": {
+      "name": "Growth",
+      "qty": "12 designs and 8 reels a month",
+      "items": [
+       "For one Facebook and Instagram page",
+       "Page management and captions",
+       "Facebook and Instagram ads managed",
+       "Marketing plan for the month",
+       "Performance report at month end",
+       "Ad budget not included"
+      ]
+     },
+     "bn": {
+      "name": "গ্রোথ",
+      "qty": "মাসে 12টি ডিজাইন ও 8টি রিলস",
+      "items": [
+       "একটি ফেসবুক ও ইনস্টাগ্রাম পেজের জন্য",
+       "পেজ দেখাশোনা ও ক্যাপশন",
+       "ফেসবুক ও ইনস্টাগ্রামে বিজ্ঞাপন চালানো",
+       "পুরো মাসের মার্কেটিং প্ল্যান",
+       "মাস শেষে ফলাফলের রিপোর্ট",
+       "বিজ্ঞাপনের খরচ আলাদা"
+      ]
+     }
+    }
+   ],
+   "en": {
+    "name": "Business growth package",
+    "line": "Designs, reels, page management and ads in one monthly plan."
+   },
+   "bn": {
+    "name": "বিজনেস গ্রোথ প্যাকেজ",
+    "line": "ডিজাইন, রিলস, পেজ দেখাশোনা আর বিজ্ঞাপন, সব এক মাসিক প্যাকেজে।"
+   }
+  },
+  {
+   "id": "ads",
+   "img": "",
+   "ask": true,
+   "en": {
+    "name": "Facebook ads and boosting",
+    "line": "Audience, creative, Pixel and daily checks. You pay Meta directly."
+   },
+   "bn": {
+    "name": "ফেসবুক অ্যাড ও বুস্টিং",
+    "line": "কাকে দেখাবেন, কী দেখাবেন আর Pixel, সব ঠিক করে বুস্ট।"
+   },
+   "packs": [],
+   "rates": [
+    "r-boost",
+    "r-pixel"
+   ]
+  },
+  {
+   "id": "video",
+   "img": "shampoo",
+   "monthly": true,
+   "en": {
+    "name": "Reels and motion video",
+    "line": "Short videos that stop the scroll, with matching post designs."
+   },
+   "bn": {
+    "name": "রিলস ও মোশন ভিডিও",
+    "line": "ছোট ভিডিও আর সাথে মিলিয়ে পোস্ট ডিজাইন, পুরো মাসের জন্য।"
+   },
+   "packs": [
+    {
+     "id": "v1",
+     "usd": 149,
+     "bdt": 4900,
+     "days": 30,
+     "en": {
+      "name": "Start",
+      "qty": "4 videos and 4 designs a month",
+      "items": [
+       "Videos up to 30 seconds",
+       "Script and captions on screen",
+       "Your colors, fonts and logo",
+       "Reels, Story and square sizes",
+       "2 rounds of changes per video"
+      ]
+     },
+     "bn": {
+      "name": "শুরু",
+      "qty": "মাসে 4টি ভিডিও ও 4টি ডিজাইন",
+      "items": [
+       "প্রতিটি ভিডিও 30 সেকেন্ড পর্যন্ত",
+       "স্ক্রিপ্ট ও ভিডিওর ওপরে লেখা",
+       "আপনার রং, ফন্ট ও লোগো",
+       "রিলস, স্টোরি ও চারকোনা মাপ",
+       "প্রতি ভিডিওতে 2 বার সংশোধন"
+      ]
+     }
+    },
+    {
+     "id": "v2",
+     "usd": 279,
+     "bdt": 9600,
+     "days": 30,
+     "top": true,
+     "en": {
+      "name": "Weekly",
+      "qty": "8 videos and 8 designs a month",
+      "items": [
+       "Everything in Start",
+       "Two videos and two posts a week",
+       "A monthly posting plan",
+       "Cover image for each video"
+      ]
+     },
+     "bn": {
+      "name": "সাপ্তাহিক",
+      "qty": "মাসে 8টি ভিডিও ও 8টি ডিজাইন",
+      "items": [
+       "শুরু প্যাকেজের সবকিছু",
+       "সপ্তাহে 2টি ভিডিও, 2টি পোস্ট",
+       "পুরো মাসের পোস্টের তালিকা",
+       "প্রতি ভিডিওর কভার ছবি"
+      ]
+     }
+    },
+    {
+     "id": "v3",
+     "usd": 399,
+     "bdt": 14400,
+     "days": 30,
+     "en": {
+      "name": "Video first",
+      "qty": "12 videos and 12 designs a month",
+      "items": [
+       "Everything in Weekly",
+       "Three videos and three posts a week",
+       "Two versions of the opening for ads",
+       "First in the queue"
+      ]
+     },
+     "bn": {
+      "name": "ভিডিও ফার্স্ট",
+      "qty": "মাসে 12টি ভিডিও ও 12টি ডিজাইন",
+      "items": [
+       "সাপ্তাহিক প্যাকেজের সবকিছু",
+       "সপ্তাহে 3টি ভিডিও, 3টি পোস্ট",
+       "বিজ্ঞাপনের জন্য দুই রকম শুরু",
+       "সবার আগে আপনার কাজ"
+      ]
+     }
+    }
+   ],
+   "rates": [
+    "r-video"
+   ]
+  },
+  {
+   "id": "page",
+   "img": "",
+   "rates": [
+    "r-page"
+   ],
+   "packs": [],
+   "en": {
+    "name": "Facebook page setup",
+    "line": "A complete business page: logo in place, cover design, details and buttons."
+   },
+   "bn": {
+    "name": "ফেসবুক পেজ সেটআপ",
+    "line": "লোগো, কভার ডিজাইন, তথ্য আর বাটনসহ পুরো পেজ সাজিয়ে দেওয়া।"
+   }
+  },
+  {
+   "id": "logo",
+   "img": "",
+   "rates": [
+    "r-logo"
+   ],
+   "packs": [],
+   "en": {
+    "name": "Logo design",
+    "line": "A clear logo for signs, packets and the phone screen, with source files."
+   },
+   "bn": {
+    "name": "লোগো ডিজাইন",
+    "line": "সাইনবোর্ড, প্যাকেট আর মোবাইলে সমান পরিষ্কার লোগো, মূল ফাইলসহ।"
+   }
+  },
+  {
+   "id": "seo",
+   "img": "",
+   "monthly": true,
+   "ask": true,
+   "en": {
+    "name": "SEO",
+    "line": "Help the right people find your website on Google."
+   },
+   "bn": {
+    "name": "SEO",
+    "line": "ক্রেতা যেন Google-এ আপনার ওয়েবসাইট খুঁজে পান।"
+   },
+   "packs": [
+    {
+     "id": "q1",
+     "usd": 285,
+     "bdt": 19000,
+     "days": 30,
+     "en": {
+      "name": "Local",
+      "qty": "10 keywords",
+      "items": [
+       "Site audit and competitor check",
+       "Titles, headings and internal links",
+       "Technical fixes and page speed",
+       "Harmful link clean-up",
+       "For low-competition keywords"
+      ]
+     },
+     "bn": {
+      "name": "মাসিক SEO",
+      "qty": "10টি কিওয়ার্ড",
+      "items": [
+       "ওয়েবসাইট অডিট ও প্রতিযোগী যাচাই",
+       "কিওয়ার্ড রিসার্চ",
+       "অন-পেজ ও টেকনিক্যাল SEO",
+       "অফ-পেজ SEO",
+       "অনলাইন শপের প্রোডাক্ট পাতাও",
+       "মাস শেষে রিপোর্ট"
+      ]
+     }
+    },
+    {
+     "id": "q2",
+     "usd": 475,
+     "bdt": 0,
+     "days": 30,
+     "top": true,
+     "en": {
+      "name": "Growth",
+      "qty": "25 keywords",
+      "items": [
+       "Everything in Local",
+       "Guest posting and link building",
+       "Monthly report with real numbers",
+       "For medium-competition keywords"
+      ]
+     },
+     "bn": {
+      "name": "Growth",
+      "qty": "25 keywords",
+      "items": [
+       "Everything in Local",
+       "Guest posting and link building",
+       "Monthly report with real numbers",
+       "For medium-competition keywords"
+      ]
+     }
+    },
+    {
+     "id": "q3",
+     "usd": 670,
+     "bdt": 0,
+     "days": 30,
+     "en": {
+      "name": "Competitive",
+      "qty": "50 keywords",
+      "items": [
+       "Everything in Growth",
+       "Content plan for each main keyword",
+       "For high-competition keywords"
+      ]
+     },
+     "bn": {
+      "name": "Competitive",
+      "qty": "50 keywords",
+      "items": [
+       "Everything in Growth",
+       "Content plan for each main keyword",
+       "For high-competition keywords"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "img": "",
+   "ask": true,
+   "en": {
+    "name": "Websites and online stores",
+    "line": "Fast sites made for phones, with an admin panel you control."
+   },
+   "bn": {
+    "name": "ওয়েবসাইট ও অনলাইন শপ",
+    "line": "মোবাইলের জন্য তৈরি দ্রুত ওয়েবসাইট, নিজের অ্যাডমিন প্যানেলসহ।"
+   },
+   "packs": [
+    {
+     "id": "wb1",
+     "usd": 0,
+     "bdt": 19500,
+     "days": 10,
+     "top": true,
+     "en": {
+      "name": "Business website",
+      "qty": "Starting price",
+      "items": [
+       "Up to 5 pages"
+      ]
+     },
+     "bn": {
+      "name": "বিজনেস ওয়েবসাইট",
+      "qty": "শুরুর দাম",
+      "items": [
+       "5 পাতা পর্যন্ত",
+       "মোবাইল, ট্যাব ও কম্পিউটারে ঠিকমতো চলে",
+       "নিজের অ্যাডমিন প্যানেল",
+       "WhatsApp ও Messenger বাটন",
+       "Google-এর জন্য বেসিক সেটআপ",
+       "অনলাইন শপ বা বড় সাইটের দাম আলাদা"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "growth",
+   "img": "knit-after",
+   "monthly": true,
+   "en": {
+    "name": "Page management",
+    "line": "Design, captions, posting and a monthly report, all handled for you."
+   },
+   "bn": {
+    "name": "পেজ ম্যানেজমেন্ট",
+    "line": "পোস্ট, রিলস, মেসেজ আর বিজ্ঞাপন, পুরো পেজের দায়িত্ব।"
+   },
+   "packs": [
+    {
+     "id": "g0",
+     "usd": 115,
+     "bdt": 18500,
+     "days": 30,
+     "en": {
+      "name": "One platform",
+      "qty": "8 posts a month",
+      "items": [
+       "Facebook or Instagram",
+       "Designs and captions",
+       "Posting and replies to messages",
+       "Report at month end"
+      ]
+     },
+     "bn": {
+      "name": "এক প্ল্যাটফর্ম",
+      "qty": "মাসে 8টি পোস্ট",
+      "items": [
+       "ফেসবুক অথবা ইনস্টাগ্রাম",
+       "ডিজাইন ও ক্যাপশন",
+       "পোস্ট করা ও মেসেজের উত্তর দেওয়া",
+       "মাস শেষে রিপোর্ট"
+      ]
+     }
+    },
+    {
+     "id": "g1",
+     "usd": 190,
+     "bdt": 29000,
+     "days": 30,
+     "en": {
+      "name": "Two platforms",
+      "qty": "8 posts and 1 video a month",
+      "items": [
+       "Facebook and Instagram, or any two",
+       "8 designs with captions",
+       "1 motion video, 30 seconds",
+       "Posts scheduled for you",
+       "Monthly report"
+      ]
+     },
+     "bn": {
+      "name": "পেজ চালু",
+      "qty": "মাসে 12 থেকে 16টি পোস্ট, 4টি রিলস",
+      "items": [
+       "ফেসবুক ও ইনস্টাগ্রাম দেখাশোনা",
+       "ডিজাইন ও ক্যাপশন",
+       "বিজ্ঞাপনের প্রাথমিক সেটআপ",
+       "মাস শেষে রিপোর্ট",
+       "রেস্টুরেন্ট, ক্লিনিক ও নতুন ব্র্যান্ডের জন্য"
+      ]
+     }
+    },
+    {
+     "id": "g2",
+     "usd": 335,
+     "bdt": 48500,
+     "days": 30,
+     "top": true,
+     "en": {
+      "name": "Three platforms",
+      "qty": "8 posts and 2 videos a month",
+      "items": [
+       "Everything in Two platforms",
+       "Add X, LinkedIn or TikTok",
+       "2 motion videos, 30 seconds each"
+      ]
+     },
+     "bn": {
+      "name": "বিক্রি বাড়ান",
+      "qty": "মাসে 20 থেকে 25টি পোস্ট, 8টি রিলস",
+      "items": [
+       "পুরো মাসের কনটেন্ট প্ল্যান",
+       "Meta Ads চালানো ও ঠিক করা",
+       "WhatsApp বা Messenger-এ ক্রেতা আনার ব্যবস্থা",
+       "প্রতিযোগীদের পেজ দেখে পরামর্শ",
+       "মাস শেষে রিপোর্ট"
+      ]
+     }
+    },
+    {
+     "id": "g3",
+     "usd": 480,
+     "bdt": 72500,
+     "days": 30,
+     "en": {
+      "name": "Five platforms",
+      "qty": "8 posts and 3 videos a month",
+      "items": [
+       "Everything in Three platforms",
+       "Google Business Profile posts",
+       "3 motion videos, 30 seconds each"
+      ]
+     },
+     "bn": {
+      "name": "করপোরেট",
+      "qty": "মাসে 30টি পোস্ট, 12টি রিলস",
+      "items": [
+       "LinkedIn-সহ চারটি প্ল্যাটফর্ম",
+       "গল্প বলা ভিডিও ও মালিকের ব্র্যান্ডিং",
+       "বিজ্ঞাপন ও ল্যান্ডিং পেজের পরিকল্পনা",
+       "নিয়োগ ও ক্যাম্পেইনের পোস্ট",
+       "প্রতি মাসে মিটিং"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "profile",
+   "img": "",
+   "rates": [
+    "r-profile"
+   ],
+   "packs": [],
+   "en": {
+    "name": "Company profile and brochure",
+    "line": "Up to 15 designed pages, ready to print or send as a PDF."
+   },
+   "bn": {
+    "name": "কোম্পানি প্রোফাইল ও ব্রোশিওর",
+    "line": "15 পাতা পর্যন্ত ডিজাইন, ছাপার জন্য বা PDF হিসেবে পাঠানোর জন্য তৈরি।"
+   }
+  },
+  {
+   "id": "invite",
+   "img": "",
+   "link": "https://digital-invitation-card.pages.dev/",
+   "en": {
+    "name": "Digital invitation cards",
+    "line": "Animated invitations for weddings, birthdays and openings, sent as a video or a link."
+   },
+   "bn": {
+    "name": "ডিজিটাল দাওয়াত কার্ড",
+    "line": "বিয়ে, গায়ে হলুদ, জন্মদিন ও উদ্বোধনের চলন্ত দাওয়াত, ভিডিও বা লিংকে।"
+   },
+   "packs": [
+    {
+     "id": "i1",
+     "usd": 9,
+     "bdt": 499,
+     "days": 1,
+     "en": {
+      "name": "Clean video",
+      "qty": "1 animated invitation",
+      "items": [
+       "Choose from 12 designs",
+       "Vertical video for WhatsApp and Stories",
+       "No maker's name on the video",
+       "English or Bangla"
+      ]
+     },
+     "bn": {
+      "name": "পরিষ্কার ভিডিও",
+      "qty": "1টি চলন্ত দাওয়াত",
+      "items": [
+       "12টি ডিজাইন থেকে বাছাই",
+       "WhatsApp ও স্টোরির জন্য খাড়া ভিডিও",
+       "ভিডিওতে আমাদের নাম থাকবে না",
+       "বাংলা বা ইংরেজি"
+      ]
+     }
+    },
+    {
+     "id": "i2",
+     "usd": 15,
+     "bdt": 999,
+     "days": 1,
+     "top": true,
+     "en": {
+      "name": "Cartoon invitation",
+      "qty": "1 cartoon video",
+      "items": [
+       "Cartoon characters speak your lines",
+       "You write or edit what they say",
+       "No maker's name on the video",
+       "English or Bangla"
+      ]
+     },
+     "bn": {
+      "name": "কার্টুন দাওয়াত",
+      "qty": "1টি কার্টুন ভিডিও",
+      "items": [
+       "কার্টুন চরিত্র আপনার কথা বলে",
+       "কে কী বলবে আপনি ঠিক করেন",
+       "ভিডিওতে আমাদের নাম থাকবে না",
+       "বাংলা বা ইংরেজি"
+      ]
+     }
+    },
+    {
+     "id": "i3",
+     "usd": 39,
+     "bdt": 2499,
+     "days": 5,
+     "en": {
+      "name": "Made for you",
+      "qty": "Starting price",
+      "items": [
+       "Characters drawn from your photos",
+       "Your own story, written with you",
+       "Real voices",
+       "We do the whole job"
+      ]
+     },
+     "bn": {
+      "name": "আমরা বানিয়ে দিই",
+      "qty": "শুরুর দাম",
+      "items": [
+       "আপনার ছবি থেকে আঁকা চরিত্র",
+       "আপনার নিজের গল্প",
+       "আসল মানুষের কণ্ঠ",
+       "পুরো কাজ আমরা করে দিই"
+      ]
+     }
+    }
+   ]
+  },
   {
    "id": "product",
    "img": "mask",
@@ -255,199 +919,6 @@
    ]
   },
   {
-   "id": "social",
-   "img": "serum",
-   "monthly": true,
-   "en": {
-    "name": "Social media design",
-    "line": "A month of Facebook and Instagram posts that all look like one brand."
-   },
-   "bn": {
-    "name": "সোশ্যাল মিডিয়া ডিজাইন",
-    "line": "পুরো মাসের ফেসবুক ও ইনস্টাগ্রাম পোস্ট, সব একই ব্র্যান্ডের লুকে।"
-   },
-   "packs": [
-    {
-     "id": "s1",
-     "usd": 159,
-     "bdt": 4800,
-     "days": 30,
-     "en": {
-      "name": "Monthly 20",
-      "qty": "20 designs a month",
-      "items": [
-       "Facebook and Instagram sizes",
-       "Your colors, fonts and logo",
-       "1 cover or banner",
-       "2 rounds of changes per design"
-      ]
-     },
-     "bn": {
-      "name": "মাসিক 15",
-      "qty": "মাসে 15টি ডিজাইন",
-      "items": [
-       "ফেসবুক ও ইনস্টাগ্রামের মাপ",
-       "পুরো মাসের পোস্টের তালিকা",
-       "আপনার রং, ফন্ট ও লোগো",
-       "প্রতি ডিজাইনে 2 বার সংশোধন",
-       "ক্যাপশন ও পোস্ট করে দেওয়া: +৳1,900"
-      ]
-     }
-    },
-    {
-     "id": "s2",
-     "usd": 225,
-     "bdt": 9500,
-     "days": 30,
-     "top": true,
-     "en": {
-      "name": "Monthly 30",
-      "qty": "30 designs a month",
-      "items": [
-       "Everything in Monthly 20",
-       "Up to 8 of them as ad creatives",
-       "Product photo clean-up included",
-       "Story size for each post"
-      ]
-     },
-     "bn": {
-      "name": "মাসিক 30",
-      "qty": "মাসে 30টি ডিজাইন",
-      "items": [
-       "মাসিক 15-এর সবকিছু",
-       "প্রতিদিন একটি পোস্ট",
-       "প্রোডাক্ট ছবির ক্লিন-আপসহ",
-       "এর মধ্যে 8টি পর্যন্ত বিজ্ঞাপনের ডিজাইন",
-       "ক্যাপশন ও পোস্ট করে দেওয়া: +৳3,800"
-      ]
-     }
-    },
-    {
-     "id": "s3",
-     "usd": 349,
-     "bdt": 14500,
-     "days": 30,
-     "en": {
-      "name": "Monthly 50",
-      "qty": "50 designs a month",
-      "items": [
-       "Everything in Monthly 30",
-       "Up to 15 of them as ad creatives",
-       "Carousels count as one design up to 4 slides",
-       "First in the queue"
-      ]
-     },
-     "bn": {
-      "name": "মাসিক 50",
-      "qty": "মাসে 50টি ডিজাইন",
-      "items": [
-       "মাসিক 30-এর সবকিছু",
-       "একাধিক পেজের জন্য",
-       "প্রতি পোস্টের স্টোরি সাইজ",
-       "সবার আগে আপনার কাজ",
-       "ক্যাপশন ও পোস্ট করে দেওয়া: +৳5,700"
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "video",
-   "img": "shampoo",
-   "monthly": true,
-   "en": {
-    "name": "Reels and motion video",
-    "line": "Short videos that stop the scroll, with matching post designs."
-   },
-   "bn": {
-    "name": "রিলস ও মোশন ভিডিও",
-    "line": "ছোট ভিডিও আর সাথে মিলিয়ে পোস্ট ডিজাইন, পুরো মাসের জন্য।"
-   },
-   "packs": [
-    {
-     "id": "v1",
-     "usd": 149,
-     "bdt": 4900,
-     "days": 30,
-     "en": {
-      "name": "Start",
-      "qty": "4 videos and 4 designs a month",
-      "items": [
-       "Videos up to 30 seconds",
-       "Script and captions on screen",
-       "Your colors, fonts and logo",
-       "Reels, Story and square sizes",
-       "2 rounds of changes per video"
-      ]
-     },
-     "bn": {
-      "name": "শুরু",
-      "qty": "মাসে 4টি ভিডিও ও 4টি ডিজাইন",
-      "items": [
-       "প্রতিটি ভিডিও 30 সেকেন্ড পর্যন্ত",
-       "স্ক্রিপ্ট ও ভিডিওর ওপরে লেখা",
-       "আপনার রং, ফন্ট ও লোগো",
-       "রিলস, স্টোরি ও চারকোনা মাপ",
-       "প্রতি ভিডিওতে 2 বার সংশোধন"
-      ]
-     }
-    },
-    {
-     "id": "v2",
-     "usd": 279,
-     "bdt": 9600,
-     "days": 30,
-     "top": true,
-     "en": {
-      "name": "Weekly",
-      "qty": "8 videos and 8 designs a month",
-      "items": [
-       "Everything in Start",
-       "Two videos and two posts a week",
-       "A monthly posting plan",
-       "Cover image for each video"
-      ]
-     },
-     "bn": {
-      "name": "সাপ্তাহিক",
-      "qty": "মাসে 8টি ভিডিও ও 8টি ডিজাইন",
-      "items": [
-       "শুরু প্যাকেজের সবকিছু",
-       "সপ্তাহে 2টি ভিডিও, 2টি পোস্ট",
-       "পুরো মাসের পোস্টের তালিকা",
-       "প্রতি ভিডিওর কভার ছবি"
-      ]
-     }
-    },
-    {
-     "id": "v3",
-     "usd": 399,
-     "bdt": 14400,
-     "days": 30,
-     "en": {
-      "name": "Video first",
-      "qty": "12 videos and 12 designs a month",
-      "items": [
-       "Everything in Weekly",
-       "Three videos and three posts a week",
-       "Two versions of the opening for ads",
-       "First in the queue"
-      ]
-     },
-     "bn": {
-      "name": "ভিডিও ফার্স্ট",
-      "qty": "মাসে 12টি ভিডিও ও 12টি ডিজাইন",
-      "items": [
-       "সাপ্তাহিক প্যাকেজের সবকিছু",
-       "সপ্তাহে 3টি ভিডিও, 3টি পোস্ট",
-       "বিজ্ঞাপনের জন্য দুই রকম শুরু",
-       "সবার আগে আপনার কাজ"
-      ]
-     }
-    }
-   ]
-  },
-  {
    "id": "aivideo",
    "img": "coat-after",
    "monthly": true,
@@ -540,302 +1011,22 @@
    ]
   },
   {
-   "id": "invite",
-   "img": "",
-   "link": "https://digital-invitation-card.pages.dev/",
-   "en": {
-    "name": "Digital invitation cards",
-    "line": "Animated invitations for weddings, birthdays and openings, sent as a video or a link."
-   },
-   "bn": {
-    "name": "ডিজিটাল দাওয়াত কার্ড",
-    "line": "বিয়ে, গায়ে হলুদ, জন্মদিন ও উদ্বোধনের চলন্ত দাওয়াত, ভিডিও বা লিংকে।"
-   },
-   "packs": [
-    {
-     "id": "i1",
-     "usd": 9,
-     "bdt": 499,
-     "days": 1,
-     "en": {
-      "name": "Clean video",
-      "qty": "1 animated invitation",
-      "items": [
-       "Choose from 12 designs",
-       "Vertical video for WhatsApp and Stories",
-       "No maker's name on the video",
-       "English or Bangla"
-      ]
-     },
-     "bn": {
-      "name": "পরিষ্কার ভিডিও",
-      "qty": "1টি চলন্ত দাওয়াত",
-      "items": [
-       "12টি ডিজাইন থেকে বাছাই",
-       "WhatsApp ও স্টোরির জন্য খাড়া ভিডিও",
-       "ভিডিওতে আমাদের নাম থাকবে না",
-       "বাংলা বা ইংরেজি"
-      ]
-     }
-    },
-    {
-     "id": "i2",
-     "usd": 15,
-     "bdt": 999,
-     "days": 1,
-     "top": true,
-     "en": {
-      "name": "Cartoon invitation",
-      "qty": "1 cartoon video",
-      "items": [
-       "Cartoon characters speak your lines",
-       "You write or edit what they say",
-       "No maker's name on the video",
-       "English or Bangla"
-      ]
-     },
-     "bn": {
-      "name": "কার্টুন দাওয়াত",
-      "qty": "1টি কার্টুন ভিডিও",
-      "items": [
-       "কার্টুন চরিত্র আপনার কথা বলে",
-       "কে কী বলবে আপনি ঠিক করেন",
-       "ভিডিওতে আমাদের নাম থাকবে না",
-       "বাংলা বা ইংরেজি"
-      ]
-     }
-    },
-    {
-     "id": "i3",
-     "usd": 39,
-     "bdt": 2499,
-     "days": 5,
-     "en": {
-      "name": "Made for you",
-      "qty": "Starting price",
-      "items": [
-       "Characters drawn from your photos",
-       "Your own story, written with you",
-       "Real voices",
-       "We do the whole job"
-      ]
-     },
-     "bn": {
-      "name": "আমরা বানিয়ে দিই",
-      "qty": "শুরুর দাম",
-      "items": [
-       "আপনার ছবি থেকে আঁকা চরিত্র",
-       "আপনার নিজের গল্প",
-       "আসল মানুষের কণ্ঠ",
-       "পুরো কাজ আমরা করে দিই"
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "growth",
-   "img": "knit-after",
-   "monthly": true,
-   "en": {
-    "name": "Page management",
-    "line": "Design, captions, posting and a monthly report, all handled for you."
-   },
-   "bn": {
-    "name": "পেজ ম্যানেজমেন্ট ও গ্রোথ",
-    "line": "পোস্ট, রিলস, মেসেজ আর বিজ্ঞাপন, পুরো পেজের দায়িত্ব।"
-   },
-   "packs": [
-    {
-     "id": "g1",
-     "usd": 190,
-     "bdt": 29000,
-     "days": 30,
-     "en": {
-      "name": "Two platforms",
-      "qty": "8 posts and 1 video a month",
-      "items": [
-       "Facebook and Instagram, or any two",
-       "8 designs with captions",
-       "1 motion video, 30 seconds",
-       "Posts scheduled for you",
-       "Monthly report"
-      ]
-     },
-     "bn": {
-      "name": "পেজ চালু",
-      "qty": "মাসে 12 থেকে 16টি পোস্ট, 4টি রিলস",
-      "items": [
-       "ফেসবুক ও ইনস্টাগ্রাম দেখাশোনা",
-       "ডিজাইন ও ক্যাপশন",
-       "বিজ্ঞাপনের প্রাথমিক সেটআপ",
-       "মাস শেষে রিপোর্ট",
-       "রেস্টুরেন্ট, ক্লিনিক ও নতুন ব্র্যান্ডের জন্য"
-      ]
-     }
-    },
-    {
-     "id": "g2",
-     "usd": 335,
-     "bdt": 48500,
-     "days": 30,
-     "top": true,
-     "en": {
-      "name": "Three platforms",
-      "qty": "8 posts and 2 videos a month",
-      "items": [
-       "Everything in Two platforms",
-       "Add X, LinkedIn or TikTok",
-       "2 motion videos, 30 seconds each"
-      ]
-     },
-     "bn": {
-      "name": "বিক্রি বাড়ান",
-      "qty": "মাসে 20 থেকে 25টি পোস্ট, 8টি রিলস",
-      "items": [
-       "পুরো মাসের কনটেন্ট প্ল্যান",
-       "Meta Ads চালানো ও ঠিক করা",
-       "WhatsApp বা Messenger-এ ক্রেতা আনার ব্যবস্থা",
-       "প্রতিযোগীদের পেজ দেখে পরামর্শ",
-       "মাস শেষে রিপোর্ট"
-      ]
-     }
-    },
-    {
-     "id": "g3",
-     "usd": 480,
-     "bdt": 72500,
-     "days": 30,
-     "en": {
-      "name": "Five platforms",
-      "qty": "8 posts and 3 videos a month",
-      "items": [
-       "Everything in Three platforms",
-       "Google Business Profile posts",
-       "3 motion videos, 30 seconds each"
-      ]
-     },
-     "bn": {
-      "name": "করপোরেট",
-      "qty": "মাসে 30টি পোস্ট, 12টি রিলস",
-      "items": [
-       "LinkedIn-সহ চারটি প্ল্যাটফর্ম",
-       "গল্প বলা ভিডিও ও মালিকের ব্র্যান্ডিং",
-       "বিজ্ঞাপন ও ল্যান্ডিং পেজের পরিকল্পনা",
-       "নিয়োগ ও ক্যাম্পেইনের পোস্ট",
-       "প্রতি মাসে মিটিং"
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "id": "ads",
+   "id": "brand",
    "img": "",
    "ask": true,
    "en": {
-    "name": "Facebook ads and boosting",
-    "line": "Audience, creative, Pixel and daily checks. You pay Meta directly."
+    "name": "Branding and print",
+    "line": "Logo, brand guide, packaging, cards and company profiles."
    },
    "bn": {
-    "name": "ফেসবুক অ্যাড ও বুস্টিং",
-    "line": "কাকে দেখাবেন, কী দেখাবেন আর Pixel, সব ঠিক করে বুস্ট।"
+    "name": "ব্র্যান্ডিং ও প্রিন্ট",
+    "line": "লোগো, ব্র্যান্ড গাইড, প্যাকেট, কার্ড ও কোম্পানি প্রোফাইল।"
    },
-   "packs": []
-  },
-  {
-   "id": "seo",
-   "img": "",
-   "monthly": true,
-   "ask": true,
-   "en": {
-    "name": "SEO",
-    "line": "Help the right people find your website on Google."
-   },
-   "bn": {
-    "name": "SEO",
-    "line": "ক্রেতা যেন Google-এ আপনার ওয়েবসাইট খুঁজে পান।"
-   },
-   "packs": [
-    {
-     "id": "q1",
-     "usd": 285,
-     "bdt": 0,
-     "days": 30,
-     "en": {
-      "name": "Local",
-      "qty": "10 keywords",
-      "items": [
-       "Site audit and competitor check",
-       "Titles, headings and internal links",
-       "Technical fixes and page speed",
-       "Harmful link clean-up",
-       "For low-competition keywords"
-      ]
-     },
-     "bn": {
-      "name": "Local",
-      "qty": "10 keywords",
-      "items": [
-       "Site audit and competitor check",
-       "Titles, headings and internal links",
-       "Technical fixes and page speed",
-       "Harmful link clean-up",
-       "For low-competition keywords"
-      ]
-     }
-    },
-    {
-     "id": "q2",
-     "usd": 475,
-     "bdt": 0,
-     "days": 30,
-     "top": true,
-     "en": {
-      "name": "Growth",
-      "qty": "25 keywords",
-      "items": [
-       "Everything in Local",
-       "Guest posting and link building",
-       "Monthly report with real numbers",
-       "For medium-competition keywords"
-      ]
-     },
-     "bn": {
-      "name": "Growth",
-      "qty": "25 keywords",
-      "items": [
-       "Everything in Local",
-       "Guest posting and link building",
-       "Monthly report with real numbers",
-       "For medium-competition keywords"
-      ]
-     }
-    },
-    {
-     "id": "q3",
-     "usd": 670,
-     "bdt": 0,
-     "days": 30,
-     "en": {
-      "name": "Competitive",
-      "qty": "50 keywords",
-      "items": [
-       "Everything in Growth",
-       "Content plan for each main keyword",
-       "For high-competition keywords"
-      ]
-     },
-     "bn": {
-      "name": "Competitive",
-      "qty": "50 keywords",
-      "items": [
-       "Everything in Growth",
-       "Content plan for each main keyword",
-       "For high-competition keywords"
-      ]
-     }
-    }
+   "packs": [],
+   "rates": [
+    "r-logo",
+    "r-label",
+    "r-card"
    ]
   },
   {
@@ -933,34 +1124,6 @@
      }
     }
    ]
-  },
-  {
-   "id": "brand",
-   "img": "",
-   "ask": true,
-   "en": {
-    "name": "Branding and print",
-    "line": "Logo, brand guide, packaging, cards and company profiles."
-   },
-   "bn": {
-    "name": "ব্র্যান্ডিং ও প্রিন্ট",
-    "line": "লোগো, ব্র্যান্ড গাইড, প্যাকেট, কার্ড ও কোম্পানি প্রোফাইল।"
-   },
-   "packs": []
-  },
-  {
-   "id": "web",
-   "img": "",
-   "ask": true,
-   "en": {
-    "name": "Websites and online stores",
-    "line": "Fast sites made for phones, with an admin panel you control."
-   },
-   "bn": {
-    "name": "ওয়েবসাইট ও অনলাইন শপ",
-    "line": "মোবাইলের জন্য তৈরি দ্রুত ওয়েবসাইট, নিজের অ্যাডমিন প্যানেলসহ।"
-   },
-   "packs": []
   },
   {
    "id": "shoot",

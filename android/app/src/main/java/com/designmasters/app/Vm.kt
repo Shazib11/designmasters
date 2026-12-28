@@ -28,7 +28,9 @@ class Vm(app: Application) : AndroidViewModel(app) {
     /** "en", "bn", or empty before the first choice. */
     var lang by mutableStateOf(prefs.getString("lang", "").orEmpty()); private set
     var orders by mutableStateOf(ordersFrom(prefs.getString("orders", "[]").orEmpty())); private set
-    /** The opening screen plays once each time the app starts. */
+    /** "day", "night", or empty to follow the phone. */
+    var mood by mutableStateOf(prefs.getString("mood", "").orEmpty()); private set
+    fun mood(wasLight: Boolean) { mood = if (wasLight) "night" else "day"; prefs.edit().putString("mood", mood).apply() }
     var tab by mutableStateOf(Tab.HOME)
     var service by mutableStateOf("")
     var form by mutableStateOf<String?>(null); private set

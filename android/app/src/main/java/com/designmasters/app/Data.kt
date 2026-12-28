@@ -13,14 +13,17 @@ data class Pack(val id: String, val usd: Double, val bdt: Double, val days: Int,
     fun items(b: Boolean) = if (b) itemsBn.ifEmpty { itemsEn }.map(::bnNum) else itemsEn
     fun price(b: Boolean) = if (b) "৳\u200A" + bnNum(money(bdt)) else "$" + money(usd)
 }
-data class Service(val id: String, val img: String, val monthly: Boolean, val name: Two, val line: Two, val packs: List<Pack>, val ask: Boolean = false, val link: String = "")
+data class Service(val id: String, val img: String, val monthly: Boolean, val name: Two, val line: Two, val packs: List<Pack>, val ask: Boolean = false, val link: String = "", val rates: List<String> = emptyList(), val single: List<Rate> = emptyList()) {
+    /** The lowest price in one language, or nothing when the work is priced on request. */
+    fun from(b: Boolean): String? = packs.minByOrNull { if (b) it.bdt else it.usd }?.price(b) ?: single.filter { (if (b) it.bdt else it.usd) > 0 && (b || id != "ads") }.minByOrNull { if (b && id == "ads") (if (it.id == "r-boost") 0.0 else 1.0) else if (b) it.bdt else it.usd }?.let { if (b) "৳\u200A" + money(it.bdt) else "$" + money(it.usd) }
+}
 /** One item with a price for each, without a monthly package. */
 data class Rate(val id: String, val usd: Double, val bdt: Double, val name: Two, val unit: Two)
 data class Offer(val code: String, val pct: Int, val ends: String, val text: Two)
 data class Contact(val whatsapp: String, val phone: String, val email: String, val facebook: String, val messenger: String, val upwork: String)
 data class Content(val updated: String, val title: Two, val text: Two, val sample: Boolean, val contact: Contact, val payEn: List<String>, val payBn: List<String>, val services: List<Service>, val rates: List<Rate> = emptyList(), val offer: Offer? = null) {
     /** What is sold in one language: a price of 0 hides a package there. */
-    fun shown(b: Boolean) = services.map { s -> s.copy(packs = s.packs.filter { (if (b) it.bdt else it.usd) > 0 }) }.filter { it.packs.isNotEmpty() || it.ask }
+    fun shown(b: Boolean) = services.map { s -> s.copy(packs = s.packs.filter { (if (b) it.bdt else it.usd) > 0 }) }.filter { s -> s.packs.isNotEmpty() || s.ask || s.single.any { (if (b) it.bdt else it.usd) > 0 } }
     fun single(b: Boolean) = rates.filter { (if (b) it.bdt else it.usd) > 0 }
     fun pay(b: Boolean) = if (b) payBn else payEn
     fun find(id: String): Pair<Service, Pack>? = services.firstNotNullOfOrNull { s -> s.packs.firstOrNull { it.id == id }?.let { s to it } }
@@ -62,18 +65,19 @@ fun safe(u: String?) = if (u != null && u.startsWith("https://")) u else ""
 /** Reads the package list. Returns null when it is not usable, so the app keeps what it already has. */
 fun parse(text: String): Content? = runCatching {
     val d = JSONObject(text); val s = d.getJSONObject("settings"); val pay = s.optJSONObject("pay")
+    val rates = d.optJSONArray("rates").objects().map { Rate(it.getString("id"), it.optDouble("usd", 0.0), it.optDouble("bdt", 0.0), it.two("name"), it.two("unit")) }
     val services = d.getJSONArray("services").objects().map { x ->
         Service(x.getString("id"), x.optString("img"), x.optBoolean("monthly"), x.two("name"), x.two("line"), x.optJSONArray("packs").objects().map { k ->
             Pack(k.getString("id"), k.optDouble("usd", 0.0), k.optDouble("bdt", 0.0), k.optInt("days"), k.optBoolean("top"), k.two("name"), k.two("qty"),
                 k.optJSONObject("en")?.optJSONArray("items").strings(), k.optJSONObject("bn")?.optJSONArray("items").strings())
-        }, x.optBoolean("ask"), safe(x.optString("link")))
-    }.filter { it.packs.isNotEmpty() || it.ask }
+        }, x.optBoolean("ask"), safe(x.optString("link")), x.optJSONArray("rates").strings(), x.optJSONArray("rates").strings().mapNotNull { id -> rates.firstOrNull { it.id == id } })
+    }.filter { it.packs.isNotEmpty() || it.ask || it.single.isNotEmpty() }
     require(services.isNotEmpty())
     val home = s.optJSONObject("home") ?: JSONObject()
     Content(d.optString("updated"), home.two("title"), home.two("text"), s.optBoolean("sample"),
         Contact(s.getString("whatsapp").filter { it.isDigit() }, s.optString("phone"), s.optString("email"), safe(s.optString("facebook")), safe(s.optString("messenger")), safe(s.optString("upwork"))),
         pay?.optJSONArray("en").strings(), pay?.optJSONArray("bn").strings(), services,
-        d.optJSONArray("rates").objects().map { Rate(it.getString("id"), it.optDouble("usd", 0.0), it.optDouble("bdt", 0.0), it.two("name"), it.two("unit")) },
+        rates,
         s.optJSONObject("offer")?.let { Offer(it.getString("code"), it.optInt("pct"), it.optString("ends"), Two(it.optString("en"), it.optString("bn"))) })
 }.getOrNull()
 

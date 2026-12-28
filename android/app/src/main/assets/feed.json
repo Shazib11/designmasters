@@ -391,6 +391,69 @@
    "bn": "নিবই শপের হেয়ার মাস্ক"
   },
   {
+   "id": "grow",
+   "service": "grow",
+   "before": "",
+   "after": "/img/w-grow.webp",
+   "en": "Business growth plan",
+   "bn": "বিজনেস গ্রোথ প্যাকেজ",
+   "demo": true
+  },
+  {
+   "id": "page",
+   "service": "page",
+   "before": "",
+   "after": "/img/w-page.webp",
+   "en": "Cake shop page",
+   "bn": "কেক শপের ফেসবুক পেজ",
+   "demo": true
+  },
+  {
+   "id": "logos",
+   "service": "logo",
+   "before": "",
+   "after": "/img/w-logos.webp",
+   "en": "Four logo designs",
+   "bn": "চারটি লোগো ডিজাইন",
+   "demo": true
+  },
+  {
+   "id": "seo",
+   "service": "seo",
+   "before": "",
+   "after": "/img/w-seo.webp",
+   "en": "SEO",
+   "bn": "SEO",
+   "demo": true
+  },
+  {
+   "id": "plan",
+   "service": "growth",
+   "before": "",
+   "after": "/img/w-plan.webp",
+   "en": "Monthly post calendar",
+   "bn": "পুরো মাসের পোস্টের তালিকা",
+   "demo": true
+  },
+  {
+   "id": "profile",
+   "service": "profile",
+   "before": "",
+   "after": "/img/w-profile.webp",
+   "en": "Travel company profile",
+   "bn": "ট্রাভেল কোম্পানির প্রোফাইল",
+   "demo": true
+  },
+  {
+   "id": "film",
+   "service": "aivideo",
+   "before": "",
+   "after": "/img/w-film.webp",
+   "en": "Headphone AI video",
+   "bn": "হেডফোনের AI ভিডিও",
+   "demo": true
+  },
+  {
    "id": "fashion",
    "service": "social",
    "before": "",

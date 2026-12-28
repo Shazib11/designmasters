@@ -30,13 +30,13 @@ class WalkTest {
     private fun all() {
         shot("00-welcome"); tap("pick_en")
         for (l in listOf("en", "bn")) {
-            shot("$l-1-home")
+            shot("$l-1-home"); if (l == "bn") { tap("mood"); shot("bn-1b-mood") }
             r.onNodeWithTag("home").performScrollToNode(hasTestTag("svc_wedding")); shot("$l-2-services")
             r.onNodeWithTag("home").performScrollToNode(hasTestTag("tip")); shot("$l-2b-tip")
             r.onNodeWithTag("home").performScrollToNode(hasTestTag("foot")); shot("$l-3-contact")
             tap("tab_PACKS"); r.onNodeWithTag("chip_product").performScrollTo(); tap("chip_product"); shot("$l-4-packs")
             r.onNodeWithTag("packs").performScrollToIndex(2); r.onNodeWithTag("take_p2", true).assertExists(); shot("$l-5-pack2")
-            r.onNodeWithTag("chip_social").performScrollTo(); tap("chip_social"); shot("$l-6-social"); r.onNodeWithTag("chip_invite").performScrollTo(); tap("chip_invite"); shot("$l-6a-invite"); r.onNodeWithTag("chip_web").performScrollTo(); tap("chip_web"); shot("$l-6b-quote")
+            r.onNodeWithTag("chip_social").performScrollTo(); tap("chip_social"); shot("$l-6-social"); r.onNodeWithTag("chip_logo").performScrollTo(); tap("chip_logo"); shot("$l-6c-logo"); r.onNodeWithTag("chip_invite").performScrollTo(); tap("chip_invite"); shot("$l-6a-invite"); r.onNodeWithTag("chip_web").performScrollTo(); tap("chip_web"); shot("$l-6b-quote")
             tap("tab_WORK"); shot("$l-7-work"); r.onNodeWithTag("work").performScrollToIndex(3); shot("$l-8-work2")
             tap("tab_GUIDES"); shot("$l-8b-guides"); r.onNodeWithTag("guides").performScrollToNode(hasTestTag("guide_ai-model-photos-guide")); tap("guide_ai-model-photos-guide"); shot("$l-8c-read"); back(); assertEquals(Tab.GUIDES, r.activity.vm.tab)
             tap("tab_ORDERS"); shot("$l-9-orders"); back(); assertEquals(Tab.HOME, r.activity.vm.tab)

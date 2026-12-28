@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name" translatable="false">Design Masters</string>
     <string name="orders">Order updates</string>
-    <color name="brand">#0C0C10</color>
+    <color name="brand">#E81C23</color>
     <style name="Theme.App" parent="android:Theme.Material.NoActionBar" />
     <style name="Theme.Start" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/brand</item>
