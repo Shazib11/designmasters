@@ -76,7 +76,7 @@
     {
      "id": "s1",
      "usd": 159,
-     "bdt": 4800,
+     "bdt": 4500,
      "days": 30,
      "en": {
       "name": "Monthly 20",
@@ -96,14 +96,14 @@
        "পুরো মাসের পোস্টের তালিকা",
        "আপনার রং, ফন্ট ও লোগো",
        "প্রতি ডিজাইনে 2 বার সংশোধন",
-       "ক্যাপশন ও পোস্ট করে দেওয়া: +1,900 টাকা"
+       "ক্যাপশন ও পোস্ট করে দেওয়া: +2,000 টাকা"
       ]
      }
     },
     {
      "id": "s2",
      "usd": 225,
-     "bdt": 9500,
+     "bdt": 9000,
      "days": 30,
      "top": true,
      "en": {
@@ -124,14 +124,14 @@
        "প্রতিদিন একটি পোস্ট",
        "প্রোডাক্ট ছবির ক্লিন-আপসহ",
        "এর মধ্যে 8টি পর্যন্ত বিজ্ঞাপনের ডিজাইন",
-       "ক্যাপশন ও পোস্ট করে দেওয়া: +3,800 টাকা"
+       "ক্যাপশন ও পোস্ট করে দেওয়া: +4,000 টাকা"
       ]
      }
     },
     {
      "id": "s3",
      "usd": 349,
-     "bdt": 14500,
+     "bdt": 14000,
      "days": 30,
      "en": {
       "name": "Monthly 50",
@@ -151,7 +151,7 @@
        "একাধিক পেজের জন্য",
        "প্রতি পোস্টের স্টোরি সাইজ",
        "সবার আগে আপনার কাজ",
-       "ক্যাপশন ও পোস্ট করে দেওয়া: +5,700 টাকা"
+       "ক্যাপশন ও পোস্ট করে দেওয়া: +6,000 টাকা"
       ]
      }
     }
@@ -168,7 +168,7 @@
     {
      "id": "gr1",
      "usd": 349,
-     "bdt": 21000,
+     "bdt": 20000,
      "days": 30,
      "top": true,
      "en": {
@@ -240,7 +240,7 @@
     {
      "id": "v1",
      "usd": 149,
-     "bdt": 4900,
+     "bdt": 4500,
      "days": 30,
      "en": {
       "name": "Start",
@@ -268,7 +268,7 @@
     {
      "id": "v2",
      "usd": 279,
-     "bdt": 9600,
+     "bdt": 9000,
      "days": 30,
      "top": true,
      "en": {
@@ -295,7 +295,7 @@
     {
      "id": "v3",
      "usd": 399,
-     "bdt": 14400,
+     "bdt": 14000,
      "days": 30,
      "en": {
       "name": "Video first",
@@ -372,7 +372,7 @@
     {
      "id": "q1",
      "usd": 285,
-     "bdt": 19000,
+     "bdt": 18000,
      "days": 30,
      "en": {
       "name": "Local",
@@ -467,7 +467,7 @@
     {
      "id": "wb1",
      "usd": 0,
-     "bdt": 19500,
+     "bdt": 20000,
      "days": 10,
      "top": true,
      "en": {
@@ -508,7 +508,7 @@
     {
      "id": "g0",
      "usd": 115,
-     "bdt": 8500,
+     "bdt": 8000,
      "days": 30,
      "en": {
       "name": "One platform",
@@ -534,7 +534,7 @@
     {
      "id": "g1",
      "usd": 190,
-     "bdt": 18500,
+     "bdt": 18000,
      "days": 30,
      "en": {
       "name": "Two platforms",
@@ -562,7 +562,7 @@
     {
      "id": "g2",
      "usd": 335,
-     "bdt": 32000,
+     "bdt": 30000,
      "days": 30,
      "top": true,
      "en": {
@@ -589,7 +589,7 @@
     {
      "id": "g3",
      "usd": 480,
-     "bdt": 48000,
+     "bdt": 45000,
      "days": 30,
      "en": {
       "name": "Five platforms",
@@ -646,7 +646,7 @@
     {
      "id": "i1",
      "usd": 9,
-     "bdt": 499,
+     "bdt": 500,
      "days": 1,
      "en": {
       "name": "Clean video",
@@ -672,7 +672,7 @@
     {
      "id": "i2",
      "usd": 15,
-     "bdt": 999,
+     "bdt": 1000,
      "days": 1,
      "top": true,
      "en": {
@@ -699,7 +699,7 @@
     {
      "id": "i3",
      "usd": 39,
-     "bdt": 2499,
+     "bdt": 2500,
      "days": 5,
      "en": {
       "name": "Made for you",
@@ -893,7 +893,7 @@
     {
      "id": "m3",
      "usd": 219,
-     "bdt": 11000,
+     "bdt": 10000,
      "days": 8,
      "en": {
       "name": "Campaign",
@@ -934,7 +934,7 @@
     {
      "id": "a1",
      "usd": 159,
-     "bdt": 4900,
+     "bdt": 4500,
      "days": 30,
      "en": {
       "name": "One a week",
@@ -962,7 +962,7 @@
     {
      "id": "a2",
      "usd": 299,
-     "bdt": 9700,
+     "bdt": 9000,
      "days": 30,
      "top": true,
      "en": {
@@ -987,7 +987,7 @@
     {
      "id": "a3",
      "usd": 429,
-     "bdt": 14500,
+     "bdt": 14000,
      "days": 30,
      "en": {
       "name": "Three a week",
@@ -1168,7 +1168,7 @@
     {
      "id": "w1",
      "usd": 75,
-     "bdt": 4500,
+     "bdt": 5000,
      "days": 4,
      "en": {
       "name": "Small event",
@@ -1194,7 +1194,7 @@
     {
      "id": "w2",
      "usd": 159,
-     "bdt": 9500,
+     "bdt": 10000,
      "days": 7,
      "top": true,
      "en": {
@@ -1221,7 +1221,7 @@
     {
      "id": "w3",
      "usd": 259,
-     "bdt": 15500,
+     "bdt": 15000,
      "days": 10,
      "en": {
       "name": "Signature",
@@ -1251,7 +1251,7 @@
   {
    "id": "r-post",
    "usd": 12,
-   "bdt": 480,
+   "bdt": 500,
    "en": {
     "name": "Social post design",
     "unit": "per design"
@@ -1264,7 +1264,7 @@
   {
    "id": "r-video",
    "usd": 45,
-   "bdt": 1900,
+   "bdt": 2000,
    "en": {
     "name": "Motion, Reels or AI video, 30 seconds",
     "unit": "per video"
@@ -1277,7 +1277,7 @@
   {
    "id": "r-logo",
    "usd": 59,
-   "bdt": 2900,
+   "bdt": 3000,
    "en": {
     "name": "Logo design",
     "unit": "per logo"
@@ -1290,7 +1290,7 @@
   {
    "id": "r-label",
    "usd": 35,
-   "bdt": 1450,
+   "bdt": 1500,
    "en": {
     "name": "Banner, label, packaging or book cover",
     "unit": "per design"
@@ -1303,7 +1303,7 @@
   {
    "id": "r-card",
    "usd": 15,
-   "bdt": 480,
+   "bdt": 500,
    "en": {
     "name": "Business card, letterhead or memo",
     "unit": "per design"
@@ -1316,7 +1316,7 @@
   {
    "id": "r-profile",
    "usd": 139,
-   "bdt": 11500,
+   "bdt": 12000,
    "en": {
     "name": "Company profile or brochure, 15 pages",
     "unit": "per file"
