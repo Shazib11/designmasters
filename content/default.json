@@ -240,7 +240,7 @@
     {
      "id": "v1",
      "usd": 149,
-     "bdt": 6900,
+     "bdt": 4900,
      "days": 30,
      "en": {
       "name": "Start",
@@ -268,7 +268,7 @@
     {
      "id": "v2",
      "usd": 279,
-     "bdt": 12900,
+     "bdt": 9600,
      "days": 30,
      "top": true,
      "en": {
@@ -295,7 +295,7 @@
     {
      "id": "v3",
      "usd": 399,
-     "bdt": 18500,
+     "bdt": 14400,
      "days": 30,
      "en": {
       "name": "Video first",
@@ -934,7 +934,7 @@
     {
      "id": "a1",
      "usd": 159,
-     "bdt": 6500,
+     "bdt": 4900,
      "days": 30,
      "en": {
       "name": "One a week",
@@ -962,7 +962,7 @@
     {
      "id": "a2",
      "usd": 299,
-     "bdt": 12000,
+     "bdt": 9700,
      "days": 30,
      "top": true,
      "en": {
@@ -987,7 +987,7 @@
     {
      "id": "a3",
      "usd": 429,
-     "bdt": 17000,
+     "bdt": 14500,
      "days": 30,
      "en": {
       "name": "Three a week",
