@@ -18,7 +18,7 @@ export const who=c=>{c=String(c||'').toLowerCase().trim();if(c.includes('@'))ret
 export const OID=/^DM-[A-Z2-9]{6}$/;
 export async function mine(request,env,id){const k=request.headers.get('x-order-key')||'';if(!env.ADMIN_PASSWORD||!OID.test(id||'')||k.length!==24)return null;const r=await (await sql(env)).prepare('SELECT * FROM orders WHERE id=?').bind(id).first();return r&&await same(env,r.key,k)?r:null}
 export async function thread(db,id){const [m,f]=await db.batch([db.prepare('SELECT id,t,who,kind,text FROM messages WHERE oid=? ORDER BY id LIMIT 500').bind(id),db.prepare('SELECT id,t,who,name,type,size FROM files WHERE oid=? ORDER BY t').bind(id)]);return {messages:m.results,files:f.results}}
-export const money=(n,cur)=>cur=='BDT'?'৳'+Math.round(n):'$'+(Math.round(n*100)/100);
+export const money=(n,cur)=>cur=='BDT'?Math.round(n).toLocaleString('en-US')+' টাকা':'$'+(Math.round(n*100)/100);
 // ---- files that go with an order ----
 const head=(b,...x)=>x.every((v,i)=>b[i]===v);
 export function sniff(b){if(head(b,255,216,255))return 'image/jpeg';if(head(b,137,80,78,71))return 'image/png';const s=String.fromCharCode(...b.slice(0,12));if(s.startsWith('RIFF')&&s.slice(8)=='WEBP')return 'image/webp';if(s.slice(4,8)=='ftyp'&&/hei|mif|avif|hev/.test(s.slice(8,12)))return 'image/heic';if(s.startsWith('II*\0')||s.startsWith('MM\0*'))return 'image/tiff';if(s.startsWith('8BPS'))return 'image/vnd.adobe.photoshop';if(s.startsWith('%PDF'))return 'application/pdf';if(head(b,80,75,3,4))return 'application/zip';return ''}

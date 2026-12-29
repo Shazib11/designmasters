@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright as P
 R=pathlib.Path(__file__).parent.parent;b=lambda p:base64.b64encode((R/'public'/p).read_bytes()).decode()
 logo='data:image/svg+xml;base64,'+b('img/logo.svg');mark=logo;ph=lambda n:'data:image/jpeg;base64,'+b(f'img/{n}.jpg')
 face=lambda f,n:f"@font-face{{font-family:{f};src:url(data:font/woff2;base64,{b('fonts/'+n+'.woff2')})}}"
-F='<style>*{margin:0;box-sizing:border-box}'+face('B','sora-latin-600-normal')+face('T','anek-bangla-bengali-700-normal')+'</style>'
+F='<style>*{margin:0;box-sizing:border-box}'+face('B','sora-latin-600-normal')+face('T','notobn-700')+'</style>'
 hero='data:image/webp;base64,'+b('img/top.webp')
 def og(t):return F+f'<body style="width:1200px;height:630px;background:#0f0b0c url({hero}) 100% 50%/cover;color:#fff;padding:60px 64px;display:flex;flex-direction:column;justify-content:space-between"><img src="{logo}" style="width:190px;background:#e81c23;padding:18px 22px;border-radius:14px"><h1 style="font:600 60px/1.2 B,T;letter-spacing:-.02em;max-width:560px">{t}</h1>'
 def icon(s,w,bg):return F+f'<body style="width:{s}px;height:{s}px;background:{bg};display:grid;place-items:center"><img src="{mark}" style="width:{w}%">'

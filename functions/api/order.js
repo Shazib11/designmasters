@@ -15,7 +15,7 @@ export async function onRequestPost({request,env,waitUntil}){
  const full=amt;if(d.code&&amt){const k=deal(C.settings,d.code,today());if(!k)return json({e:'code'},400);
   if(k.first&&await db.prepare("SELECT 1 FROM orders WHERE who=? AND amt>0 AND status!='cancelled' LIMIT 1").bind(me).first())return json({e:'first'},400);
   off=k.code;amt=cur=='BDT'?Math.round(amt*(100-k.pct)/100):Math.round(amt*(100-k.pct))/100}
- label=bn(label);const id='DM-'+rnd(6),key=rnd(24),price=amt?money(amt,cur)+(month?' / month':''):'';
+ label=bn(label);const id='DM-'+rnd(6),key=rnd(24),price=amt?money(amt,cur)+(month?(cur=='BDT'?' / মাস':' / month'):''):'';
  await db.prepare('INSERT INTO orders(id,key,t,status,who,cur,amt,data) VALUES(?,?,?,?,?,?,?,?)').bind(id,key,Date.now(),'new',me,cur,amt,JSON.stringify({...r,label,month,...(off?{off,full}:{})})).run();
  await l.hit();waitUntil(notify(env,`নতুন অর্ডার ${id}\n${label}${price?'\n'+price:''}`));return json({id,key,label,price,status:'new'})}
 /** Everything the customer may see about one order. Needs the private key that only the customer has. */
