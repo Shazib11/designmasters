@@ -27,6 +27,6 @@ export async function onRequest(x){
  const make=async()=>{const [c,f,x1,y]=now?await Promise.all([content(raw),feed(raw),extra(env),own(raw)]):await data(x);
   if(p=='/sitemap.xml')return new Response(sitemap(c,f,d,site,x1,y),{headers:{...H,'content-type':'application/xml; charset=utf-8'}});
   if(p=='/feed.xml'||p=='/bn/feed.xml')return new Response(rss(f,d,site,p[1]=='b'?'bn':'en',c,y),{headers:{...H,'content-type':'application/rss+xml; charset=utf-8'}});
-  const r=page({path:p,c,f,d,site,ver:VER,x:x1,y});return new Response(r.html,{status:r.status,headers:now||p.endsWith('/track')?{...H,'cache-control':'no-store'}:p.endsWith('/invitation-maker')?{...H,'x-frame-options':'SAMEORIGIN'}:H})}; // the maker also opens inside our own panel
+  const r=page({path:p,c,f,d,site,ver:VER,x:x1,y});return new Response(r.html,{status:r.status,headers:now||p.endsWith('/track')?{...H,'cache-control':'no-store'}:p.endsWith('/invitation-maker')?{...H,'x-frame-options':'SAMEORIGIN'}:p.endsWith('/design-maker')?{...H,'cross-origin-opener-policy':'same-origin','cross-origin-embedder-policy':'credentialless'}:H})}; // the maker also opens inside our own panel
  try{return now||p.endsWith('/track')?await make():await page0(x,u,p,make)}
  catch(e){console.error(e);return x.next()}} // the backup copy from the last build
