@@ -59,8 +59,9 @@ if(root){
 const cards=[...document.querySelectorAll('#dzg article')],chips=[...document.querySelectorAll('#dzs button')];
 // A sample card is drawn with the same code as the real design.
 const face=async a=>{if(a.dn)return;a.dn=1;const st=by(a.dataset.k),i=$('img',a);if(!st||!i)return;try{await fonts();if(!i.complete||!i.naturalWidth)await new Promise((y,n)=>{i.addEventListener('load',y,{once:true});i.addEventListener('error',n,{once:true});i.loading='eager'});const c=mk('canvas'),t=st.t[L];draw(c,{img:i,demo:1,px:640,size:'sq',st,t:{name:t[0],head:t[1],sub:t[2],price:sp(st,'price'),old:sp(st,'old')},logo:null});i.after(c);i.hidden=true}catch{a.dn=0}};
-const shelf=k=>{chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));cards.forEach(a=>{a.hidden=a.dataset.c!=k;if(!a.hidden)face(a)});const n=SHELVES.find(s=>s[0]==k);$('#dzh').textContent=n[bn?1:2]};
-chips.forEach(b=>b.onclick=()=>shelf(b.dataset.k));
+const shelf=k=>{chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));const L0=cards.filter(a=>!k||a.dataset.c==k),n=more?L0.length:8;cards.forEach(a=>a.hidden=true);L0.slice(0,n).forEach(a=>{a.hidden=false;face(a)});$('#dzm').hidden=L0.length<=n};
+let more=0;$('#dzm').onclick=()=>{more=1;shelf(chips.find(b=>b.getAttribute('aria-pressed')=='true').dataset.k)};
+chips.forEach(b=>b.onclick=()=>{more=0;shelf(b.dataset.k)});
 cards.forEach(a=>a.addEventListener('click',()=>open(a.dataset.k)));
 // ---- making one
 let S=null,ed=null,shots=[],at=-1,busy=0,pic=null,logo=null;
