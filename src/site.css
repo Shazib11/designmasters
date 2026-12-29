@@ -273,3 +273,4 @@ footer{border-top:1px solid var(--line);padding:clamp(44px,5vw,72px) var(--pad) 
 
 .dzgp{background:var(--p1);border-radius:16px;padding:18px 20px;display:grid;gap:12px}.dzgp>b{font-size:18px;font-weight:600}.dzgp ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15.5px;line-height:1.5}.dzgp p{font-size:14.5px;color:var(--soft)}.dzgp p .dzai{font-size:15px}.dzf label.dzup{display:inline-flex;align-items:center;cursor:pointer;position:relative}.dzf label.dzup>input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
 .dzgp .dzai{justify-self:start;text-align:left}
+.svs h2+.cp,.packs h2+.pk,.mn h2+ul{margin-top:26px}
