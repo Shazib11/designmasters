@@ -238,3 +238,5 @@ footer{border-top:1px solid var(--line);padding:clamp(44px,5vw,72px) var(--pad) 
 
 /* the maker inside the admin panel */
 .panel body>header,.panel .strip,.panel body>footer,.panel .mbar,.panel .crumbs,.panel section.faq,.panel main>section:not(.mk0){display:none!important}.panel .mk0{padding-top:20px}.panel #ivst{top:0}.panel .ivw{top:84px}
+
+#iv #ivnv{align-items:stretch}#iv #ivnv .btn{margin-top:0;margin-bottom:0}
