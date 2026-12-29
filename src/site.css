@@ -270,3 +270,6 @@ footer{border-top:1px solid var(--line);padding:clamp(44px,5vw,72px) var(--pad) 
 .dzfix{border:0;border-radius:18px;background:var(--bg);color:inherit;padding:20px;width:min(94vw,640px);max-height:94vh}.dzfix::backdrop{background:#000b}.dzfix h2{font-size:24px}.dzfix p{font-size:15px;margin:6px 0 12px}.dzfix canvas{display:block;max-width:100%;max-height:56vh;margin:12px auto;border-radius:10px;touch-action:none;cursor:crosshair}
 
 .dzf label.dzbg>input{width:26px;height:26px;min-height:0;padding:0;flex:none}.dzf label.dzbg{justify-content:flex-start}.dzh[hidden],.dzsn[hidden]{display:none}.dzp a{white-space:nowrap}
+
+.dzgp{background:var(--p1);border-radius:16px;padding:18px 20px;display:grid;gap:12px}.dzgp>b{font-size:18px;font-weight:600}.dzgp ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15.5px;line-height:1.5}.dzgp p{font-size:14.5px;color:var(--soft)}.dzgp p .dzai{font-size:15px}.dzf label.dzup{display:inline-flex;align-items:center;cursor:pointer;position:relative}.dzf label.dzup>input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.dzgp .dzai{justify-self:start;text-align:left}
