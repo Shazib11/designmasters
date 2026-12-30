@@ -16,12 +16,28 @@ if(G.pixel&&!H.dataset.preview){const n=window.fbq=function(){n.callMethod?n.cal
 // package tabs
 const tab=(id,focus)=>{const t=$('.tabs [data-s="'+id+'"]');$$('[data-s]').forEach(b=>{const on=b.dataset.s===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});$$('.panel').forEach(p=>{p.hidden=p.id!=='s-'+id})};
 $('.tabs')?.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=$$('.tabs [data-s]:not([hidden])'),i=b.findIndex(x=>x.ariaSelected==='true'||x.getAttribute('aria-selected')==='true');tab(b[(i+d+b.length)%b.length].dataset.s,true)});
-const F=$('#form'),K=$('#pack'),opt=()=>K.selectedOptions[0],Q=$('#qty'),bnp=G.lang==='bn',num=v=>String(v),cash=v=>num(G.cur==='BDT'?Math.round(v).toLocaleString('en-US')+(bnp?' টাকা':' BDT'):'$'+(Math.round(v*100)/100).toLocaleString('en-US'));let off=null,asked='';const total=()=>{const o=opt(),q=o?.dataset.q?Math.max(1,Math.min(1e4,Math.round(+Q.value)||1)):1,u=+o?.dataset.u||0;$('#ql').hidden=!o?.dataset.q;const m=o?.dataset.m||'',tail=m.includes(' / ')?m.slice(m.indexOf(' / ')):'';$('#total').innerHTML=off&&u?`<s>${esc(cash(u*q))}</s>${esc(cash(G.cur==='BDT'?Math.round(u*q*(100-off.pct)/100):u*q*(100-off.pct)/100))}${tail}`:esc(o?.dataset.q?cash(u*q):m)};
+const F=$('#form'),K=$('#pack'),opt=()=>K.selectedOptions[0],Q=$('#qty'),bnp=G.lang==='bn',num=v=>String(v),cash=v=>num(G.cur==='BDT'?Math.round(v).toLocaleString('en-US')+(bnp?' টাকা':' BDT'):'$'+(Math.round(v*100)/100).toLocaleString('en-US'));let off=null,asked='';const total=()=>{const o=opt(),q=o?.dataset.q?Math.max(1,Math.min(1e4,Math.round(+Q.value)||1)):1,u=+o?.dataset.u||0;$('#ql').hidden=!o?.dataset.q;const m=o?.dataset.m||'',tail=m.includes(' / ')?m.slice(m.indexOf(' / ')):'';$('#on').textContent=asked||o?.dataset.n||o?.textContent||'';$('#total').innerHTML=off&&u?`<s>${esc(cash(u*q))}</s>${esc(cash(G.cur==='BDT'?Math.round(u*q*(100-off.pct)/100):u*q*(100-off.pct)/100))}${tail}`:esc(o?.dataset.q?cash(u*q):m)};
 if(K){const has=v=>[...K.options].some(o=>o.value===v),was=has(K.dataset.first)?K.dataset.first:'custom';K.value=was;total();K.onchange=total;Q.oninput=total}
+// the order sheet: what, which one, name and number
+const D=$('#od');let step=0,via=1;
+const show=n=>{const again=D.querySelector('.done');if(again){again.remove();D.classList.remove('ok');pics=[];list();$('#note').value=''}
+ step=n;$$('[data-st]',D).forEach(x=>x.hidden=+x.dataset.st!==n);const L=n===2&&$('[data-ov]:not([hidden])',D);$('#oh').textContent=L?L.dataset.t:$(`[data-st="${n}"]`,D).dataset.h;$('#ob').hidden=n===1;D.dataset.n=n;
+ if(!D.open){D.showModal();H.classList.add('oo');history.pushState({od:1},'')}D.scrollTop=0;$('#oh').focus({preventScroll:true})};
+const pick=(id,b)=>{const L=$(`[data-ov="${id}"]`,D),k=L?$$('[data-p]:not(.oq)',L):[];via=1;if(k.length<1){K.value='custom';asked=b?$('b',b).textContent:'';total();return show(3)}$$('[data-ov]',D).forEach(x=>x.hidden=x!==L);if(k.length===1){K.value=k[0].dataset.p;asked='';Q.value=1;total();return show(3)}via=2;show(2)};
+const start=()=>D.dataset.v?pick(D.dataset.v):show(1);
+if(D){const shut=()=>{D.close()};$('#ox').onclick=shut;$('#ob').onclick=$('#oc').onclick=()=>show(step===3&&via===2?2:1);D.onclick=e=>{if(e.target===D)shut()};
+ D.addEventListener('close',()=>{H.classList.remove('oo');if(history.state?.od)history.back()});addEventListener('popstate',()=>{if(D.open)D.close()});
+ try{$('#name').value=localStorage.oname||'';$('#contact').value=localStorage.otel||''}catch{}
+ $('#ow').onclick=()=>{$('#ow').href=G.wa+'?text='+encodeURIComponent([T.msg+':',said(),$('#name').value&&T.nm+': '+$('#name').value,$('#note').value&&T.nt+': '+$('#note').value].filter(Boolean).join('\n'))};
+ if(location.hash==='#order')start()}
+const said=()=>{const x=opt();return asked?`${asked} (${x.textContent})`:x.dataset.n?`${x.dataset.n}${x.dataset.q?' × '+(+Q.value||1):''} (${$('#total').lastChild?.textContent||x.dataset.m})`:x.textContent};
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){tab(s.dataset.s,true);return}
- const k=e.target.closest('[data-code]');if(k&&K){$('#code').value=k.dataset.code;code();$('#order').scrollIntoView();return}
+ const k=e.target.closest('[data-code]');if(k&&K){$('#code').value=k.dataset.code;$('details.cp',D).open=true;code();show(D.dataset.v?2:1);return}
  const v=e.target.closest('[data-v]');if(v){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.v+'?autoplay=1&rel=0';f.allow='autoplay; fullscreen';f.title='Video';v.replaceWith(f);return}
- const p=e.target.closest('[data-p]');if(p&&K){e.preventDefault();K.value=p.dataset.p;asked=p.dataset.n||'';if(asked&&!$('#note').value)$('#note').value=asked+': ';total();$('#order').scrollIntoView();track('InitiateCheckout',{content_ids:[p.dataset.p]});setTimeout(()=>$('#name')?.focus({preventScroll:true}),800);return}
+ const p=e.target.closest('[data-p]');if(p&&K){e.preventDefault();K.value=p.dataset.p;asked=p.dataset.p==='custom'?p.dataset.n||'':'';Q.value=1;total();show(3);track('InitiateCheckout',{content_ids:[p.dataset.p]});return}
+ const v2=e.target.closest('[data-o]');if(v2){pick(v2.dataset.o,v2);return}
+ const go=e.target.closest('[data-od],a[href="#order"]');if(go&&D){e.preventDefault();start();return}
+ const qd=e.target.closest('[data-qd]');if(qd){Q.value=Math.max(1,Math.min(1e4,(Math.round(+Q.value)||1)+ +qd.dataset.qd));total();return}
  if(e.target.closest('[data-c]'))track('Contact')});
 
 // photos, offer code and the calculator
@@ -32,20 +48,20 @@ if($('#codeb')){$('#codeb').onclick=code;$('#code').onkeydown=e=>{if(e.key==='En
 const cn=$('#cn');if(cn){let mix='';const run=()=>{const L=G.calc[$('#cs').value],n=Math.min(5000,Math.max(0,Math.round(+cn.value)||0));if(!L||!n){$('#cp').textContent=$('#cl').textContent='';return}
   const best=[0],from=[-1];for(let i=1;i<=n;i++){best[i]=1/0;L.forEach(([c,p],j)=>{const v=best[Math.max(0,i-c)]+p;if(v<best[i]){best[i]=v;from[i]=j}})}
   const use={};let i=n,d=0;while(i>0){const j=from[i];use[j]=(use[j]||0)+1;d+=L[j][2];i-=L[j][0]}mix=Object.entries(use).sort((a,b)=>b[0]-a[0]).map(([j,k])=>`${num(k)} × ${L[j][3]}`).join(' + ');$('#cp').textContent=cash(best[n]);$('#cl').textContent=mix+', '+G.m.calcD.replace('#',num(d))};
- cn.oninput=run;const cs=$('#cs');cs.onchange=run;run();$('#cg').onclick=()=>{const L=G.calc[cs.value],one=Object.keys(G.calc).length&&/^[1১] × /.test(mix)&&!mix.includes('+')?[...K.options].find(o=>o.dataset.n?.includes(mix.slice(4)+',')&&o.dataset.u):null;K.value=one?one.value:'custom';$('#note').value=(cs.selectedOptions?.[0]?.textContent||'')+' '+num(cn.value)+(bnp?'টি ছবি: ':' photos: ')+mix+' = '+$('#cp').textContent;total();$('#order').scrollIntoView()}}
+ cn.oninput=run;const cs=$('#cs');cs.onchange=run;run();$('#cg').onclick=()=>{const L=G.calc[cs.value],one=Object.keys(G.calc).length&&/^[1১] × /.test(mix)&&!mix.includes('+')?[...K.options].find(o=>o.dataset.n?.includes(mix.slice(4)+',')&&o.dataset.u):null;K.value=one?one.value:'custom';$('#note').value=(cs.selectedOptions?.[0]?.textContent||'')+' '+num(cn.value)+(bnp?'টি ছবি: ':' photos: ')+mix+' = '+$('#cp').textContent;asked='';total();show(3)}}
 
 F?.addEventListener('submit',async e=>{e.preventDefault();const err=$('#err'),b=$('#go'),v=k=>$('#'+k).value.trim();err.textContent='';
- const o={pack:v('pack'),name:v('name'),contact:v('contact'),files:v('files'),note:v('note'),pay:v('pay'),qty:+Q.value||1,code:off?off.code:'',lang:G.lang,site:$('#site').value,from:H.dataset.page};
+ const o={pack:v('pack'),name:v('name'),contact:v('contact'),files:'',note:(asked?asked+': ':'')+v('note'),pay:'',qty:+Q.value||1,code:off?off.code:'',lang:G.lang,site:$('#site').value,from:H.dataset.page};
  if(!o.name||!o.contact){err.textContent=T.need;return}
  if(!/^\S+@\S+\.\S+$/.test(o.contact)&&(o.contact.match(/[\d০-৯]/g)||[]).length<8){err.textContent=T.bad;return}
  b.disabled=true;b.textContent=T.busy;let r=null;
  try{const a=new AbortController();setTimeout(()=>a.abort(),12000);const q=await fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o),signal:a.signal});r=await q.json();if(!q.ok){if(['first','code'].includes(r.e)){off=null;total();b.disabled=false;b.textContent=T.send;err.textContent=r.e==='first'?(bnp?'এই অফার শুধু প্রথম অর্ডারে। কোড ছাড়া পাঠান।':'This offer is for a first order only. Send again without the code.'):(bnp?'কোডটি চালু নেই':'This code is not active');return}r=null}}catch{}
  let bad=0;if(r?.id)for(const [i,f] of pics.entries()){b.textContent=`${G.m.up} ${num(i+1)}/${num(pics.length)}`;try{const q=await fetch(`/api/upload?id=${r.id}&name=${encodeURIComponent(f.name)}`,{method:'POST',headers:{'x-order-key':r.key},body:f});if(!q.ok)bad++}catch{bad++}}
- b.disabled=false;b.textContent=T.send;const ok=!!(r&&r.id),x=opt(),label=x.dataset.n?`${x.dataset.n} (${x.dataset.m})`:x.textContent;
- const m=[T.msg+':',label,ok?`${T.no}: ${r.id}`:'',`${T.nm}: ${o.name}`,`${T.ct}: ${o.contact}`,o.files&&`${T.fl}: ${o.files}`,o.note&&`${T.nt}: ${o.note}`,o.pack!=='sample'&&`${T.py}: ${o.pay}`].filter(Boolean).join('\n');
+ b.disabled=false;b.textContent=T.send;const ok=!!(r&&r.id),x=opt(),label=said();try{localStorage.oname=o.name;localStorage.otel=o.contact}catch{}
+ const m=[T.msg+':',label,ok?`${T.no}: ${r.id}`:'',`${T.nm}: ${o.name}`,`${T.ct}: ${o.contact}`,v('note')&&`${T.nt}: ${v('note')}`].filter(Boolean).join('\n');
  const d=document.createElement('div');d.className='done';d.tabIndex=-1;
- d.innerHTML=`<h3>${ok?T.okh:T.wah}</h3>${ok?`<p>${T.no}: <code>${esc(r.id)}</code></p>`:''}<p>${ok?T.okp:T.net}</p>${bad?`<p class="err">${G.m.upE}</p>`:''}<a class="btn r" href="${esc(G.wa)}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${T.wa}</a>${ok?`<a class="btn l" href="${G.track}#${esc(r.id)}.${esc(r.key)}">${G.m.track}</a>`:''}`;
- F.replaceWith(d);d.focus();if(ok)track('Lead',{content_name:o.pack,currency:G.cur,value:(+x.dataset.u||0)*(x.dataset.q?+Q.value||1:1)})});
+ d.innerHTML=`<i class="tick"></i><h3>${ok?T.okh:T.wah}</h3>${ok?`<p>${T.no}: <code>${esc(r.id)}</code></p>`:''}<p>${ok?T.okp:T.net}</p>${bad?`<p class="err">${G.m.upE}</p>`:''}<a class="btn r" href="${esc(G.wa)}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${T.wa}</a>${ok?`<a class="btn l" href="${G.track}#${esc(r.id)}.${esc(r.key)}">${G.m.track}</a>`:''}`;
+ F.hidden=true;D.classList.add('ok');$('#oh').textContent='';D.append(d);D.scrollTop=0;d.focus();if(ok)track('Lead',{content_name:o.pack,currency:G.cur,value:(+x.dataset.u||0)*(x.dataset.q?+Q.value||1:1)})});
 
 // portfolio: show one kind of work
 $$('.fil').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',n).forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.f;$$('.wg figure',n.parentNode).forEach(f=>f.hidden=!!k&&f.dataset.k!==k)}));
