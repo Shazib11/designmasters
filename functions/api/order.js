@@ -1,4 +1,4 @@
-import {json,content,limit} from '../_lib/util.js';import {sql,T,rnd,who,mine,thread,money} from '../_lib/store.js';import {notify} from '../_lib/notify.js';import {deal} from '../../lib/deal.js';import {today} from '../../lib/page.js';import {bn} from '../../lib/copy.js';
+import {json,content,limit,site} from '../_lib/util.js';import {sql,T,rnd,who,mine,thread,money} from '../_lib/store.js';import {notify} from '../_lib/notify.js';import {deal} from '../../lib/deal.js';import {today} from '../../lib/page.js';import {bn} from '../../lib/copy.js';
 export async function onRequestPost({request,env,waitUntil}){
  const o=request.headers.get('origin');if(o&&o!==new URL(request.url).origin)return json({e:'origin'},403);
  const l=await limit(request,'order',8);if(l.locked)return json({e:'limit'},429);
@@ -11,6 +11,7 @@ export async function onRequestPost({request,env,waitUntil}){
  const C=await content(env),cur=r.lang==='bn'?'BDT':'USD',me=who(r.contact);let label=r.pack==='sample'&&C.settings.sample?(r.lang=='bn'?'ফ্রি স্যাম্পল':'Free sample'):r.pack==='custom'?(r.lang=='bn'?'দাম জানতে চান':'Custom quote'):'',amt=0,off='',month=false,qty=1;const L=r.lang;
  for(const s of C.services)for(const p of s.packs)if(p.id===r.pack){label=`${s[L].name}: ${p[L].name}, ${p[L].qty}`;amt=cur=='BDT'?p.bdt:p.usd;month=!!s.monthly;if(!amt)label=''}
  for(const p of C.rates||[])if(p.id===r.pack){qty=Math.min(10000,Math.max(1,Math.round(+d.qty)||1));const u=cur=='BDT'?p.bdt:p.usd;if(u){amt=Math.round(u*qty*100)/100;label=`${p[L].name} × ${L=='bn'?bn(qty):qty}`}}
+ if(r.pack==='club'){const K=(await site(env)).make.club;if(K.on&&(amt=cur=='BDT'?K.bdt:K.usd))label=L=='bn'?'ডিজাইন মেম্বারশিপ, 1 বছর':'Design membership, 1 year'}
  if(!label)return json({e:'pack'},400);
  const full=amt;if(d.code&&amt){const k=deal(C.settings,d.code,today());if(!k)return json({e:'code'},400);
   if(k.first&&await db.prepare("SELECT 1 FROM orders WHERE who=? AND amt>0 AND status!='cancelled' LIMIT 1").bind(me).first())return json({e:'first'},400);
