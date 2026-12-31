@@ -1,0 +1,32 @@
+name: phones
+on:
+  push:
+    paths: ['tools/phones.py', '.github/workflows/phones.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: phones
+jobs:
+  look:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.9' }
+      - name: Now
+        run: |
+          pip install -q playwright && playwright install --with-deps webkit chromium >/dev/null
+          sudo apt-get install -y -q fonts-noto-core >/dev/null
+          timeout 420 python tools/phones.py iphone webkit 'iPhone 13' || true
+          timeout 420 python tools/phones.py android chromium 'Pixel 5' || true
+      - name: Older
+        run: |
+          python -m venv old && old/bin/pip install -q 'playwright==1.12.1' && (old/bin/playwright install webkit chromium || true)
+          timeout 420 old/bin/python tools/phones.py old-iphone webkit 'iPhone 11' || true
+          timeout 420 old/bin/python tools/phones.py old-android chromium 'Pixel 2' || true
+      - name: Keep the pictures
+        run: |
+          mkdir k && cp -r out k/ && cd k && git init -q && git checkout -q -b phone-shots && git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "[CF-Pages-Skip] Phones $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" phone-shots
