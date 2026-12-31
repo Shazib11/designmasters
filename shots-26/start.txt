@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.designmasters.app/.MainActivity }
+Status: ok
+Activity: com.designmasters.app/.MainActivity
+ThisTime: 661
+TotalTime: 661
+WaitTime: 673
+Complete

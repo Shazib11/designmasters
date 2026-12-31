@@ -1,0 +1,8 @@
+
+com.designmasters.app.WalkTest:..
+
+Time: 90.036
+
+OK (2 tests)
+
+
