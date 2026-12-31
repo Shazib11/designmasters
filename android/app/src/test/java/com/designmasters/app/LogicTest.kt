@@ -29,7 +29,7 @@ class LogicTest {
     @Test fun guideText() = assertEquals(listOf(Kind.TEXT to "a", Kind.HEAD to "b", Kind.ITEM to "c"), blocks("a\n\n## b\n- c"))
     @Test fun eachLanguageHasItsOwnList() {
         val c = parse(File("src/main/assets/content.json").readText())!!
-        assertEquals("seo has three packages in dollars and one in taka", 3, c.shown(false).first { it.id == "seo" }.packs.size); assertEquals(1, c.shown(true).first { it.id == "seo" }.packs.size); assertEquals("৳\u200A2,900", c.shown(true).first { it.id == "logo" }.from(true)); assertEquals("৳\u200A150", c.shown(true).first { it.id == "ads" }.from(true)); assertEquals(null, c.shown(false).first { it.id == "ads" }.from(false)); assertTrue(c.shown(true).none { it.id == "content" })
+        assertEquals("seo has three packages in dollars and one in taka", 3, c.shown(false).first { it.id == "seo" }.packs.size); assertEquals(1, c.shown(true).first { it.id == "seo" }.packs.size); assertEquals("৳\u200A3,000", c.shown(true).first { it.id == "logo" }.from(true)); assertEquals("৳\u200A160", c.shown(true).first { it.id == "ads" }.from(true)); assertEquals(null, c.shown(false).first { it.id == "ads" }.from(false)); assertTrue(c.shown(true).none { it.id == "content" })
         assertTrue(c.single(true).any { it.id == "r-boost" }); assertTrue(c.single(false).none { it.id == "r-boost" })
     }
     @Test fun orderNews() {
