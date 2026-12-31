@@ -28,7 +28,7 @@ class WalkTest {
         try { all() } catch (e: Throwable) { runCatching { shot("98-fail") }; r.onRoot().printToLog("WALK", 30); throw e }
     }
     private fun all() {
-        shot("00-welcome"); tap("pick_en")
+        if (has("pick_en")) { shot("00-welcome"); tap("pick_en") } else { r.runOnUiThread { r.activity.vm.choose("en") }; r.waitForIdle() }
         for (l in listOf("en", "bn")) {
             shot("$l-1-home"); r.onNodeWithTag("home").performScrollToNode(hasTestTag("make_ad")); shot("$l-1c-make"); r.onNodeWithTag("home").performScrollToIndex(0); if (l == "bn") { tap("mood"); shot("bn-1b-mood") }
             r.onNodeWithTag("home").performScrollToNode(hasTestTag("svc_wedding")); shot("$l-2-services")
@@ -63,7 +63,7 @@ class WalkTest {
     private fun until(what: String, sec: Int, code: String) { val end = System.currentTimeMillis() + sec * 1000L; var x = ""; while (System.currentTimeMillis() < end) { x = js(code); if (x == "true") return; Thread.sleep(1000) }; shot("97-$what"); throw AssertionError("$what: $x " + js("(window.ERR||[]).join('|')")) }
     private fun has(tag: String) = r.onAllNodesWithTag(tag, true).fetchSemanticsNodes().isNotEmpty()
     @Test fun studio() {
-        r.runOnUiThread { r.activity.vm.choose("bn") }; r.waitForIdle(); tap("tab_DESIGN")
+        r.runOnUiThread { r.activity.vm.choose("bn") }; r.waitForIdle(); tap("tab_DESIGN"); if (has("oldweb")) { shot("d0-old"); return }
         until("gallery", 60, "!!window.dma&&document.querySelectorAll('#dzg .ph').length>5"); Thread.sleep(3000); shot("d1-gallery")
         js("window.ERR=[];addEventListener('error',e=>ERR.push(e.message));addEventListener('unhandledrejection',e=>ERR.push(String(e.reason)));location.hash='';history.pushState({dz:'x'},'','#chini');dispatchEvent(new PopStateEvent('popstate'))")
         until("editor", 20, "document.body.classList.contains('dzon')"); r.waitUntil(10_000) { !has("tab_HOME") }; shot("d2-editor")

@@ -61,6 +61,7 @@ class Studio(private val act: ComponentActivity, private val vm: Vm, private val
     private var shown = ""
     var web: WebView? = null; private set
 
+    internal fun act() = act
     fun url() = BuildConfig.SITE + (if (vm.bn) "/bn/" else "/") + page
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -89,6 +90,8 @@ class Studio(private val act: ComponentActivity, private val vm: Vm, private val
         }
         load()
     }
+    /** Phones whose web component was never updated cannot draw the designs. */
+    val old by lazy { (Regex("Chrome/(\\d+)").find(runCatching { WebSettings.getDefaultUserAgent(act) }.getOrDefault(""))?.groupValues?.get(1)?.toIntOrNull() ?: 999) < 90 }
     fun load() { failed = false; ready = false; shown = url(); web?.loadUrl(shown) }
     /** A new language needs the other page. A new mood only changes its colours. */
     fun match() { val w = web ?: return; if (shown != url()) load() else { w.setBackgroundColor(if (light) 0xFFFFFFFF.toInt() else 0xFF0F0B0C.toInt()); w.evaluateJavascript("document.documentElement.dataset.theme='${if (light) "light" else "dark"}'", null) } }
@@ -158,6 +161,13 @@ class Studio(private val act: ComponentActivity, private val vm: Vm, private val
         choose = { runCatching { pick.launch(it) }.onFailure { files(0, null) } }; askSave = { ask.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE) }; web?.onResume()
         onDispose { choose = null; askSave = null; web?.onPause() }
     }
+    if (old) { val c = act()
+        Column(modifier.fillMaxSize().background(Bg).padding(30.dp).testTag("oldweb"), Arrangement.Center, Alignment.CenterHorizontally) {
+            Title(t("One update is needed", "একটি আপডেট লাগবে"), 28); Body(t("Update “Android System WebView” in the Play Store, then open this again. Or use Chrome.", "Play Store থেকে “Android System WebView” আপডেট করে আবার খুলুন। অথবা Chrome-এ করুন।"), Modifier.padding(top = 8.dp, bottom = 18.dp), color = Soft)
+            Big(t("Update", "আপডেট করুন")) { go(c, "https://play.google.com/store/apps/details?id=com.google.android.webview") }
+            Big(t("Open in the browser", "ব্রাউজারে খুলুন"), Modifier.padding(top = 10.dp), null, Ink, Edge) { go(c, url()) }
+        }
+        return }
     LaunchedEffect(bn, day) { match() }
     LaunchedEffect(saved, problem) { if (saved != null || problem.isNotEmpty()) { delay(6000); saved = null; problem = "" } }
     Box(modifier.fillMaxSize().background(Bg).testTag("studio")) {
