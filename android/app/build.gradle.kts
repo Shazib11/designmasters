@@ -12,8 +12,8 @@ android {
         applicationId = "com.designmasters.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.7.0"
+        versionCode = 9
+        versionName = "1.8.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // After buying a domain, change only this line and release a new version.
         buildConfigField("String", "SITE", "\"https://designmasters.pages.dev\"")

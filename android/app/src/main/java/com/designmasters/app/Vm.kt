@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
-enum class Tab { HOME, PACKS, WORK, GUIDES, ORDERS }
+enum class Tab { HOME, DESIGN, PACKS, WORK, GUIDES, ORDERS }
 /** What the customer sees after pressing send. [saved] is false when the server could not be reached. */
 data class Done(val saved: Boolean, val id: String, val message: String)
 
@@ -32,6 +32,8 @@ class Vm(app: Application) : AndroidViewModel(app) {
     var mood by mutableStateOf(prefs.getString("mood", "").orEmpty()); private set
     fun mood(wasLight: Boolean) { mood = if (wasLight) "night" else "day"; prefs.edit().putString("mood", mood).apply() }
     var tab by mutableStateOf(Tab.HOME)
+    /** The invitation maker, while it is open. */
+    var tool by mutableStateOf<String?>(null)
     var service by mutableStateOf("")
     var form by mutableStateOf<String?>(null); private set
     var name by mutableStateOf(prefs.getString("name", "").orEmpty())
@@ -113,6 +115,15 @@ class Vm(app: Application) : AndroidViewModel(app) {
             if (id.isNotEmpty()) { files = ""; note = ""; code = ""; Watch.start(getApplication()) }
             sending = false
         }
+    }
+
+    /** An order sent from the design board belongs in the same list as the others. */
+    fun adopt(json: String) {
+        val d = runCatching { JSONObject(json) }.getOrNull() ?: return
+        val id = d.optString("id"); val key = d.optString("key")
+        if (!Regex("DM-[A-Z0-9]{4,12}").matches(id) || key.isEmpty() || orders.any { it.id == id }) return
+        orders = listOf(Order(id, key, d.optString("label"), d.optString("price"), "new", "", System.currentTimeMillis())) + orders
+        prefs.edit { putString("orders", ordersTo(orders)) }; Watch.start(getApplication())
     }
 
     fun check() {

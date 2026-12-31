@@ -39,4 +39,10 @@ class LogicTest {
         assertEquals("Your images are ready to review", news(o, d, false)); assertEquals("New message from Design Masters", news(o.copy(status = "review"), d, false)); assertNull(news(o.copy(status = "review", seen = 1), d, false))
         assertEquals(o.copy(seen = 4), ordersFrom(ordersTo(listOf(o.copy(seen = 4)))).first())
     }
+    @Test fun onlyTheToolsOpenInside() {
+        val b = BuildConfig.SITE
+        for (u in listOf("$b/bn/design-maker", "$b/design-maker#chini", "$b/bn/invitation-maker?d=nodi")) assertTrue(u, toolUrl(u))
+        for (u in listOf("$b/bn", "$b/admin", "http://designmasters.pages.dev/design-maker", "https://evil.com/design-maker", "$b.evil.com/design-maker", "$b/design-maker/x", "javascript:1")) assertFalse(u, toolUrl(u))
+        assertEquals("a-b.jpg", plainName("../x/a b.jpg")); assertEquals("design.jpg", plainName("..")) 
+    }
 }

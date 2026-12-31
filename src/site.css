@@ -316,3 +316,5 @@ footer{border-top:1px solid var(--line);padding:clamp(44px,5vw,72px) var(--pad) 
 
 .dzgp .dzht{font-size:16px;margin-top:4px}.dzst{list-style:none;padding:0!important;counter-reset:s;gap:10px!important}.dzst li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center}.dzst li::before{content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--acc);font-weight:700;font-size:15px}.dzhow ol{margin:0;padding-left:26px;display:grid;gap:12px;text-align:left;font-size:16px}.dzhow .dza{display:inline-flex}.dzhow .dzlk img{max-height:34vh;width:auto;max-width:100%;margin:auto;display:block}
 .dzhow .dzlk{aspect-ratio:auto;padding:10px}.dzhow>.btn{margin-top:16px}
+/* inside the Android app the app has its own bars */
+.dma .top,.dma .strip,.dma footer,.dma .apb,.dma .mbar,.dma .crumbs,.dma .faq,.dma .mkt{display:none!important}.dma body,.dma body.apx{padding-bottom:0}.dma #dzs{top:0}.dma .dzt1{padding-top:16px}.dma ::selection{background:#e81c2340}.dma body{-webkit-tap-highlight-color:transparent}
