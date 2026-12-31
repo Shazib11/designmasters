@@ -28,6 +28,8 @@ with P() as p:
         for k in 'atsd':
             g.evaluate(f"document.querySelector('.dztb [data-t={k}]').click()");g.wait_for_timeout(900);shot(g,'12'+k)
         g.evaluate("document.querySelector('.dztb [data-t=a]').click();document.querySelector('.dzgp .btn').click()");g.wait_for_timeout(2500);shot(g,'13ai');say('ai',g.evaluate("document.querySelector('.dzm').innerText"),g.evaluate("document.querySelectorAll('dialog[open]').length"))
+        for t in 'pa':g.locator(f'.dztb [data-t={t}]').tap()
+        g.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())");g.locator('.dztb [data-t=t]').tap();g.wait_for_timeout(400);x=g.locator('.dzf [data-g=t] input').nth(3);x.tap();x.fill('01712-345678');g.wait_for_timeout(700);shot(g,'14typed');say('layout',g.evaluate("['.dzk','.dzb','.dzw','.dztb'].map(q=>{const r=document.querySelector(q).getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),Math.round(r.width)]})"),g.evaluate('[innerHeight,scrollY]'))
         say('fonts<16',g.evaluate("[...document.querySelectorAll('input,select,textarea')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<16&&!/file|hidden|checkbox|radio|range|color/.test(e.type)).length"))
     except Exception as e:say('editor FAIL',str(e)[:400])
     try:

@@ -20,11 +20,6 @@ jobs:
           sudo apt-get install -y -q fonts-noto-core >/dev/null
           timeout 420 python tools/phones.py iphone webkit 'iPhone 13' || true
           timeout 420 python tools/phones.py android chromium 'Pixel 5' || true
-      - name: Older
-        run: |
-          python -m venv old && old/bin/pip install -q 'playwright==1.12.1' && (old/bin/playwright install webkit chromium || true)
-          timeout 420 old/bin/python tools/phones.py old-iphone webkit 'iPhone 11' || true
-          timeout 420 old/bin/python tools/phones.py old-android chromium 'Pixel 2' || true
       - name: Keep the pictures
         run: |
           mkdir k && cp -r out k/ && cd k && git init -q && git checkout -q -b phone-shots && git add -A
