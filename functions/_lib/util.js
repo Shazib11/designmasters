@@ -28,7 +28,7 @@ export async function same(env,a,b){const [x,y]=await Promise.all([mac(env,'c|'+
 export const ready=env=>!!env.DB&&typeof env.ADMIN_PASSWORD=='string'&&env.ADMIN_PASSWORD.length>=12;
 // Two kinds of login: the owner (a) and staff (s). Changing or removing the staff password ends every staff login.
 const mark=async(env,r)=>r=='s'?(await env.DB.get('staff'))||'':'a';
-export async function cookie(env,r='a'){const x=String(Date.now()+14*864e5);return `__Host-dm=${x}.${r}.${await mac(env,'s|'+x+'|'+r+'|'+await mark(env,r))}; Path=/; Max-Age=${14*86400}; HttpOnly; Secure; SameSite=Strict`}
+export async function cookie(env,r='a',days=14){const x=String(Date.now()+days*864e5);return `__Host-dm=${x}.${r}.${await mac(env,'s|'+x+'|'+r+'|'+await mark(env,r))}; Path=/; Max-Age=${14*86400}; HttpOnly; Secure; SameSite=Strict`}
 export async function role(req,env){if(!ready(env))return null;const m=(req.headers.get('cookie')||'').match(/(?:^|;\s*)__Host-dm=(\d+)\.([as])\.([\w-]+)/);if(!m||+m[1]<Date.now())return null;const k=await mark(env,m[2]);return k&&await same(env,m[3],await mac(env,'s|'+m[1]+'|'+m[2]+'|'+k))?(m[2]=='a'?'admin':'staff'):null}
 export const authed=async(req,env)=>await role(req,env)=='admin';
 export const sameSite=req=>{const o=req.headers.get('origin');return !!o&&o===new URL(req.url).origin};
