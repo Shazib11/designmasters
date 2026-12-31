@@ -81,7 +81,7 @@ class MainActivity : ComponentActivity() {
         light = if (vm.mood.isEmpty()) resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK != android.content.res.Configuration.UI_MODE_NIGHT_YES else vm.mood == "day"
         enableEdgeToEdge(SystemBarStyle.dark(C.TRANSPARENT), SystemBarStyle.dark(C.TRANSPARENT))
         follow(intent)
-        setContent { val sys = isSystemInDarkTheme(); LaunchedEffect(vm.mood, sys) { light = if (vm.mood.isEmpty()) !sys else vm.mood == "day"; val b = if (light) SystemBarStyle.light(C.TRANSPARENT, 0x66000000) else SystemBarStyle.dark(C.TRANSPARENT); enableEdgeToEdge(b, b) }; Look(vm.bn) { Box(Modifier.fillMaxSize().background(Bg)) { Root(vm) } } }
+        setContent { val sys = isSystemInDarkTheme(); LaunchedEffect(vm.mood, sys) { light = if (vm.mood.isEmpty()) !sys else vm.mood == "day"; val b = if (light) SystemBarStyle.light(C.TRANSPARENT, 0x66000000) else SystemBarStyle.dark(C.TRANSPARENT); enableEdgeToEdge(b, b) }; Look(vm.bn) { Box(Modifier.fillMaxSize().background(Bg)) { Root(vm, this@MainActivity) } } }
     }
     override fun onNewIntent(intent: android.content.Intent) { super.onNewIntent(intent); follow(intent) }
     /** Opened from a notification about one order. */
@@ -89,9 +89,8 @@ class MainActivity : ComponentActivity() {
     override fun onResume() { super.onResume(); vm.wake() }
 }
 
-@Composable fun Root(vm: Vm) {
+@Composable fun Root(vm: Vm, act: ComponentActivity) {
     if (vm.lang.isEmpty()) { Welcome(vm); return }
-    val act = LocalContext.current as ComponentActivity
     val board = remember { Studio(act, vm, "design-maker") }; DisposableEffect(Unit) { onDispose { board.drop() } }
     BackHandler(vm.form != null || vm.track != null || vm.guide != null || vm.tab != Tab.HOME) { if (vm.form != null) vm.close() else if (vm.track != null) vm.watch(null) else if (vm.guide != null) vm.guide = null else if (vm.tab == Tab.DESIGN) board.back { vm.tab = Tab.HOME } else vm.tab = Tab.HOME }
     if (vm.form != null) { Form(vm); return }
